@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:storiesphere/text_theme.dart';
+import 'package:storiesphere/theme/text_theme.dart';
 
 
 ThemeData lightMode = ThemeData(

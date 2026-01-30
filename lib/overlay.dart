@@ -38,6 +38,7 @@ class PagesOverlayState extends State<PagesOverlay> {
 
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
+        backgroundColor: Colors.blueGrey,
         items: [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'home'),
           BottomNavigationBarItem(icon: Icon(Icons.analytics), label: 'Analytics'),

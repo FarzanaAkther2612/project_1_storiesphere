@@ -10,10 +10,6 @@ class Homepage extends StatefulWidget {
 class _HomepageState extends State<Homepage> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text('Homepage',),
-      ),
-    );
+    return Scaffold(body: Center(child: Text('Home')));
   }
 }

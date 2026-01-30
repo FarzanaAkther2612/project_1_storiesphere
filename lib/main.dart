@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:storiesphere/overlay.dart';
+import 'package:storiesphere/pages/overlay.dart';
 import 'package:storiesphere/theme/darkmode.dart';
 import 'package:storiesphere/theme/lightmode.dart';
 

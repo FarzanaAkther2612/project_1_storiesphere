@@ -13,7 +13,7 @@ class _ProfilePageState extends State<ProfilePage> {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.secondary,
       body: Center(
-        child: Text('Profile',),
+        child: Text('Profile page',),
       ),
     );
   }

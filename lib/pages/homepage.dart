@@ -16,9 +16,35 @@ class _HomepageState extends State<Homepage> {
         decoration: BoxDecoration(
           image: DecorationImage(
             image: AssetImage("assets/images/Homepage.png"),
-            fit: BoxFit.contain,
+            fit: BoxFit.cover,
           ),
-          color: Colors.black.withOpacity(0.15),
+        ),
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Welcome :)",
+                  style: TextStyle(
+                    fontSize: 30,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+                SizedBox(height: 8),
+                Text(
+                  "What book did you read today?",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w400,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

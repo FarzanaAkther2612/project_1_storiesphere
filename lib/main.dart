@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:storiesphere/overlay.dart';
+import 'package:storiesphere/pages/Registrationpage.dart';
 import 'package:storiesphere/pages/loginpage.dart';
 import 'package:storiesphere/theme/darkmode.dart';
 import 'package:storiesphere/theme/lightmode.dart';
@@ -17,7 +18,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: lightMode,
       darkTheme: darkMode,
-      home: Loginpage(),
+      home: Registrationpage(),
     );
   }
 }

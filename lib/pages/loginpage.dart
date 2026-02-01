@@ -40,7 +40,7 @@ class Loginpage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 20),
-                // NEW CODE - Use your image
+
                 Container(
                   height: 120,
                   width: 120,
@@ -86,7 +86,8 @@ class Loginpage extends StatelessWidget {
                             color: Colors.black54,
                           ),
                           hintText: "Email",
-                          hintStyle: Theme.of(context).textTheme.titleMedium,
+                          hintStyle: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(color: Colors.black54),
                           filled: true,
                           fillColor: Theme.of(context).colorScheme.surface,
                           border: OutlineInputBorder(
@@ -103,7 +104,8 @@ class Loginpage extends StatelessWidget {
                             color: Colors.black54,
                           ),
                           hintText: "Password",
-                          hintStyle: Theme.of(context).textTheme.titleMedium,
+                          hintStyle: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(color: Colors.black54),
                           filled: true,
                           fillColor: Theme.of(context).colorScheme.surface,
                           border: OutlineInputBorder(
@@ -136,6 +138,124 @@ class Loginpage extends StatelessWidget {
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
                               color: Colors.white.withOpacity(0.7),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      Center(
+                        child: SizedBox(
+                          width: 350,
+                          height: 52,
+                          child: ElevatedButton(
+                            onPressed: () {},
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Theme.of(
+                                context,
+                              ).colorScheme.primary,
+
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                side: BorderSide(
+                                  color: Theme.of(context).colorScheme.surface,
+                                  width: 1.5,
+                                ),
+                              ),
+                            ),
+                            child: Text(
+                              "Login",
+                              style: GoogleFonts.albertSans(
+                                fontSize: 24,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Divider(
+                              color: Colors.white.withOpacity(0.6),
+                              thickness: 1,
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 8),
+                            child: Text(
+                              "or",
+                              style: TextStyle(color: Colors.white),
+                            ),
+                          ),
+                          Expanded(
+                            child: Divider(
+                              color: Colors.white.withOpacity(0.6),
+                              thickness: 1,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      Center(
+                        child: SizedBox(
+                          width: 350,
+                          height: 46,
+                          child: ElevatedButton(
+                            onPressed: () {},
+
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Color(0xff6C5F8D),
+
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+
+                              children: [
+                                Image.asset(
+                                  "assets/images/Google.png",
+                                  height: 30,
+                                ),
+                                SizedBox(width: 4),
+                                Text(
+                                  "sign in with google",
+                                  style: GoogleFonts.albertSans(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            "Don't have an account?",
+                            style: GoogleFonts.albertSans(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                              color: Colors.white,
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          GestureDetector(
+                            onTap: () {},
+                            child: Text(
+                              "Register now",
+                              style: GoogleFonts.albertSans(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ],

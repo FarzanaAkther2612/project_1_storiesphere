@@ -11,7 +11,7 @@ class Book {
     this.imageURL,
   );
 
-  static List<Book> generateBooks() {
+  static List<Book> myLibrary() {
   return [
     Book('1', 'Hamnet', 'Maggie O Farrell', 'https://covers.openlibrary.org/b/isbn/9781101911990-L.jpg'),
     Book('2', 'Misery', 'Stephen King', 'https://covers.openlibrary.org/b/isbn/9781501143106-L.jpg'),

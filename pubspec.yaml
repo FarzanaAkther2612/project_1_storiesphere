@@ -64,6 +64,8 @@ flutter:
       - assets/images/bg.png
       - assets/images/applogo.png
       - assets/images/Google.png
+      - assets/images/Homepage.png
+
 
   #   - images/a_dot_ham.jpeg
 

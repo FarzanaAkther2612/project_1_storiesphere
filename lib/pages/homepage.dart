@@ -10,6 +10,17 @@ class Homepage extends StatefulWidget {
 class _HomepageState extends State<Homepage> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: Text('Home')));
+    return Scaffold(
+      body: Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage("assets/images/Homepage.png"),
+            fit: BoxFit.contain,
+          ),
+          color: Colors.black.withOpacity(0.15),
+        ),
+      ),
+    );
   }
 }

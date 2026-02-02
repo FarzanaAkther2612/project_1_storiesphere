@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:storiesphere/components/searchresult_tile.dart';
+import 'package:storiesphere/model/book_model.dart';
 import 'package:storiesphere/pages/overlay.dart';
 
 class SearchPage extends StatefulWidget {
@@ -9,6 +11,31 @@ class SearchPage extends StatefulWidget {
 }
 
 class _SearchPageState extends State<SearchPage> {
+
+  final List<Book> _allBooks = Book.myLibrary();
+  List<Book> _searchResults = [];
+  
+  @override
+  void initState(){
+    super.initState();
+
+    _searchResults = _allBooks;
+  }
+
+  void _searchBooks(String searchWord){
+    List<Book> results = [];
+    if (searchWord.isEmpty){
+      results = _allBooks;
+    }
+    else{
+      results = _allBooks.where((book) => book.name.toLowerCase().contains(searchWord.toLowerCase()) || book.author.toLowerCase().contains(searchWord.toLowerCase())).toList();
+    }
+
+    setState(() {
+      _searchResults = results;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -55,7 +82,7 @@ class _SearchPageState extends State<SearchPage> {
           ),
 
           Padding(
-            padding: EdgeInsetsGeometry.symmetric(horizontal: 18.0),
+            padding: EdgeInsets.symmetric(horizontal: 18.0),
             child: SearchBar(
               leading: Icon(Icons.search_rounded, color: Colors.black54,),
               hintText: "Enter a book title...",
@@ -63,8 +90,26 @@ class _SearchPageState extends State<SearchPage> {
               backgroundColor: WidgetStatePropertyAll(Colors.white.withValues(alpha: 0.85)),
               elevation: WidgetStatePropertyAll(3),
               padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 20.0)),
+
+              onChanged: (value) => _searchBooks(value),
+
             ),
           ),
+
+          Expanded(
+            child: _searchResults.isEmpty 
+            ? Center( child: Text("No books found", style: Theme.of(context).textTheme.labelMedium,),) 
+            : ListView.builder(
+              itemCount: _searchResults.length,
+              itemBuilder: (context, index){
+                return SearchresultTile(
+                  bookName: _searchResults[index].name, 
+                  authorName: _searchResults[index].author, 
+                  bookCover: _searchResults[index].imageURL,
+                  );
+              }
+              )
+            ),
         ],
       ),
     );

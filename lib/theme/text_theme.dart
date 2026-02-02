@@ -28,11 +28,6 @@ class STextTheme{
       fontWeight: FontWeight.w900,
       color: Colors.black,
     ),
-    titleSmall: GoogleFonts.albertSans(
-      fontSize: 12.0,
-      fontWeight: FontWeight.w500,
-      color: Colors.black,
-    ),
     
     bodyLarge: GoogleFonts.hind(
       fontSize: 20.0,
@@ -50,15 +45,15 @@ class STextTheme{
       color: Colors.black,
     ),
     
-    labelMedium: GoogleFonts.albertSans(
-      fontSize: 12.0,
+    labelMedium: GoogleFonts.hind(
+      fontSize: 16.0,
       fontWeight: FontWeight.w500,
       color: Colors.black,
     ),
     labelSmall: GoogleFonts.hind(
-      fontSize: 16.0,
+      fontSize: 14.0,
       fontWeight: FontWeight.normal,
-      color: Colors.black,
+      color: Colors.black45,
     ),
   );
 
@@ -85,11 +80,6 @@ class STextTheme{
     fontWeight: FontWeight.w900,
     color: Colors.white,
   ),
-  titleSmall: GoogleFonts.albertSans(
-    fontSize: 12.0,
-    fontWeight: FontWeight.w500,
-    color: Colors.white,
-  ),
   
   bodyLarge: GoogleFonts.hind(
     fontSize: 20.0,
@@ -107,13 +97,13 @@ class STextTheme{
     color: Colors.white,
   ),
   
-  labelMedium: GoogleFonts.albertSans(
-    fontSize: 12.0,
+  labelMedium: GoogleFonts.hind(
+    fontSize: 16.0,
     fontWeight: FontWeight.w500,
     color: Colors.white,
   ),
   labelSmall: GoogleFonts.hind(
-    fontSize: 16.0,
+    fontSize: 12.0,
     fontWeight: FontWeight.normal,
     color: Colors.white,
   ),

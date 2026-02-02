@@ -46,35 +46,43 @@ class _SearchPageState extends State<SearchPage> {
             height: 60.0,
           ),
 
-          Container(
-            alignment: Alignment.center,
-            height: 65.0,
-            width: 70.0,
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.primary,
-              borderRadius: BorderRadius.only(
-                topRight: Radius.circular(40.0),
-                bottomRight: Radius.circular(40.0),
+          Row(
+            children: [
+              Container(
+              alignment: Alignment.center,
+              height: 65.0,
+              width: 70.0,
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.primary,
+                borderRadius: BorderRadius.only(
+                  topRight: Radius.circular(40.0),
+                  bottomRight: Radius.circular(40.0),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                  color: Colors.black26,
+                  offset: Offset(-5, 2)  ,
+                  blurRadius: 10.0,
+                  spreadRadius: 2.0,
+                  )
+                ]
               ),
-              boxShadow: [
-                BoxShadow(
-                color: Colors.black26,
-                offset: Offset(-5, 2)  ,
-                blurRadius: 10.0,
-                spreadRadius: 2.0,
+              child: IconButton(
+               onPressed: (){
+                Navigator.push(context, MaterialPageRoute(builder: (context) => PagesOverlay()));
+               },
+               icon: Icon(
+                Icons.arrow_back_rounded,
+                color: Colors.white60,
+                size: 35.0,
+                ),
                 )
-              ]
             ),
-            child: IconButton(
-             onPressed: (){
-              Navigator.push(context, MaterialPageRoute(builder: (context) => PagesOverlay()));
-             },
-             icon: Icon(
-              Icons.arrow_back_rounded,
-              color: Colors.white60,
-              size: 35.0,
-              ),
-              )
+
+            SizedBox(width: 40.0,),
+
+            Text("Search a Book!"),
+            ]
           ),
 
           SizedBox(

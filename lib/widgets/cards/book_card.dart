@@ -26,7 +26,7 @@ class BookCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                book['day'],
+                '12',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w500,
@@ -36,7 +36,7 @@ class BookCard extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    book['pages'],
+                    'p.143',
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w500,
@@ -44,7 +44,7 @@ class BookCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    book['totalpages'],
+                    '/260',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
@@ -60,7 +60,7 @@ class BookCard extends StatelessWidget {
           SizedBox(height: 12),
 
           Text(
-            book['title'],
+            'The Secret Garden',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:storiesphere/widgets/cards/add_book_card.dart';
 
 class Homepage extends StatefulWidget {
   const Homepage({super.key});
@@ -42,6 +43,8 @@ class _HomepageState extends State<Homepage> {
                     color: Colors.white,
                   ),
                 ),
+                SizedBox(height: 20),
+                AddBookCard(),
               ],
             ),
           ),

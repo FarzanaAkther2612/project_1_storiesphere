@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:storiesphere/widgets/cards/add_book_card.dart';
+import 'package:storiesphere/widgets/cards/horizontal_book_list.dart';
 
 class Homepage extends StatefulWidget {
   const Homepage({super.key});
@@ -17,6 +18,7 @@ class _HomepageState extends State<Homepage> {
         decoration: BoxDecoration(
           image: DecorationImage(
             image: AssetImage("assets/images/Homepage.png"),
+            alignment: Alignment.topCenter,
             fit: BoxFit.cover,
           ),
         ),
@@ -44,7 +46,7 @@ class _HomepageState extends State<Homepage> {
                   ),
                 ),
                 SizedBox(height: 20),
-                AddBookCard(),
+                HorizontalBookList(),
               ],
             ),
           ),

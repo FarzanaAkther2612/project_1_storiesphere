@@ -8,6 +8,7 @@ class AddBookCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 320,
+
       margin: EdgeInsets.only(right: 12),
       padding: EdgeInsets.all(20),
       decoration: BoxDecoration(

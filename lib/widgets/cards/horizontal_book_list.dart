@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import '../cards/add_book_card.dart';
-import '../cards/book_card.dart';
+import 'package:storiesphere/widgets/cards/add_book_card.dart';
 
 class HorizontalBookList extends StatelessWidget {
   final List<Map<String, dynamic>> books = [
@@ -54,18 +53,74 @@ class HorizontalBookList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 280,
+      height: 254,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: books.length,
         itemBuilder: (context, index) {
-          final book = books[index];
-          if (book['isAddCard']) {
+          final Map<String, dynamic> book = books[index];
+          if (book['isAddBook'] == true) {
             return AddBookCard();
           } else {
             return BookCard(book: book);
           }
         },
+      ),
+    );
+  }
+}
+
+class BookCard extends StatelessWidget {
+  final Map<String, dynamic> book;
+  const BookCard({required this.book});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 280,
+      margin: EdgeInsets.only(right: 12),
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  book['day'],
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFFEDDEE5),
+                  ),
+                ),
+
+                Row(
+                  children: [
+                    Text(
+                      book['pages'],
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFFEDDEE5),
+                      ),
+                    ),
+                    Text(
+                      book['totalPages'],
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFFEDDEE5),
+                      ),
+                    ),
+                    SizedBox(width: 4),
+                    Icon(Icons.edit, size: 16, color: Color(0xFFEDDEE5)),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

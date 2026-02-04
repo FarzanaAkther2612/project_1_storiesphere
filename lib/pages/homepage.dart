@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:storiesphere/widgets/cards/add_book_card.dart';
 import 'package:storiesphere/widgets/cards/horizontal_book_list.dart';
 
 class Homepage extends StatefulWidget {

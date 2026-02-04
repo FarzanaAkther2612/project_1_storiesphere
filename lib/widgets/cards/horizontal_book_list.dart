@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../cards/add_book_card.dart';
 
 class HorizontalBookList extends StatelessWidget {
@@ -79,160 +80,70 @@ class BookCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 280,
-      margin: EdgeInsets.only(right: 12),
-      padding: EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.9),
-        borderRadius: BorderRadius.circular(20),
-      ),
+      width: 320,
+      margin: EdgeInsets.only(right: 30),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsetsGeometry.only(bottom: 8),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  book['day'],
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF9A8FB9),
-                  ),
-                ),
-                Row(
-                  children: [
-                    Text(
-                      book['pages'],
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.black87,
-                      ),
-                    ),
-                    Text(
-                      book['totalPages'],
-                      style: TextStyle(fontSize: 12, color: Colors.grey),
-                    ),
-                    SizedBox(width: 4),
-                    Icon(Icons.edit, size: 16, color: Colors.grey),
-                  ],
-                ),
-              ],
-            ),
-          ),
-
-          SizedBox(height: 12),
-
-          // Book Title
-          Text(
-            book['title'],
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: Colors.black87,
-            ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-
-          SizedBox(height: 12),
-
-          // Book Cover and Details Row
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // Book Cover
-              Container(
-                width: 80,
-                height: 120,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black26,
-                      blurRadius: 4,
-                      offset: Offset(2, 2),
-                    ),
-                  ],
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Image.asset(
-                    book['coverImage'],
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
-                        color: Colors.grey[300],
-                        child: Icon(Icons.book, size: 40, color: Colors.grey),
-                      );
-                    },
-                  ),
+              Text(
+                book['day'],
+                style: GoogleFonts.inter(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xFFEDDEE5),
                 ),
               ),
-
-              SizedBox(width: 12),
-
-              // Details Column
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Date
-                    Text(
-                      book['date'],
-                      style: TextStyle(fontSize: 12, color: Color(0xFFC4B5D3)),
+              // Page info with edit icon
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    book['pages'],
+                    style: GoogleFonts.inter(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w500,
+                      color: Color(0xFFEDDEE5),
                     ),
-                    Text(
-                      book['status'],
-                      style: TextStyle(fontSize: 12, color: Color(0xFFC4B5D3)),
+                  ),
+                  Text(
+                    book['totalPages'],
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Color(0xFFEDDEE5),
+                      fontWeight: FontWeight.w500,
                     ),
-
-                    SizedBox(height: 8),
-
-                    // No notes
-                    Row(
-                      children: [
-                        Icon(Icons.note_outlined, size: 16, color: Colors.grey),
-                        SizedBox(width: 4),
-                        Text(
-                          'No notes',
-                          style: TextStyle(fontSize: 12, color: Colors.grey),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                  ),
+                  SizedBox(width: 4),
+                  Icon(Icons.edit, size: 16, color: Color(0xFFEDDEE5)),
+                ],
               ),
             ],
           ),
-
-          SizedBox(height: 12),
-
-          // Bottom Action Buttons
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
+          Stack(
             children: [
-              // Play Button
               Container(
-                padding: EdgeInsets.all(8),
+                width: 320,
+                margin: const EdgeInsets.only(top: 14),
+                padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
                 decoration: BoxDecoration(
-                  color: Color(0xFFB8A8CC),
-                  borderRadius: BorderRadius.circular(8),
+                  color: Color(0xFFF5F5F5),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(10),
+                    topRight: Radius.circular(10),
+                    bottomLeft: Radius.circular(10),
+                    bottomRight: Radius.circular(80),
+                  ),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 10,
+                      offset: Offset(0, 6),
+                    ),
+                  ],
                 ),
-                child: Icon(Icons.play_arrow, color: Colors.white, size: 20),
-              ),
-              SizedBox(width: 8),
-              // Menu Button
-              Container(
-                padding: EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: Color(0xFFB8A8CC),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(Icons.menu, color: Colors.white, size: 20),
               ),
             ],
           ),

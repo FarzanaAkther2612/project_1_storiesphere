@@ -124,6 +124,7 @@ class BookCard extends StatelessWidget {
           ),
 
           Stack(
+            clipBehavior: Clip.none,
             children: [
               Container(
                 width: 320,
@@ -146,21 +147,88 @@ class BookCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      width: 40,
-                      height: 140,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        image: DecorationImage(
-                          fit: BoxFit.cover,
-                          image: AssetImage('assets/images/secrectgarden.png'),
-                        ),
+                    Text(
+                      book['title'],
+                      style: GoogleFonts.nunitoSans(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.black,
                       ),
                     ),
+                    const SizedBox(height: 24),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(width: 110),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              book['date'],
+                              style: GoogleFonts.hind(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w400,
+                                color: Color(0xFFBB96C1),
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              book['status'],
+                              style: GoogleFonts.hind(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w400,
+                                color: Color(0xFFBB96C1),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.chat,
+                                  size: 20,
+                                  color: Colors.grey[700],
+                                ),
+                                SizedBox(width: 8),
+                                Text(
+                                  "No notes",
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ],
+                ),
+              ),
+              Positioned(
+                left: 16,
+                top: 80,
+                child: Container(
+                  width: 90,
+                  height: 140,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                    image: DecorationImage(
+                      image: AssetImage(book['coverImage']),
+                      fit: BoxFit.cover,
+                    ),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Colors.black26,
+                        blurRadius: 6,
+                        offset: Offset(0, 4),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],

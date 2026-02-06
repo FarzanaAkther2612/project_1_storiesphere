@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:storiesphere/components/searchresult_tile.dart';
 import 'package:storiesphere/model/book_model.dart';
 import 'package:storiesphere/pages/overlay.dart';
+import 'package:storiesphere/services/book_service.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
@@ -12,28 +13,46 @@ class SearchPage extends StatefulWidget {
 
 class _SearchPageState extends State<SearchPage> {
 
-  final List<Book> _allBooks = Book.myLibrary();
-  List<Book> _searchResults = [];
-  
-  @override
-  void initState(){
-    super.initState();
+  final BookService _bookService = BookService();
+  final TextEditingController _searchController = TextEditingController();
 
-    _searchResults = _allBooks;
+  List<Book> _searchResults = [];
+  bool _isLoading = false;
+
+  @override
+  void dispose() {
+    _searchController.dispose(); 
+    super.dispose();
   }
 
-  void _searchBooks(String searchWord){
-    List<Book> results = [];
+  void _searchBooks(String searchWord) async{
     if (searchWord.isEmpty){
-      results = _allBooks;
-    }
-    else{
-      results = _allBooks.where((book) => book.name.toLowerCase().contains(searchWord.toLowerCase()) || book.author.toLowerCase().contains(searchWord.toLowerCase())).toList();
+      setState(() {
+        _searchResults = [];
+        _isLoading = false;
+      });
     }
 
-    setState(() {
-      _searchResults = results;
-    });
+    else{
+      setState(() {
+        _isLoading = true;
+      });
+      try {
+      final results = await _bookService.getBooks(searchWord);
+      
+      setState(() {
+        _searchResults = results;
+        _isLoading = false;
+      });
+
+    } catch (e) {
+      print("Search error: $e");
+      setState(() {
+        _isLoading = false;
+      });
+    }
+    }
+
   }
 
   @override
@@ -69,7 +88,7 @@ class _SearchPageState extends State<SearchPage> {
               ),
               child: IconButton(
                onPressed: (){
-                Navigator.push(context, MaterialPageRoute(builder: (context) => PagesOverlay()));
+                Navigator.push(context, MaterialPageRoute(builder: (context) => PagesOverlay())); //change to pop later
                },
                icon: Icon(
                 Icons.arrow_back_rounded,
@@ -99,14 +118,27 @@ class _SearchPageState extends State<SearchPage> {
               elevation: WidgetStatePropertyAll(3),
               padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 20.0)),
 
+              controller: _searchController,
+              trailing: [
+                if(_searchController.text.isNotEmpty)
+                IconButton(
+                  onPressed: (){
+                    _searchController.clear();
+                    _searchBooks("");
+                  }, 
+                  icon: Icon(Icons.clear_rounded)
+                  )
+                ],
               onChanged: (value) => _searchBooks(value),
 
             ),
           ),
 
           Expanded(
-            child: _searchResults.isEmpty 
-            ? Center( child: Text("No books found", style: Theme.of(context).textTheme.labelMedium,),) 
+            child: _isLoading ? Center(child: CircularProgressIndicator(),)
+            : _searchResults.isEmpty 
+            ? Center( child: Text(_searchController.text.isEmpty ? "Start typing to search" : "No books found", 
+                      style: Theme.of(context).textTheme.labelSmall,),) 
             : ListView.builder(
               itemCount: _searchResults.length,
               itemBuilder: (context, index){

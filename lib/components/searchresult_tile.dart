@@ -37,12 +37,14 @@ class SearchresultTile extends StatelessWidget {
                           Text(
                             bookName, 
                             style: Theme.of(context).textTheme.titleMedium,
-                            overflow: TextOverflow.fade,
+                            overflow: TextOverflow.ellipsis,
                             maxLines: 2,
                             ),
                           Text(
                             authorName, 
                             style: Theme.of(context).textTheme.labelSmall,
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1,
                             ),
                         ],
                       ),
@@ -65,7 +67,8 @@ class SearchresultTile extends StatelessWidget {
                 width: 5.0
               )
             ),
-            child: Image.network(bookCover, width: 70, height: 100,),
+            child: bookCover.isNotEmpty ? Image.network(bookCover, width: 70.0, height: 100.0, fit: BoxFit.cover,)
+            : Container(width: 70.0, height: 100.0, color: Colors.white70, child: Icon(Icons.book, color: Colors.grey),),
           ),
         )
       ]

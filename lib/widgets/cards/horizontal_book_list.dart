@@ -231,6 +231,78 @@ class BookCard extends StatelessWidget {
                   ),
                 ),
               ),
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: Container(
+                  height: 15,
+                  width: 320,
+
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFBB96C1),
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(10),
+                      topRight: Radius.circular(10),
+                    ),
+                  ),
+                ),
+              ),
+
+              const Positioned(
+                top: -6,
+                right: 0,
+                left: 0,
+
+                child: Center(
+                  child: Icon(
+                    Icons.bookmark,
+                    size: 42,
+                    color: Color(0xFFEDDEE5),
+                  ),
+                ),
+              ),
+              Positioned(
+                bottom: -16,
+                right: 27,
+                child: Container(
+                  width: 138,
+                  height: 46,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(24),
+                    color: Color(0xFF9992BF),
+                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+
+                    children: [
+                      IconButton(
+                        onPressed: () {},
+                        icon: Icon(Icons.play_circle_fill),
+                        color: Colors.grey[400],
+                        iconSize: 40,
+                        padding: EdgeInsets.zero,
+                        constraints: BoxConstraints(),
+                      ),
+                      SizedBox(width: 8),
+                      Container(height: 24, width: 2, color: Colors.grey),
+                      SizedBox(width: 8),
+
+                      IconButton(
+                        onPressed: () {},
+                        icon: Icon(Icons.delete),
+                        color: Colors.grey[400],
+                        iconSize: 40,
+                        padding: EdgeInsets.zero,
+                        constraints: BoxConstraints(),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
         ],

@@ -149,12 +149,18 @@ class BookCard extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Container(width: 40,height: 140,)
+                    Container(
+                      width: 40,
+                      height: 140,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8),
+                        image: DecorationImage(
+                          fit: BoxFit.cover,
+                          image: AssetImage('assets/images/secrectgarden.png'),
+                        ),
+                      ),
+                    ),
                   ],
-
-                ),
-
-                  
                 ),
               ),
             ],

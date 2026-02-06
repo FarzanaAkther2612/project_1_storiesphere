@@ -122,11 +122,13 @@ class BookCard extends StatelessWidget {
               ),
             ],
           ),
+
           Stack(
             children: [
               Container(
                 width: 320,
-                margin: const EdgeInsets.only(top: 14),
+                height: 200,
+                margin: const EdgeInsets.only(top: 4),
                 padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
                 decoration: BoxDecoration(
                   color: Color(0xFFF5F5F5),
@@ -143,6 +145,16 @@ class BookCard extends StatelessWidget {
                       offset: Offset(0, 6),
                     ),
                   ],
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Container(width: 40,height: 140,)
+                  ],
+
+                ),
+
+                  
                 ),
               ),
             ],

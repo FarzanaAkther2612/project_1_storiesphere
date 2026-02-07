@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:storiesphere/overlay.dart';
+import 'package:storiesphere/pages/profile.dart';
 import 'package:storiesphere/theme/darkmode.dart';
 import 'package:storiesphere/theme/lightmode.dart';
 
@@ -16,7 +17,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: lightMode,
       darkTheme: darkMode,
-      home: PagesOverlay(),
+      home: ProfilePage(),
     );
   }
 }

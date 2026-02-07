@@ -7,135 +7,105 @@ class STextTheme{
 
   static TextTheme lightTextTheme = TextTheme(
     
-    headlineLarge: GoogleFonts.albertSans(
-      fontSize: 32.0,
-      fontWeight: FontWeight.w800,
-      color: Colors.black,
-    ),
-    headlineMedium: GoogleFonts.albertSans(
-      fontSize: 28.0,
+    headlineLarge: GoogleFonts.nunitoSans(
+      fontSize: 30.0,
       fontWeight: FontWeight.w700,
       color: Colors.black,
     ),
-    headlineSmall: GoogleFonts.albertSans(
-      fontSize: 22.0,
+    headlineMedium: GoogleFonts.hind(
+      fontSize: 32.0,
       fontWeight: FontWeight.w600,
       color: Colors.black,
     ),
     
-    titleLarge: GoogleFonts.albertSans(
-      fontSize: 20.0,
+    titleLarge: GoogleFonts.nunitoSans(
+      fontSize: 28.0,
       fontWeight: FontWeight.w700,
       color: Colors.black,
     ),
-    titleMedium: GoogleFonts.albertSans(
+    titleMedium: GoogleFonts.nunitoSans(
       fontSize: 18.0,
-      fontWeight: FontWeight.w500,
-      color: Colors.black,
-    ),
-    titleSmall: GoogleFonts.albertSans(
-      fontSize: 12.0,
-      fontWeight: FontWeight.w500,
+      fontWeight: FontWeight.w900,
       color: Colors.black,
     ),
     
     bodyLarge: GoogleFonts.hind(
-      fontSize: 16.0,
-      fontWeight: FontWeight.w400,
+      fontSize: 20.0,
+      fontWeight: FontWeight.normal,
       color: Colors.black,
     ),
     bodyMedium: GoogleFonts.hind(
-      fontSize: 14.0,
-      fontWeight: FontWeight.w400,
-      color: Colors.black,
+      fontSize: 24.0,
+      fontWeight: FontWeight.w600,
+      color: Colors.black
     ),
     bodySmall: GoogleFonts.hind(
-      fontSize: 14.0,
-      fontWeight: FontWeight.w400,
+      fontSize: 18.0,
+      fontWeight: FontWeight.normal,
       color: Colors.black,
     ),
     
-    labelLarge: GoogleFonts.albertSans(
+    labelMedium: GoogleFonts.hind(
       fontSize: 16.0,
       fontWeight: FontWeight.w500,
       color: Colors.black,
     ),
-    labelMedium: GoogleFonts.albertSans(
-      fontSize: 12.0,
-      fontWeight: FontWeight.w500,
-      color: Colors.black,
-    ),
-    labelSmall: GoogleFonts.albertSans(
-      fontSize: 10.0,
-      fontWeight: FontWeight.w500,
-      color: Colors.black,
+    labelSmall: GoogleFonts.hind(
+      fontSize: 14.0,
+      fontWeight: FontWeight.normal,
+      color: Colors.black45,
     ),
   );
 
   static TextTheme darkTextTheme = TextTheme(
 
-    headlineLarge: GoogleFonts.albertSans(
-      fontSize: 32.0,
-      fontWeight: FontWeight.w800,
-      color: Colors.white,
-    ),
-    headlineMedium: GoogleFonts.albertSans(
-      fontSize: 28.0,
-      fontWeight: FontWeight.w700,
-      color: Colors.white,
-    ),
-    headlineSmall: GoogleFonts.albertSans(
-      fontSize: 22.0,
-      fontWeight: FontWeight.w600,
-      color: Colors.white,
-    ),
-    
-    titleLarge: GoogleFonts.albertSans(
-      fontSize: 20.0,
-      fontWeight: FontWeight.w700,
-      color: Colors.white,
-    ),
-    titleMedium: GoogleFonts.albertSans(
-      fontSize: 18.0,
-      fontWeight: FontWeight.w500,
-      color: Colors.white,
-    ),
-    titleSmall: GoogleFonts.albertSans(
-      fontSize: 12.0,
-      fontWeight: FontWeight.w500,
-      color: Colors.white,
-    ),
-    
-    bodyLarge: GoogleFonts.hind(
-      fontSize: 16.0,
-      fontWeight: FontWeight.w400,
-      color: Colors.white,
-    ),
-    bodyMedium: GoogleFonts.hind(
-      fontSize: 14.0,
-      fontWeight: FontWeight.w400,
-      color: Colors.white,
-    ),
-    bodySmall: GoogleFonts.hind(
-      fontSize: 14.0,
-      fontWeight: FontWeight.w400,
-      color: Colors.white,
-    ),
-    
-    labelLarge: GoogleFonts.albertSans(
-      fontSize: 16.0,
-      fontWeight: FontWeight.w500,
-      color: Colors.white,
-    ),
-    labelMedium: GoogleFonts.albertSans(
-      fontSize: 12.0,
-      fontWeight: FontWeight.w500,
-      color: Colors.white,
-    ),
-    labelSmall: GoogleFonts.albertSans(
-      fontSize: 10.0,
-      fontWeight: FontWeight.w500,
-      color: Colors.white,
-    ),
+    headlineLarge: GoogleFonts.nunitoSans(
+    fontSize: 30.0,
+    fontWeight: FontWeight.w700,
+    color: Colors.white,
+  ),
+  headlineMedium: GoogleFonts.hind(
+    fontSize: 32.0,
+    fontWeight: FontWeight.w600,
+    color: Colors.white,
+  ),
+  
+  titleLarge: GoogleFonts.nunitoSans(
+    fontSize: 28.0,
+    fontWeight: FontWeight.w700,
+    color: Colors.white,
+  ),
+  titleMedium: GoogleFonts.nunitoSans(
+    fontSize: 18.0,
+    fontWeight: FontWeight.w900,
+    color: Colors.white,
+  ),
+  
+  bodyLarge: GoogleFonts.hind(
+    fontSize: 20.0,
+    fontWeight: FontWeight.normal,
+    color: Colors.white,
+  ),
+  bodyMedium: GoogleFonts.hind(
+    fontSize: 24.0,
+    fontWeight: FontWeight.w600,
+    color: Colors.white,
+  ),
+  bodySmall: GoogleFonts.hind(
+    fontSize: 18.0,
+    fontWeight: FontWeight.normal,
+    color: Colors.white,
+  ),
+  
+  labelMedium: GoogleFonts.hind(
+    fontSize: 16.0,
+    fontWeight: FontWeight.w500,
+    color: Colors.white,
+  ),
+  labelSmall: GoogleFonts.hind(
+    fontSize: 12.0,
+    fontWeight: FontWeight.normal,
+    color: Colors.white,
+  ),
   );
 }

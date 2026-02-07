@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:storiesphere/pages/homepage.dart';
 import 'package:storiesphere/pages/overlay.dart';
 import 'package:storiesphere/pages/search_page.dart';
 import 'package:storiesphere/theme/darkmode.dart';
 import 'package:storiesphere/theme/lightmode.dart';
 
-void main(){
+void main() {
   runApp(MyApp());
 }
 
@@ -17,7 +18,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: lightMode,
       darkTheme: darkMode,
-      home: SearchPage(),
+      home: Homepage(),
     );
   }
 }

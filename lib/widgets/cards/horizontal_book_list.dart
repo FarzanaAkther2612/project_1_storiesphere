@@ -1,0 +1,312 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import '../cards/add_book_card.dart';
+
+class HorizontalBookList extends StatelessWidget {
+  final List<Map<String, dynamic>> books = [
+    {
+      'title': 'Add a book',
+      'subtitle': 'Is there a book you are reading?',
+      'isAddCard': true,
+    },
+    {
+      'title': 'The Secret Garden',
+      'day': 'Day 12',
+      'pages': 'p. 143',
+      'totalPages': '/260',
+      'date': '03/09/25',
+      'status': 'First reading',
+      'coverImage': 'assets/images/secret_garden.png',
+      'isAddCard': false,
+    },
+    {
+      'title': 'Harry Potter and\nthe Goblet of Fire',
+      'day': 'Day 15',
+      'pages': 'p. 230',
+      'totalPages': '/287',
+      'date': '20/05/25',
+      'status': 'First reading',
+      'coverImage': 'assets/images/harry_potter.png',
+      'isAddCard': false,
+    },
+    {
+      'title': 'The Kite Runner',
+      'day': 'Day 8',
+      'pages': 'p. 101',
+      'totalPages': '/275',
+      'date': '14/10/23',
+      'status': 'First reading',
+      'coverImage': 'assets/images/kite_runner.png',
+      'isAddCard': false,
+    },
+    {
+      'title': 'Dracula',
+      'day': 'Day 23',
+      'pages': 'p. 295',
+      'totalPages': '/310',
+      'date': '08/06/23',
+      'status': 'First reading',
+      'coverImage': 'assets/images/dracula.png',
+      'isAddCard': false,
+    },
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 254,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: books.length,
+        itemBuilder: (context, index) {
+          final Map<String, dynamic> book = books[index];
+
+          if (book['isAddCard'] == true) {
+            return AddBookCard();
+          } else {
+            return BookCard(book: book);
+          }
+        },
+      ),
+    );
+  }
+}
+
+class BookCard extends StatelessWidget {
+  final Map<String, dynamic> book;
+
+  const BookCard({required this.book});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 320,
+      margin: EdgeInsets.only(right: 30),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                book['day'],
+                style: GoogleFonts.inter(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xFFEDDEE5),
+                ),
+              ),
+              // Page info with edit icon
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    book['pages'],
+                    style: GoogleFonts.inter(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w500,
+                      color: Color(0xFFEDDEE5),
+                    ),
+                  ),
+                  Text(
+                    book['totalPages'],
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Color(0xFFEDDEE5),
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  SizedBox(width: 4),
+                  Icon(Icons.edit, size: 16, color: Color(0xFFEDDEE5)),
+                ],
+              ),
+            ],
+          ),
+
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Container(
+                width: 320,
+                height: 200,
+                margin: const EdgeInsets.only(top: 4),
+                padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
+                decoration: BoxDecoration(
+                  color: Color(0xFFF5F5F5),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(10),
+                    topRight: Radius.circular(10),
+                    bottomLeft: Radius.circular(10),
+                    bottomRight: Radius.circular(80),
+                  ),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 10,
+                      offset: Offset(0, 6),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      book['title'],
+                      style: GoogleFonts.nunitoSans(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.black,
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(width: 110),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              book['date'],
+                              style: GoogleFonts.hind(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w400,
+                                color: Color(0xFFBB96C1),
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              book['status'],
+                              style: GoogleFonts.hind(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w400,
+                                color: Color(0xFFBB96C1),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.chat,
+                                  size: 20,
+                                  color: Colors.grey[700],
+                                ),
+                                SizedBox(width: 8),
+                                Text(
+                                  "No notes",
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              Positioned(
+                left: 16,
+                top: 80,
+                child: Container(
+                  width: 90,
+                  height: 140,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                    image: DecorationImage(
+                      image: AssetImage(book['coverImage']),
+                      fit: BoxFit.cover,
+                    ),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Colors.black26,
+                        blurRadius: 6,
+                        offset: Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: Container(
+                  height: 15,
+                  width: 320,
+
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFBB96C1),
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(10),
+                      topRight: Radius.circular(10),
+                    ),
+                  ),
+                ),
+              ),
+
+              const Positioned(
+                top: -6,
+                right: 0,
+                left: 0,
+
+                child: Center(
+                  child: Icon(
+                    Icons.bookmark,
+                    size: 42,
+                    color: Color(0xFFEDDEE5),
+                  ),
+                ),
+              ),
+              Positioned(
+                bottom: -16,
+                right: 27,
+                child: Container(
+                  width: 138,
+                  height: 46,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(24),
+                    color: Color(0xFF9992BF),
+                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+
+                    children: [
+                      IconButton(
+                        onPressed: () {},
+                        icon: Icon(Icons.play_circle_fill),
+                        color: Colors.grey[400],
+                        iconSize: 40,
+                        padding: EdgeInsets.zero,
+                        constraints: BoxConstraints(),
+                      ),
+                      SizedBox(width: 8),
+                      Container(height: 24, width: 2, color: Colors.grey),
+                      SizedBox(width: 8),
+
+                      IconButton(
+                        onPressed: () {},
+                        icon: Icon(Icons.delete),
+                        color: Colors.grey[400],
+                        iconSize: 40,
+                        padding: EdgeInsets.zero,
+                        constraints: BoxConstraints(),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

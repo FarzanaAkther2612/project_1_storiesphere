@@ -15,5 +15,6 @@ ThemeData darkMode = ThemeData(
       surface: Color(0xFFD3D0E5),
       error: Color(0xFFFA5563),
     ),
+    textTheme: STextTheme.darkTextTheme,
   );
 

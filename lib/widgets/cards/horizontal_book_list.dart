@@ -293,7 +293,7 @@ class BookCard extends StatelessWidget {
 
                       IconButton(
                         onPressed: () {},
-                        icon: Icon(Icons.delete),
+                        icon: Icon(Icons.edit),
                         color: Colors.grey[400],
                         iconSize: 40,
                         padding: EdgeInsets.zero,

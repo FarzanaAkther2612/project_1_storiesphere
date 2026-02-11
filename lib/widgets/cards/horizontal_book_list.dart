@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:storiesphere/pages/reading_timer_screen.dart';
 import '../cards/add_book_card.dart';
 
 class HorizontalBookList extends StatelessWidget {
@@ -280,7 +281,15 @@ class BookCard extends StatelessWidget {
 
                     children: [
                       IconButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  ReadingTimerScreen(book: book),
+                            ),
+                          );
+                        },
                         icon: Icon(Icons.play_circle_fill),
                         color: Colors.grey[400],
                         iconSize: 40,

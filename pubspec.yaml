@@ -72,6 +72,21 @@ flutter:
       - assets/images/harry_potter.png
       - assets/images/kite_runner.png
       - assets/images/dracula.png
+      - assets/genre/adventurer.png
+      - assets/genre/classics.png
+      - assets/genre/crime-scene.png
+      - assets/genre/fairy.png
+      - assets/genre/fantasy.png
+      - assets/genre/ghost.png
+      - assets/genre/Historical.png
+      - assets/genre/literary.png
+      - assets/genre/mystery.png
+      - assets/genre/poetry.png
+      - assets/genre/romance.png
+      - assets/genre/science.png
+      - assets/genre/shortstory.png
+      - assets/genre/thriller.png
+      - assets/genre/yg.png
 
 
 

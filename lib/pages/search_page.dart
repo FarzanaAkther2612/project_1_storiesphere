@@ -1,4 +1,7 @@
+
 import 'package:flutter/material.dart';
+import 'package:storiesphere/components/filter.dart';
+import 'package:storiesphere/components/filter_chip.dart';
 import 'package:storiesphere/components/searchresult_tile.dart';
 import 'package:storiesphere/model/book_model.dart';
 import 'package:storiesphere/pages/overlay.dart';
@@ -18,6 +21,7 @@ class _SearchPageState extends State<SearchPage> {
 
   List<Book> _searchResults = [];
   bool _isLoading = false;
+  String selectedFilter = "";
 
   @override
   void dispose() {
@@ -55,6 +59,130 @@ class _SearchPageState extends State<SearchPage> {
 
   }
 
+  void _sortBy(){
+    selectedFilter = "";
+      showDialog(context: context, 
+      builder: (context) => StatefulBuilder(
+        builder: (context, setState) => AlertDialog(
+          scrollable: false,
+            title: Text(
+              'Sort By',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Color(0xFF2E2521),),
+              ),
+            backgroundColor: Theme.of(context).colorScheme.primary,
+            elevation: 5.0,
+            shadowColor: Colors.black54,
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ListTile(
+                  title: Text("New Releases", style: Theme.of(context).textTheme.labelMedium?.copyWith(color:Color(0xFF2E2521)),),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(14)),
+                  selected: selectedFilter == "New Releases",
+                  onTap: (){
+                    setState(() {
+                      selectedFilter = "New Releases";
+                    });
+                  },
+                  selectedTileColor: Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.8),
+                ),
+                ListTile(
+                  title: Text("Most Popular", style: Theme.of(context).textTheme.labelMedium?.copyWith(color:Color(0xFF2E2521)),),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(14)),
+                  selected: selectedFilter == "Most Popular",
+                  onTap: (){
+                    setState(() {
+                      selectedFilter = "Most Popular";
+                    });
+                  },
+                  selectedTileColor: Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.8),
+                ),
+                ListTile(
+                  title: Text("Top Ranked", style: Theme.of(context).textTheme.labelMedium?.copyWith(color:Color(0xFF2E2521)),),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(14)),
+                  selected: selectedFilter == "Top Ranked",
+                  onTap: (){
+                    setState(() {
+                      selectedFilter = "Top Ranked";
+                    });
+                  },
+                  selectedTileColor: Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.8),
+                ),
+              ],
+            ),
+          actions: [
+            Center(
+              child: TextButton(
+                onPressed: (){
+                  Navigator.pop(context);
+                }, 
+                style: TextButton.styleFrom(
+                  backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
+                  fixedSize: Size(double.maxFinite, double.infinity),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(14))
+                ),
+                child: Text("Apply", style: Theme.of(context).textTheme.labelMedium?.copyWith(color: Color(0xFF9992BF)),)
+                ),
+            )
+          ],
+        ),
+      )
+      );
+  }
+
+  void _genreFilter(){
+    showDialog(context: context, 
+      builder: (context) => StatefulBuilder(
+        builder: (context, setState) => AlertDialog(
+          scrollable: true,
+          title: Text(
+              'Filter By Genre',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Color(0xFF2E2521),),
+              ),
+          backgroundColor: Theme.of(context).colorScheme.primary,
+          elevation: 5.0,
+          shadowColor: Colors.black54,
+          content: GenereFilterChip(),
+          actions: [
+            Row(
+              children: [
+                Expanded(
+                  child: TextButton(
+                onPressed: (){
+                  Navigator.pop(context);
+                }, 
+                style: TextButton.styleFrom(
+                  backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                  side: BorderSide(color: Theme.of(context).colorScheme.secondaryContainer),
+                  fixedSize: Size(double.maxFinite, double.infinity),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(14))
+                ),
+                child: Text("Reset", style: Theme.of(context).textTheme.labelMedium?.copyWith(color: Color(0xFFD3D0E5)),)
+                ),
+                  ),
+                  SizedBox(width: 8.0,),
+                  Expanded(
+                  child: TextButton(
+                onPressed: (){
+                  Navigator.pop(context);
+                }, 
+                style: TextButton.styleFrom(
+                  backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
+                  fixedSize: Size(double.maxFinite, double.infinity),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(14))
+                ),
+                child: Text("Apply", style: Theme.of(context).textTheme.labelMedium?.copyWith(color: Color(0xFFD3D0E5)),)
+                ),
+                  )
+              ],
+            )
+          ],
+        )
+        )
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -69,7 +197,7 @@ class _SearchPageState extends State<SearchPage> {
             children: [
               Container(
               alignment: Alignment.center,
-              height: 65.0,
+              height: 65.0,  
               width: 70.0,
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.primary,
@@ -100,7 +228,7 @@ class _SearchPageState extends State<SearchPage> {
 
             SizedBox(width: 40.0,),
 
-            Text("Search a Book!"),
+            Text("Search a Book!", style: TextStyle(color: Theme.of(context).colorScheme.secondaryContainer),),
             ]
           ),
 
@@ -110,27 +238,43 @@ class _SearchPageState extends State<SearchPage> {
 
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 18.0),
-            child: SearchBar(
-              leading: Icon(Icons.search_rounded, color: Colors.black54,),
-              hintText: "Enter a book title...",
-              hintStyle: WidgetStatePropertyAll(Theme.of(context).textTheme.labelSmall),
-              backgroundColor: WidgetStatePropertyAll(Colors.white.withValues(alpha: 0.85)),
-              elevation: WidgetStatePropertyAll(3),
-              padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 20.0)),
+            child: Row(
+              children: [
+                Expanded(
+                  child: SearchBar(
+                  leading: Icon(Icons.search_rounded, color: Colors.black54,),
+                  hintText: "Enter a book title...",
+                  hintStyle: WidgetStatePropertyAll(Theme.of(context).textTheme.labelSmall),
+                  backgroundColor: WidgetStatePropertyAll(const Color.fromARGB(200, 255, 255, 255)),
+                  elevation: WidgetStatePropertyAll(5),
+                  shadowColor: WidgetStatePropertyAll(Colors.black45),
+                  padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 20.0)),
+                                
+                  controller: _searchController,
+                  trailing: [
+                    if(_searchController.text.isNotEmpty)
+                    IconButton(
+                      onPressed: (){
+                        _searchController.clear();
+                        _searchBooks("");
+                      }, 
+                      icon: Icon(Icons.clear_rounded)
+                      )
+                    ],
+                  onChanged: (value) => _searchBooks(value),
+                                
+                                ),
+                ),
 
-              controller: _searchController,
-              trailing: [
-                if(_searchController.text.isNotEmpty)
-                IconButton(
-                  onPressed: (){
-                    _searchController.clear();
-                    _searchBooks("");
-                  }, 
-                  icon: Icon(Icons.clear_rounded)
-                  )
-                ],
-              onChanged: (value) => _searchBooks(value),
+              SizedBox(width: 6.0,),
 
+              SearchFilter(onPressed: _sortBy,iconName: Icons.filter_list),
+
+              SizedBox(width: 6.0,),
+
+              SearchFilter(onPressed: _genreFilter,iconName: Icons.filter_vintage)
+
+            ]
             ),
           ),
 

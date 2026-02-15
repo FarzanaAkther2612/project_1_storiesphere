@@ -19,6 +19,7 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
   void _startTimer() {
     _timer = Timer.periodic(Duration(seconds: 1), (timer) {
       setState(() {
+        _seconds++;
         if (_seconds == 60) {
           _seconds = 0;
           _minutes++;
@@ -116,7 +117,157 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
                     _TimeDigit(_formatTime(_seconds)[1]),
                   ],
                 ),
+                SizedBox(height: 8),
+                Text(
+                  'Reading',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.black,
+                  ),
+                ),
               ],
+            ),
+            SizedBox(height: 30),
+            GestureDetector(
+              onTap: _toggleTimer,
+              child: Container(
+                width: 80,
+                height: 80,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Color(0xFFD9D9D9),
+                  border: BoxBorder.all(color: Color(0xFF9C8DB9), width: 4),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Color(0xFF9A8FB9).withOpacity(0.5),
+                      blurRadius: 30,
+                      spreadRadius: 10,
+                    ),
+                  ],
+                ),
+                child: Icon(
+                  _isPlaying ? Icons.pause : Icons.play_arrow,
+                  size: 34,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+            SizedBox(height: 24),
+            TextButton.icon(
+              onPressed: () {
+                print('countdown clicked');
+              },
+              label: Text(
+                'Set countdown',
+                style: TextStyle(fontSize: 20, color: Colors.black),
+              ),
+              icon: Icon(Icons.alarm, color: Colors.grey[700], size: 40),
+              style: TextButton.styleFrom(
+                backgroundColor: Color(0xFFC3A8CC),
+                padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadiusGeometry.circular(80),
+                ),
+              ),
+            ),
+            Spacer(),
+            Container(
+              margin: EdgeInsets.all(20),
+              padding: EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Color(0xFFC3A8CC),
+                borderRadius: BorderRadius.circular(20),
+                border: BoxBorder.all(color: Colors.black),
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 90,
+                    height: 130,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black26,
+                          blurRadius: 4,
+                          offset: Offset(2, 2),
+                        ),
+                      ],
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadiusGeometry.circular(8),
+                      child: Image.asset(
+                        widget.book['coverImage'] ?? '',
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          widget.book['title'] ?? 'Unknown Book',
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.black,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          widget.book['auther'] ?? 'Unknown auther',
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Colors.black,
+                            fontWeight: FontWeight.w300,
+                          ),
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          widget.book['pages'] ?? 'p.0',
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Colors.black,
+                            fontWeight: FontWeight.w300,
+                          ),
+                        ),
+
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          //crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              'Notes',
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Colors.black,
+                                decoration: TextDecoration.underline,
+                              ),
+                            ),
+                            Container(
+                              padding: EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: Color(0xFF9992BF),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                Icons.note_add,
+                                color: Colors.grey[700],
+                                size: 30,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),

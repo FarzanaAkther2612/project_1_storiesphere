@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:storiesphere/pages/BookDetailScreen.dart';
 import 'package:storiesphere/pages/reading_timer_screen.dart';
 import '../cards/add_book_card.dart';
 
@@ -80,241 +81,249 @@ class BookCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 320,
-      margin: EdgeInsets.only(right: 30),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                book['day'],
-                style: GoogleFonts.inter(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w500,
-                  color: Color(0xFFEDDEE5),
-                ),
-              ),
-              // Page info with edit icon
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    book['pages'],
-                    style: GoogleFonts.inter(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFFEDDEE5),
-                    ),
-                  ),
-                  Text(
-                    book['totalPages'],
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Color(0xFFEDDEE5),
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  SizedBox(width: 4),
-                  Icon(Icons.edit, size: 16, color: Color(0xFFEDDEE5)),
-                ],
-              ),
-            ],
-          ),
-
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Container(
-                width: 320,
-                height: 200,
-                margin: const EdgeInsets.only(top: 4),
-                padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
-                decoration: BoxDecoration(
-                  color: Color(0xFFF5F5F5),
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(10),
-                    topRight: Radius.circular(10),
-                    bottomLeft: Radius.circular(10),
-                    bottomRight: Radius.circular(80),
-                  ),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Colors.black12,
-                      blurRadius: 10,
-                      offset: Offset(0, 6),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      book['title'],
-                      style: GoogleFonts.nunitoSans(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w500,
-                        color: Colors.black,
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(width: 110),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              book['date'],
-                              style: GoogleFonts.hind(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w400,
-                                color: Color(0xFFBB96C1),
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              book['status'],
-                              style: GoogleFonts.hind(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w400,
-                                color: Color(0xFFBB96C1),
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.chat,
-                                  size: 20,
-                                  color: Colors.grey[700],
-                                ),
-                                SizedBox(width: 8),
-                                Text(
-                                  "No notes",
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: Colors.black,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              Positioned(
-                left: 16,
-                top: 80,
-                child: Container(
-                  width: 90,
-                  height: 140,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    image: DecorationImage(
-                      image: AssetImage(book['coverImage']),
-                      fit: BoxFit.cover,
-                    ),
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Colors.black26,
-                        blurRadius: 6,
-                        offset: Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: Container(
-                  height: 15,
-                  width: 320,
-
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFBB96C1),
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(10),
-                      topRight: Radius.circular(10),
-                    ),
-                  ),
-                ),
-              ),
-
-              const Positioned(
-                top: -6,
-                right: 0,
-                left: 0,
-
-                child: Center(
-                  child: Icon(
-                    Icons.bookmark,
-                    size: 42,
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => BookDetailScreen(book: book)),
+        );
+      },
+      child: Container(
+        width: 320,
+        margin: EdgeInsets.only(right: 30),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  book['day'],
+                  style: GoogleFonts.inter(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w500,
                     color: Color(0xFFEDDEE5),
                   ),
                 ),
-              ),
-              Positioned(
-                bottom: -16,
-                right: 27,
-                child: Container(
-                  width: 138,
-                  height: 46,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(24),
-                    color: Color(0xFF9992BF),
-                  ),
-                  padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-
-                    children: [
-                      IconButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  ReadingTimerScreen(book: book),
-                            ),
-                          );
-                        },
-                        icon: Icon(Icons.play_circle_fill),
-                        color: Colors.grey[400],
-                        iconSize: 40,
-                        padding: EdgeInsets.zero,
-                        constraints: BoxConstraints(),
+                // Page info with edit icon
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      book['pages'],
+                      style: GoogleFonts.inter(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFFEDDEE5),
                       ),
-                      SizedBox(width: 8),
-                      Container(height: 24, width: 2, color: Colors.grey),
-                      SizedBox(width: 8),
+                    ),
+                    Text(
+                      book['totalPages'],
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Color(0xFFEDDEE5),
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    SizedBox(width: 4),
+                    Icon(Icons.edit, size: 16, color: Color(0xFFEDDEE5)),
+                  ],
+                ),
+              ],
+            ),
 
-                      IconButton(
-                        onPressed: () {},
-                        icon: Icon(Icons.edit),
-                        color: Colors.grey[400],
-                        iconSize: 40,
-                        padding: EdgeInsets.zero,
-                        constraints: BoxConstraints(),
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  width: 320,
+                  height: 200,
+                  margin: const EdgeInsets.only(top: 4),
+                  padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
+                  decoration: BoxDecoration(
+                    color: Color(0xFFF5F5F5),
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(10),
+                      topRight: Radius.circular(10),
+                      bottomLeft: Radius.circular(10),
+                      bottomRight: Radius.circular(80),
+                    ),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Colors.black12,
+                        blurRadius: 10,
+                        offset: Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        book['title'],
+                        style: GoogleFonts.nunitoSans(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.black,
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(width: 110),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                book['date'],
+                                style: GoogleFonts.hind(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w400,
+                                  color: Color(0xFFBB96C1),
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                book['status'],
+                                style: GoogleFonts.hind(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w400,
+                                  color: Color(0xFFBB96C1),
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.chat,
+                                    size: 20,
+                                    color: Colors.grey[700],
+                                  ),
+                                  SizedBox(width: 8),
+                                  Text(
+                                    "No notes",
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
                     ],
                   ),
                 ),
-              ),
-            ],
-          ),
-        ],
+                Positioned(
+                  left: 16,
+                  top: 80,
+                  child: Container(
+                    width: 90,
+                    height: 140,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      image: DecorationImage(
+                        image: AssetImage(book['coverImage']),
+                        fit: BoxFit.cover,
+                      ),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Colors.black26,
+                          blurRadius: 6,
+                          offset: Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: Container(
+                    height: 15,
+                    width: 320,
+
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFBB96C1),
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(10),
+                        topRight: Radius.circular(10),
+                      ),
+                    ),
+                  ),
+                ),
+
+                const Positioned(
+                  top: -6,
+                  right: 0,
+                  left: 0,
+
+                  child: Center(
+                    child: Icon(
+                      Icons.bookmark,
+                      size: 42,
+                      color: Color(0xFFEDDEE5),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  bottom: -16,
+                  right: 27,
+                  child: Container(
+                    width: 138,
+                    height: 46,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(24),
+                      color: Color(0xFF9992BF),
+                    ),
+                    padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+
+                      children: [
+                        IconButton(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    ReadingTimerScreen(book: book),
+                              ),
+                            );
+                          },
+                          icon: Icon(Icons.play_circle_fill),
+                          color: Colors.grey[400],
+                          iconSize: 40,
+                          padding: EdgeInsets.zero,
+                          constraints: BoxConstraints(),
+                        ),
+                        SizedBox(width: 8),
+                        Container(height: 24, width: 2, color: Colors.grey),
+                        SizedBox(width: 8),
+
+                        IconButton(
+                          onPressed: () {},
+                          icon: Icon(Icons.edit),
+                          color: Colors.grey[400],
+                          iconSize: 40,
+                          padding: EdgeInsets.zero,
+                          constraints: BoxConstraints(),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

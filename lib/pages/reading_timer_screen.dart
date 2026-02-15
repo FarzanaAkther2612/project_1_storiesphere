@@ -55,8 +55,13 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Color backgroundColor = _isPlaying ? Color(0xFFD3D0E5) : Color(0xFFEDDEE5);
+
+    Color cardColor = _isPlaying ? Color(0xFFD3D0E5) : Color(0xFFEDDEE5);
+
     return Scaffold(
-      backgroundColor: Color(0xFFD3D0E5),
+      backgroundColor: backgroundColor,
+
       body: SafeArea(
         child: Column(
           children: [
@@ -176,7 +181,7 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
               margin: EdgeInsets.all(20),
               padding: EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Color(0xFFC3A8CC),
+                color: cardColor,
                 borderRadius: BorderRadius.circular(20),
                 border: BoxBorder.all(color: Colors.black),
               ),

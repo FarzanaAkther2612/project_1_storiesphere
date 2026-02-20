@@ -5,6 +5,7 @@ class Book {
   String description;
   String publishedDate;
   String imageURL;
+  double rating;
   int pages;
   bool isFiction;
   List<String> genre;
@@ -17,6 +18,7 @@ class Book {
     required this.description,
     required this.publishedDate,
     required this.imageURL,
+    required this.rating,
     required this.pages,
     required this.isFiction,
     required this.genre,
@@ -36,6 +38,7 @@ class Book {
       description: info['description'] ?? 'No description available', 
       publishedDate: info['publishedDate'] ?? 'Date Unknown',
       imageURL: info['imageLinks']?['thumbnail']?.replaceFirst('http', 'https') ?? '', 
+      rating: (info['averageRating'] ?? 0.0).toDouble(),
       pages: info['pageCount'] ?? 'Unknown', 
       isFiction: checkFiction, 
       genre: categories.isEmpty ? ['General'] : categories,

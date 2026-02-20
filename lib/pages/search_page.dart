@@ -1,7 +1,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:storiesphere/components/filter.dart';
-import 'package:storiesphere/components/filter_chip.dart';
 import 'package:storiesphere/components/searchresult_tile.dart';
 import 'package:storiesphere/model/book_model.dart';
 import 'package:storiesphere/pages/overlay.dart';
@@ -19,6 +18,44 @@ class _SearchPageState extends State<SearchPage> {
   final BookService _bookService = BookService();
   final TextEditingController _searchController = TextEditingController();
 
+  final List<String> genreChips = [
+    "Adventure",
+    "Horror",
+    "Humor",
+    "Young Adult",
+    "Science Fiction",
+    "Crime",
+    "Classics",
+    "Romance",
+    "Fantasy",
+    "Fairy Tales",
+    "Historical Fiction",
+    "Poetry",
+    "Short Story",
+    "Literary",
+    "Thriller"
+  ];
+
+  final List<String> genreAvatar = [
+    "assets/genre/adventurer.png",   
+    "assets/genre/ghost.png",        
+    "assets/genre/humor.png",      
+    "assets/genre/yg.png",           
+    "assets/genre/science.png",      
+    "assets/genre/crime-scene.png",  
+    "assets/genre/classics.png",     
+    "assets/genre/romance.png",   
+    "assets/genre/fantasy.png",     
+    "assets/genre/fairy.png",      
+    "assets/genre/Historical.png",   
+    "assets/genre/poetry.png",     
+    "assets/genre/shortstory.png",  
+    "assets/genre/literary.png",   
+    "assets/genre/thriller.png",
+  ];
+
+  String _selectedChips = "";
+
   List<Book> _searchResults = [];
   bool _isLoading = false;
   String selectedFilter = "";
@@ -30,7 +67,7 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   void _searchBooks(String searchWord) async{
-    if (searchWord.isEmpty){
+    if (searchWord.isEmpty && selectedFilter.isEmpty && _selectedChips.isEmpty){
       setState(() {
         _searchResults = [];
         _isLoading = false;
@@ -38,11 +75,23 @@ class _SearchPageState extends State<SearchPage> {
     }
 
     else{
+      
       setState(() {
         _isLoading = true;
       });
       try {
-      final results = await _bookService.getBooks(searchWord);
+        String finalQuery = searchWord.isEmpty 
+        ? _selectedChips.isNotEmpty
+          ? 'subject:"${_selectedChips.toLowerCase()}"' : "subject:fiction"
+        : searchWord;
+
+      var results = await _bookService.getBooks(finalQuery, orderSort: selectedFilter);
+
+
+
+      if(selectedFilter == "Top Ranked"){
+        results.sort((a,b) => b.rating.compareTo(a.rating));
+      }
       
       setState(() {
         _searchResults = results;
@@ -116,6 +165,8 @@ class _SearchPageState extends State<SearchPage> {
               child: TextButton(
                 onPressed: (){
                   Navigator.pop(context);
+
+                  _searchBooks(_searchController.text);
                 }, 
                 style: TextButton.styleFrom(
                   backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
@@ -132,6 +183,8 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   void _genreFilter(){
+    String tempSelected = _selectedChips;
+
     showDialog(context: context, 
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
@@ -143,13 +196,46 @@ class _SearchPageState extends State<SearchPage> {
           backgroundColor: Theme.of(context).colorScheme.primary,
           elevation: 5.0,
           shadowColor: Colors.black54,
-          content: GenereFilterChip(),
+          content: Wrap(
+              spacing: 8.0,
+              children: 
+                List.generate(
+                  genreChips.length, 
+                  (index) => FilterChip(
+                  backgroundColor: Theme.of(context).colorScheme.secondary,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(30), side: BorderSide(color: Theme.of(context).colorScheme.primaryContainer)),
+                  label: Text(
+                    genreChips[index],
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(color: tempSelected == (genreChips[index]) ? Colors.white60 : Colors.black54),
+                  ), 
+                  avatar: Image.asset(genreAvatar[index]),
+                  onSelected: (bool value){
+                      setState(() {
+                        if(value){
+                          tempSelected = genreChips[index];
+                        }
+                        else{
+                          tempSelected = "";
+                        }
+                      });
+                  },
+                  selected: tempSelected == (genreChips[index]),
+                  selectedColor: Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.85),
+                  showCheckmark: false,
+                  )
+                )
+            ),
           actions: [
             Row(
               children: [
                 Expanded(
                   child: TextButton(
                 onPressed: (){
+                  setState((){
+                    tempSelected = "";
+                    _selectedChips = "";
+                  }
+                  );
                   Navigator.pop(context);
                 }, 
                 style: TextButton.styleFrom(
@@ -165,7 +251,11 @@ class _SearchPageState extends State<SearchPage> {
                   Expanded(
                   child: TextButton(
                 onPressed: (){
-                  Navigator.pop(context);
+                  setState(() {
+                      _selectedChips = tempSelected;
+                    });
+                    Navigator.pop(context);
+                    _searchBooks(_searchController.text);
                 }, 
                 style: TextButton.styleFrom(
                   backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
@@ -281,7 +371,7 @@ class _SearchPageState extends State<SearchPage> {
           Expanded(
             child: _isLoading ? Center(child: CircularProgressIndicator(),)
             : _searchResults.isEmpty 
-            ? Center( child: Text(_searchController.text.isEmpty ? "Start typing to search" : "No books found", 
+            ? Center( child: Text((_searchController.text.isEmpty && selectedFilter.isEmpty && _selectedChips.isEmpty) ? "Start typing to search" : "No books found", 
                       style: Theme.of(context).textTheme.labelSmall,),) 
             : ListView.builder(
               itemCount: _searchResults.length,

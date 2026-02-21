@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:storiesphere/components/filter.dart';
 import 'package:storiesphere/components/searchresult_tile.dart';
 import 'package:storiesphere/model/book_model.dart';
+import 'package:storiesphere/pages/bookdetail.dart';
 import 'package:storiesphere/pages/overlay.dart';
 import 'package:storiesphere/services/book_service.dart';
 
@@ -376,11 +377,15 @@ class _SearchPageState extends State<SearchPage> {
             : ListView.builder(
               itemCount: _searchResults.length,
               itemBuilder: (context, index){
-                return SearchresultTile(
-                  bookName: _searchResults[index].name, 
-                  authorName: _searchResults[index].author, 
-                  bookCover: _searchResults[index].imageURL,
-                  );
+                final book = _searchResults[index];
+                return GestureDetector(
+                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => BookDetailPage(book: book,))),
+                  child: SearchresultTile(
+                    bookName: _searchResults[index].name, 
+                    authorName: _searchResults[index].author, 
+                    bookCover: _searchResults[index].imageURL,
+                    ),
+                );
               }
               )
             ),

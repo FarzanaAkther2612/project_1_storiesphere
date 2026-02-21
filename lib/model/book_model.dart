@@ -39,9 +39,12 @@ class Book {
       publishedDate: info['publishedDate'] ?? 'Date Unknown',
       imageURL: info['imageLinks']?['thumbnail']?.replaceFirst('http', 'https') ?? '', 
       rating: (info['averageRating'] ?? 0.0).toDouble(),
-      pages: info['pageCount'] ?? 'Unknown', 
+      pages: info['pageCount'] ?? 0, 
       isFiction: checkFiction, 
-      genre: categories.isEmpty ? ['General'] : categories,
+      genre: categories.isEmpty ? ['General'] : categories
+        .expand((c) => c.split(' / ')) // This breaks "Fiction / Mystery" into ["Fiction", "Mystery"]
+        .map((e) => e.trim())          // Removes accidental whitespac                  // (Optional) avoids "Fiction", "Fiction"
+        .toList(),
       );
   }
 

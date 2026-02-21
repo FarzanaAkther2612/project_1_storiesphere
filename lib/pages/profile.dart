@@ -21,20 +21,33 @@ class _ProfilePageState extends State<ProfilePage> {
             height: 150,
             color: Theme.of(context).colorScheme.tertiary,
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
               IconButton(onPressed: (){
                 Navigator.push(context, MaterialPageRoute(
                   builder: (context) => EditProfilePage()),);},
               icon: Icon(Icons.edit,
               color: Color(0xB32E2521),
-              size: 30,),),
-              Text("Profile", style: GoogleFonts.nunitoSans(
-                    fontSize: 34,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF2E2521)
-                  )), 
-               SizedBox(width: 48),
+              size: 26),),
+              Expanded(
+                child: Center(
+                  child: Text("Profile", style: GoogleFonts.nunitoSans(
+                        fontSize: 34,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF2E2521)
+                      )),
+                ),
+              ), 
+              Padding(
+                padding: const EdgeInsets.only(right: 16),
+                child: CircleAvatar(
+                  radius: 26,
+                  backgroundColor: Colors.white,
+                  child: Icon(Icons.person,
+                  color: Color(0xB32E2521),
+                  size: 26),
+                ),
+              ),
+               
               ],
             ),
           ),
@@ -49,14 +62,7 @@ class _ProfilePageState extends State<ProfilePage> {
                  ),
                  child: SingleChildScrollView(
                    child: Column(
-                    children: [CircleAvatar(
-                      radius: 30,
-                      backgroundColor: Colors.white,
-                      child: Icon(Icons.person,
-                      color: Color(0xB32E2521),
-                      size: 30,),
-                    ),
-                    SizedBox(height: 6,),
+                    children: [
                     Text("Storiesphere", style: GoogleFonts.nunitoSans(
                       fontSize: 34,
                       fontWeight: FontWeight.bold,
@@ -67,6 +73,8 @@ class _ProfilePageState extends State<ProfilePage> {
                       fontSize: 20,
                       color: Color(0xB32E2521)
                     ),),
+                    SizedBox(height: 6,),
+                    Text("bio"),
                     SizedBox(height: 8),
                     Container(
                       margin: EdgeInsets.all(20),
@@ -171,48 +179,51 @@ class _ProfilePageState extends State<ProfilePage> {
                             color: Color(0x809992BF),
                             borderRadius: BorderRadius.circular(30),
                            ),
-                           child: Column(
-                             children: [
-                               Expanded(
-                                 child: ListView(
-                                  padding: EdgeInsets.zero,
-                                  children: [
-                                    SizedBox(height: 12),
-                                    _menuItem(Icons.star, "Reviews"),
-                                    _menuItem(Icons.history, "History"),
-                                    _menuItem(Icons.bar_chart, "Statistics"),
-                                    _menuItem(Icons.bookmark, "Wishlist"),
-                                  ],
+                           child: Padding(
+                             padding: const EdgeInsets.symmetric(vertical: 16),
+                             child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                               children: [
+                                 Flexible(
+                                   child: ListView(
+                                    padding: EdgeInsets.zero,
+                                    children: [
+                                      SizedBox(height: 12),
+                                      _menuItem(Icons.star, "Reviews"),
+                                      _menuItem(Icons.history, "History"),
+                                      _menuItem(Icons.bar_chart, "Statistics"),
+                                    ],
+                                   ),
                                  ),
-                               ),
-                         Container(
-                            margin: EdgeInsets.fromLTRB(16, 8, 16, 16),
-                            height: 50,
-                            width: 280,
-                            decoration: BoxDecoration(
-                              color: Color(0x809992BF),
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(20),
-                              onTap: (){
-                                print("LOGOUT");
-                              },
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(Icons.logout, color: Color(0xB32E2521)),
-                                  Text("Log out", style: GoogleFonts.hind(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w500,
-                                    color: Colors.redAccent,
-                                  ),)
-                                ],
+                                                      Container(
+                              margin: EdgeInsets.fromLTRB(16, 8, 16, 16),
+                              height: 50,
+                              width: 280,
+                              decoration: BoxDecoration(
+                                color: Color(0x809992BF),
+                                borderRadius: BorderRadius.circular(20),
                               ),
-                            ),
-                            
-                            )
-                             ],
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(20),
+                                onTap: (){
+                                  print("LOGOUT");
+                                },
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(Icons.logout, color: Color(0xB32E2521)),
+                                    Text("Log out", style: GoogleFonts.hind(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.redAccent,
+                                    ),)
+                                  ],
+                                ),
+                              ),
+                              
+                              )
+                               ],
+                             ),
                            ),
                          ),
                          

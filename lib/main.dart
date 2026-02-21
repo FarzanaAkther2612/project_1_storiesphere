@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:storiesphere/pages/Registrationpage.dart';
+import 'package:storiesphere/pages/edit_profile.dart';
+import 'package:storiesphere/pages/loginpage.dart';
 import 'package:storiesphere/pages/profile.dart';
 import 'package:storiesphere/pages/homepage.dart';
 import 'package:storiesphere/pages/overlay.dart';
@@ -20,7 +23,7 @@ class MyApp extends StatelessWidget {
       theme: lightMode,
       darkTheme: darkMode,
 
-      home: Homepage(),
+      home:  ProfilePage(),
     );
   }
 }

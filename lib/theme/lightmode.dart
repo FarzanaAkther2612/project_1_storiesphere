@@ -11,7 +11,7 @@ ThemeData lightMode = ThemeData(
       tertiary: Color(0xFFEDDEE5),
       primaryContainer: Color(0xFF6C5F8D), 
       secondaryContainer: Color(0xFF4C406E), 
-      inversePrimary: Color(0xFFF5F5F5),
+      inversePrimary: Colors.white60,
       surface: Color(0xFFD3D0E5),
       error: Color(0xFFFA5563),
     ),

@@ -97,18 +97,37 @@ class BookDetailPageState extends State<BookDetailPage> {
                                         "${book.rating}",
                                         style: Theme.of(context).textTheme.labelMedium,
                                       ),
-                                      Icon(Icons.star, color: Colors.amber,)
+                                      SizedBox(width: 4.0,),
+                                      Icon(Icons.star, color: const Color.fromARGB(162, 255, 193, 7), size: 20,)
         
                                     ],
                                   ),
                                   SizedBox(height: 2.0,),
         
-                                  Text(
+                                  Row(
+                                    children: [
+                                      Text(
                                     "${book.pages} pages",
                                     style: Theme.of(context).textTheme.labelSmall,
                                     overflow: TextOverflow.fade,
                                     maxLines: 3,
                                   ),
+                                  SizedBox(width: 6.0,),
+                                  
+                                  Icon(Icons.circle, size: 6.0, color: Colors.black45,),
+
+                                  SizedBox(width: 6.0,),
+
+                                  Text(
+                                    book.publishedDate.substring(0,4),
+                                    style: Theme.of(context).textTheme.labelSmall,
+                                    overflow: TextOverflow.fade,
+                                    maxLines: 3,
+                                  ),
+                                  
+                                    ],
+                                  ),
+                                  SizedBox(height: 2.0,),
                                   
                             ],
                           ),
@@ -116,29 +135,33 @@ class BookDetailPageState extends State<BookDetailPage> {
                       ],
                     ),
                   ),
-        
-        
-                  SizedBox(height: 40,),
-                  Divider(
-                    indent: 20.0,
-                    endIndent: 20.0,
-                    color: Colors.black26,
-                  ),
-        
+                  SizedBox(height: 15,),
+
                   //genre chips
-                  Wrap(
-                    alignment: WrapAlignment.start,
-                    spacing: 8.0,
-                    children: 
-                      List.generate(
-                        book.genre.length, 
-                        (index) => Chip(
-                          label: Text(
-                            book.genre[index],
-                          )
-                          )
-                        )
-                    ,
+                  Row(
+                    children: [
+                      SizedBox(width: 30.0,),
+
+                      Wrap(
+                        alignment: WrapAlignment.start,
+                        spacing: 8.0,
+                        children: 
+                          List.generate(
+                            book.genre.length, 
+                            (index) => Chip(
+                              backgroundColor: Colors.white12,
+                              label: Text(
+                                book.genre[index],
+                              )
+                              )
+                            )
+                        ,
+                      ),
+
+                      SizedBox(width: 6.0),
+
+                      Icon(Icons.label_outline_rounded, color: Theme.of(context).colorScheme.secondaryContainer,)
+                    ],
                   ),
         
                   Divider(
@@ -152,12 +175,78 @@ class BookDetailPageState extends State<BookDetailPage> {
                       style: Theme.of(context).textTheme.bodyMedium,
                   ),
                   
-                  Text(
-                    book.description,
-                    style: Theme.of(context).textTheme.labelSmall,
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20.0,10.0,20.0,10.0),
+                    child: Text(
+                      book.description,
+                      style: Theme.of(context).textTheme.labelSmall,
+                    ),
+                  ),
+
+                  Divider(
+                    indent: 20.0,
+                    endIndent: 20.0,
+                    color: Colors.black26,
+                  ),
+
+                  Padding(
+                    padding: const EdgeInsets.only(left: 30),
+                    child: Align(
+                      alignment: Alignment.topLeft,
+                      child: Text(
+                        "Reviews",
+                          style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ),
+                  ),
+                  
+
+                  //review text field[needs fxings]
+                  Padding(
+                    padding: const EdgeInsets.all(14.0),
+                    child: TextField(
+                      decoration: InputDecoration(
+                        hint: Text("Leave a review...", style: Theme.of(context).textTheme.labelSmall,),
+                        filled: true,
+                        fillColor: Theme.of(context).colorScheme.secondary,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(20.0),
+                          borderSide: BorderSide(
+                            color: Theme.of(context).colorScheme.primaryContainer,
+                            width: 1.2,
+                          )
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(20.0),
+                          borderSide: BorderSide(
+                            color: Theme.of(context).colorScheme.primaryContainer,
+                            width: 1.2,
+                          )
+                        )
+                      ),
+                    ),
+                  ),
+
+                  //post button[does not work yet]
+                  Padding(
+                    padding: const EdgeInsets.only(right: 20),
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        style: TextButton.styleFrom(
+                          backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                        ),
+                        onPressed: (){}, 
+                        child: Text("Post", style: TextStyle(color: Theme.of(context).colorScheme.inversePrimary),),
+                        ),
+                    ),
+                  ),
+
+                  Divider(
+                    color: Colors.black26,
                   ),
         
-                  SizedBox(height: 300,)
+                  SizedBox(height: 100,)
                 ],
               ),
             )

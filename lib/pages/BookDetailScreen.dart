@@ -91,6 +91,18 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
                       ),
                     ),
                   ),
+                  SizedBox(height: 30),
+                  Padding(
+                    padding: EdgeInsetsGeometry.symmetric(horizontal: 20),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _buildbookcover(),
+                        SizedBox(width: 20),
+                        Expanded(child: _buildbookdetails()),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -99,4 +111,21 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
       ),
     );
   }
+}
+
+Widget _buildbookcover() {
+  return Container(
+    height: 250,
+    width: 150,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(16),
+      boxShadow: [
+        BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 4)),
+      ],
+    ),
+    child: ClipRRect(
+      borderRadius: BorderRadiusGeometry.circular(16),
+      child: Image.asset(widget.book['coverImage'] ?? '', fit: BoxFit.cover,errorBuilder: (context, error, stackTrace) { return Container()},),
+    ),
+  );
 }

@@ -157,6 +157,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             filled: true,
                             fillColor: Color(0xFFDAD6EB)
                             ),
+                            onChanged: (_) => setState(() {}),
                           
                           ),
                         ),

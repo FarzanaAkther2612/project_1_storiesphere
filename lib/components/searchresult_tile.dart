@@ -68,7 +68,7 @@ class SearchresultTile extends StatelessWidget {
               )
             ),
             child: bookCover.isNotEmpty ? Image.network(bookCover, width: 70.0, height: 100.0, fit: BoxFit.cover,)
-            : Container(width: 70.0, height: 100.0, color: Colors.white70, child: Icon(Icons.book, color: Colors.grey),),
+            : Container(width: 70.0, height: 100.0, color: Colors.white70, child: Icon(Icons.book, color: Colors.black54),),
           ),
         )
       ]

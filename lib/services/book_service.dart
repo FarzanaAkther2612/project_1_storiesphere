@@ -7,11 +7,22 @@ class BookService {
 
   String apiKey = 'AIzaSyBQ15uTjxzDGYvpQgJkk1yl1PW2W9TKBHo';
 
-  Future<List<Book>> getBooks(String query) async {
+  Future<List<Book>> getBooks(String query, {String? orderSort}) async {
 
     final encodedQuery = Uri.encodeComponent(query);
+
+    String apiSort = "";
+
+    if(orderSort == "New Releases"){
+      apiSort = "newest";
+    }
+    else{
+      apiSort = "relevance";
+    }
+
+
     final url = Uri.parse(
-      'https://www.googleapis.com/books/v1/volumes?q=$encodedQuery+subject:fiction&printType=books&orderBy=relevance&maxResults=20&key=$apiKey'
+      'https://www.googleapis.com/books/v1/volumes?q=$encodedQuery+subject:fiction&orderBy=$apiSort&printType=books&maxResults=20&key=$apiKey'
     );
 
     try {

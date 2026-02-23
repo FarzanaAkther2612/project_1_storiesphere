@@ -13,6 +13,7 @@ class BookDetailScreen extends StatefulWidget {
 
 class _BookDetailScreenState extends State<BookDetailScreen> {
   bool _isDescriptionExpanded = false;
+  bool _isFavorite = false;
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
@@ -66,20 +67,32 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
                       ),
                     ),
 
-                    const Padding(
-                      padding: EdgeInsets.only(right: 40),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 40),
                       child: Row(
                         children: [
-                          Icon(
-                            Icons.favorite_border,
-                            color: Colors.white70,
-                            size: 32,
+                          GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                _isFavorite = !_isFavorite;
+                              });
+                            },
+                            child: Icon(
+                              _isFavorite
+                                  ? Icons.favorite
+                                  : Icons.favorite_border,
+                              color: _isFavorite ? Colors.red : Colors.white70,
+                              size: 32,
+                            ),
                           ),
-                          SizedBox(width: 8),
-                          Icon(
-                            Icons.more_vert,
-                            color: Colors.white70,
-                            size: 32,
+                          const SizedBox(width: 8),
+                          GestureDetector(
+                            onTap: _showOptionsMenu,
+                            child: const Icon(
+                              Icons.more_vert,
+                              color: Colors.white70,
+                              size: 32,
+                            ),
                           ),
                         ],
                       ),
@@ -316,6 +329,40 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
           ),
         ),
       ],
+    );
+  }
+
+  void _showOptionsMenu() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Color(0xFF9992BF),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadiusGeometry.vertical(top: Radius.circular(16)),
+      ),
+
+      builder: (context) => Container(
+        padding: EdgeInsets.symmetric(vertical: 20),
+
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: Icon(Icons.check_circle, color: Colors.grey[700]),
+              title: Text('Mark as Completed'),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.delete, color: Colors.grey[700]),
+              title: Text('Delete Book'),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

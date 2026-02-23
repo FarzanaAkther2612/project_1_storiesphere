@@ -23,7 +23,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               IconButton(onPressed: () => Navigator.pop(context),
               icon: Icon(Icons.arrow_back,
               color: Color(0xB32E2521),
-              size: 30,),),
+              size: 35,),),
               Text("Edit Profile", style: GoogleFonts.nunitoSans(
                     fontSize: 34,
                     fontWeight: FontWeight.bold,

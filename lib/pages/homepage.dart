@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:storiesphere/widgets/cards/Bookstoread.dart';
 import 'package:storiesphere/widgets/cards/CalenderCard.dart';
 import 'package:storiesphere/widgets/cards/Reading_status_card.dart';
-import 'package:storiesphere/widgets/cards/bottom_nevbar.dart';
+
 import 'package:storiesphere/widgets/cards/daily_statistics_card.dart';
 import 'package:storiesphere/widgets/cards/horizontal_book_list.dart';
 import 'package:storiesphere/widgets/cards/wishlistcard.dart';
@@ -68,14 +68,6 @@ class _HomepageState extends State<Homepage> {
             ),
           ),
         ),
-      ),
-      bottomNavigationBar: CustomBottomNavBar(
-        selectedIndex: selectedIndex,
-        onTap: (index) {
-          setState(() {
-            selectedIndex = index;
-          });
-        },
       ),
     );
   }

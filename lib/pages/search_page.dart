@@ -88,7 +88,7 @@ class _SearchPageState extends State<SearchPage> {
               ),
               child: IconButton(
                onPressed: (){
-                Navigator.push(context, MaterialPageRoute(builder: (context) => PagesOverlay())); //change to pop later
+                Navigator.pop(context); //change to pop later
                },
                icon: Icon(
                 Icons.arrow_back_rounded,
@@ -142,11 +142,16 @@ class _SearchPageState extends State<SearchPage> {
             : ListView.builder(
               itemCount: _searchResults.length,
               itemBuilder: (context, index){
-                return SearchresultTile(
-                  bookName: _searchResults[index].name, 
-                  authorName: _searchResults[index].author, 
-                  bookCover: _searchResults[index].imageURL,
-                  );
+                return GestureDetector(
+                  onTap: (){
+                    Navigator.pop(context, _searchResults[index]);
+                  },
+                  child: SearchresultTile(
+                    bookName: _searchResults[index].name, 
+                    authorName: _searchResults[index].author, 
+                    bookCover: _searchResults[index].imageURL,
+                    ),
+                );
               }
               )
             ),

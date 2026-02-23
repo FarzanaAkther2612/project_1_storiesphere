@@ -1,10 +1,63 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-class Registrationpage extends StatelessWidget {
+class Registrationpage extends StatefulWidget {
   const Registrationpage({super.key});
 
   @override
+  State<Registrationpage> createState() => _RegistrationpageState();
+}
+
+class _RegistrationpageState extends State<Registrationpage> {
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+
+  final supabase = Supabase.instance.client;
+  bool _isloading = false;
+
+  @override
+  Future<void> _register() async {
+    final email = _emailController.text.trim();
+    final password = _passwordController.text.trim();
+
+    if (email.isEmpty || password.isEmpty) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text("Please fill all fields")));
+      return;
+    }
+
+    if (password.length < 6) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Password must be at least 6 characters")),
+      );
+      return;
+    }
+
+    try {
+      setState(() => _isloading = true);
+
+      await supabase.auth.signUp(email: email, password: password);
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text("Registration successful!")),
+        );
+
+        Navigator.pushReplacementNamed(context, '/home');
+      }
+    } catch (e) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(e.toString())));
+    } finally {
+      if (mounted) {
+        setState(() => _isloading = false);
+      }
+    }
+  }
+
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
@@ -80,6 +133,7 @@ class Registrationpage extends StatelessWidget {
                       ),
                       const SizedBox(height: 20),
                       TextField(
+                        controller: _emailController,
                         decoration: InputDecoration(
                           prefixIcon: const Icon(
                             Icons.email,
@@ -98,6 +152,8 @@ class Registrationpage extends StatelessWidget {
                       ),
                       const SizedBox(height: 14),
                       TextField(
+                        controller: _passwordController,
+                        obscureText: true,
                         decoration: InputDecoration(
                           prefixIcon: const Icon(
                             Icons.lock,

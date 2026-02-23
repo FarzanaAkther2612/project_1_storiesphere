@@ -25,7 +25,7 @@ class MyApp extends StatelessWidget {
       theme: lightMode,
       darkTheme: darkMode,
 
-      home: BookshelfPage(),
+      home: SearchPage(),
     );
   }
 }

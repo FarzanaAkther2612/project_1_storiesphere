@@ -8,12 +8,12 @@ class STextTheme{
   static TextTheme lightTextTheme = TextTheme(
     
     headlineLarge: GoogleFonts.nunitoSans(
-      fontSize: 30.0,
+      fontSize: 32.0,
       fontWeight: FontWeight.w700,
       color: Colors.black,
     ),
     headlineMedium: GoogleFonts.hind(
-      fontSize: 32.0,
+      fontSize: 30.0,
       fontWeight: FontWeight.w600,
       color: Colors.black,
     ),
@@ -25,33 +25,33 @@ class STextTheme{
     ),
     titleMedium: GoogleFonts.nunitoSans(
       fontSize: 18.0,
-      fontWeight: FontWeight.w900,
+      fontWeight: FontWeight.w600,
       color: Colors.black,
     ),
     
     bodyLarge: GoogleFonts.hind(
-      fontSize: 20.0,
+      fontSize: 24.0,
       fontWeight: FontWeight.normal,
       color: Colors.black,
     ),
     bodyMedium: GoogleFonts.hind(
-      fontSize: 24.0,
+      fontSize: 22.0,
       fontWeight: FontWeight.w600,
       color: Colors.black
     ),
     bodySmall: GoogleFonts.hind(
-      fontSize: 18.0,
+      fontSize: 20.0,
       fontWeight: FontWeight.normal,
       color: Colors.black,
     ),
     
     labelMedium: GoogleFonts.hind(
-      fontSize: 16.0,
+      fontSize: 18.0,
       fontWeight: FontWeight.w500,
       color: Colors.black,
     ),
     labelSmall: GoogleFonts.hind(
-      fontSize: 14.0,
+      fontSize: 16.0,
       fontWeight: FontWeight.normal,
       color: Colors.black45,
     ),

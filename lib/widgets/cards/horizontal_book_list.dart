@@ -27,6 +27,10 @@ class HorizontalBookList extends StatelessWidget {
     },
     {
       'title': 'Harry Potter and\nthe Goblet of Fire',
+      'description':
+          'Harry Potter and the Goblet of Fire is the fourth novel in the Harry Potter series. The story follows Harry in his fourth year at Hogwarts as he is mysteriously entered into the dangerous Triwizard Tournament, even though he is underage.',
+      'author': 'J.K. Rowling',
+      'genre': 'Fantasy Fiction',
       'day': 'Day 15',
       'pages': 'p. 230',
       'totalPages': '/287',

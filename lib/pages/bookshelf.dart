@@ -4,7 +4,8 @@ import 'package:storiesphere/model/book_model.dart';
 import 'package:storiesphere/pages/search_page.dart';
 
 class BookshelfPage extends StatefulWidget {
-  const BookshelfPage({super.key});
+  final Book? selectedBook;
+  const BookshelfPage({super.key, this.selectedBook});
 
   @override
   State<BookshelfPage> createState() => _BookshelfPageState();
@@ -12,23 +13,20 @@ class BookshelfPage extends StatefulWidget {
 
 class _BookshelfPageState extends State<BookshelfPage> {
   List<Book> _bookshelf = [];
-
-  void _openSearchPage() async{
-    final Book? selectedBook = await Navigator.push(context, 
-     MaterialPageRoute(builder: (context) => SearchPage()));
-     if(selectedBook != null){
-      setState(() {
-        _bookshelf.add(selectedBook);
-      });
-     }
+  @override
+  void initState(){
+    super.initState();
+    if(widget.selectedBook != null){
+      _bookshelf.add(widget.selectedBook!);
+    }
   }
+  
+  
+  
   @override
   Widget build(BuildContext context) {
     
     return Scaffold(
-      floatingActionButton: FloatingActionButton(
-        onPressed: _openSearchPage,
-        child: Icon(Icons.add),),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

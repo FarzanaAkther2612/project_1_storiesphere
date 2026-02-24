@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:storiesphere/pages/homepage.dart';
+import 'package:storiesphere/pages/overlay.dart';
 import 'package:storiesphere/pages/registrationpage.dart';
 import 'package:storiesphere/services/auth_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -29,7 +30,10 @@ class _LoginpageState extends State<Loginpage> {
 
     if (session != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        Navigator.pushReplacementNamed(context, '/home');
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => PagesOverlay()),
+        );
       });
     }
   }
@@ -53,7 +57,7 @@ class _LoginpageState extends State<Loginpage> {
       if (mounted) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (context) => Homepage()),
+          MaterialPageRoute(builder: (context) => PagesOverlay()),
         );
       }
     } catch (e) {

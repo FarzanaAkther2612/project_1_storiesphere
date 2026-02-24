@@ -9,10 +9,22 @@ import 'package:storiesphere/pages/homepage.dart';
 import 'package:storiesphere/pages/loginpage.dart';
 import 'package:storiesphere/pages/overlay.dart';
 import 'package:storiesphere/pages/search_page.dart';
+import 'package:storiesphere/config/supabase_config.dart';
+import 'package:storiesphere/pages/auth_wrapper.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+
 import 'package:storiesphere/theme/darkmode.dart';
 import 'package:storiesphere/theme/lightmode.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: SupabaseConfig.supabaseUrl,
+    anonKey: SupabaseConfig.supabaseAnonKey,
+  );
+
   runApp(MyApp());
 }
 
@@ -25,8 +37,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: lightMode,
       darkTheme: darkMode,
-
-      home: SearchPage(),
+      home: ProfilePage(),
     );
   }
 }

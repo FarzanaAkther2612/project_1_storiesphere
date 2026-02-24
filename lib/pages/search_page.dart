@@ -15,7 +15,7 @@ class SearchPage extends StatefulWidget {
 }
 
 class _SearchPageState extends State<SearchPage> {
-
+  List <Book> _bookshelf = [];
   final BookService _bookService = BookService();
   final TextEditingController _searchController = TextEditingController();
 

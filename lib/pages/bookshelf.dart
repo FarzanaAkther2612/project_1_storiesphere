@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:storiesphere/model/book_model.dart';
 import 'package:storiesphere/pages/search_page.dart';
+import 'package:flutter_inner_shadow/flutter_inner_shadow.dart';
+
 
 class BookshelfPage extends StatefulWidget {
   final Book? selectedBook;
@@ -81,34 +83,125 @@ class _BookshelfPageState extends State<BookshelfPage> {
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       child: Column(
                         children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: rowBooks.map((book){
-                              return SizedBox(
-                                width: 93.67,
-                                height: 149.27,
-                                child: Image.network(
-                                  book.imageURL,
-                                  fit: BoxFit.cover,
+                          Stack(
+                            clipBehavior: Clip.none,
+                            //shelf
+                            children: [
+                              Positioned(
+                                bottom:  0,
+                                left: (MediaQuery.of(context).size.width - 400)/2,
+                                
+                                child: InnerShadow(
+                                  shadows: [
+                                    Shadow(
+                                      color: Colors.black.withOpacity(0.25),
+                                      offset: Offset(0, 2),
+                                      blurRadius: 4,
+                                    )
+                                  ],
+                                  child: Container(
+                                    width: 400,
+                                    height: 12,
+                                    decoration: BoxDecoration(
+                                     color: Color(0xFFDCD7D4),
+                                     borderRadius: BorderRadius.circular(3),
+                                     boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withOpacity(0.25),
+                                        offset: Offset(0, 2),
+                                        blurRadius: 4,
+                                      )
+                                     ]
+                                     
+                                    ),
+                                  ),
                                 ),
-                              );
-                            }).toList(),
-                            ),
-                            SizedBox(height: 10),
-                            Container(
-                              width: 420,
-                              height: 12,
-                              decoration: BoxDecoration(
-                                color: Color(0xFFDCD7D4),
-                                borderRadius: BorderRadius.circular(3),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withOpacity(0.25),
-                                    offset: Offset(0, 2),
-                                    blurRadius: 4,
-                                  )
-                                ]),
                               ),
+                              
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: rowBooks.map((book){
+                                  return SizedBox(
+                                    width: 93.67 + 7.12,
+                                    height: 149.27,
+                                    child: Stack(
+                                      clipBehavior: Clip.none,
+                                      // book back cover
+                                      children: [
+                                        Positioned(
+                                          left: 93.67+1,
+                                          bottom: 12,
+                                          child: InnerShadow(
+                                            shadows: [
+                                              Shadow(
+                                                color: Colors.black.withOpacity(0.25),
+                                                offset: Offset(0, 2),
+                                                blurRadius: 4,
+                                              )
+                                            ],
+                                            child: Container(
+                                              width: 7.12,
+                                              height: 147.78,
+                                              decoration: BoxDecoration(
+                                                gradient: LinearGradient(
+                                                  begin: Alignment.topCenter,
+                                                  end: Alignment.bottomCenter,
+                                                  colors: [
+                                                    Color(0xFFDCD7D4),
+                                                    Color(0xFFDCD7D4),
+                                                  ]
+                                                ),
+                                                boxShadow: [
+                                                  BoxShadow(
+                                                    color: Colors.black.withOpacity(0.25),
+                                                    offset: Offset(0, 2),
+                                                    blurRadius: 4,
+                                                  )
+                                                ],
+                                                borderRadius: BorderRadius.only(
+                                                  topRight: Radius.circular(2),
+                                                  bottomRight: Radius.circular(2)
+                                                )
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                        //book front cover
+                                        Positioned(
+                                          left: 0,
+                                          bottom: 12,
+                                          child: Container(
+                                            width: 93.67,
+                                            height: 149.27,
+                                            decoration: BoxDecoration(
+                                              borderRadius: BorderRadius.only(
+                                                topRight: Radius.circular(2),
+                                                bottomRight: Radius.circular(2)
+                                              ),
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  color: Colors.black.withOpacity(0.25),
+                                                  offset: Offset(0, 4),
+                                                  blurRadius: 6,
+                                                )
+                                              ],
+                                              image: DecorationImage(
+                                                image: NetworkImage(book.imageURL),
+                                                fit: BoxFit.cover),
+                                            ),
+                                          ),
+                                        )
+                                      ],
+                                    )
+                                    
+                                  );
+                                }).toList(),
+                                ),
+                               
+                                
+                            ],
+                          ),
                         ],
                       ),
                     );

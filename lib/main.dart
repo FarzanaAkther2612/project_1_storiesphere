@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:storiesphere/pages/Registrationpage.dart';
+import 'package:storiesphere/pages/bookdetail.dart';
 import 'package:storiesphere/pages/bookshelf.dart';
 import 'package:storiesphere/pages/edit_profile.dart';
 import 'package:storiesphere/pages/loginpage.dart';

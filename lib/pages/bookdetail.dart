@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:storiesphere/model/book_model.dart';
+import 'package:storiesphere/pages/bookshelf.dart';
 
 class BookDetailPage extends StatefulWidget {
   final Book book;
@@ -312,6 +313,8 @@ class BookDetailPageState extends State<BookDetailPage> {
               TextButton(
               onPressed: (){
                 Navigator.pop(context);
+                Navigator.pushReplacement(context, 
+                MaterialPageRoute(builder: (context) => BookshelfPage(selectedBook: widget.book)));
               },
               style: TextButton.styleFrom(
                   backgroundColor: Theme.of(context).colorScheme.primaryContainer,

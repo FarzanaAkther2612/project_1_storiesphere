@@ -188,7 +188,7 @@ class _SearchPageState extends State<SearchPage> {
 
     showDialog(context: context, 
       builder: (context) => StatefulBuilder(
-        builder: (context, setState) => AlertDialog(
+        builder: (context, setDialogueState) => AlertDialog(
           scrollable: true,
           title: Text(
               'Filter By Genre',
@@ -197,35 +197,41 @@ class _SearchPageState extends State<SearchPage> {
           backgroundColor: Theme.of(context).colorScheme.primary,
           elevation: 5.0,
           shadowColor: Colors.black54,
-          content: Wrap(
-              spacing: 8.0,
-              children: 
-                List.generate(
-                  genreChips.length, 
-                  (index) => FilterChip(
-                  backgroundColor: Theme.of(context).colorScheme.secondary,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(30), side: BorderSide(color: Theme.of(context).colorScheme.primaryContainer)),
-                  label: Text(
-                    genreChips[index],
-                    style: Theme.of(context).textTheme.labelMedium?.copyWith(color: tempSelected == (genreChips[index]) ? Colors.white60 : Colors.black54),
-                  ), 
-                  avatar: Image.asset(genreAvatar[index]),
-                  onSelected: (bool value){
-                      setState(() {
-                        if(value){
-                          tempSelected = genreChips[index];
-                        }
-                        else{
-                          tempSelected = "";
-                        }
-                      });
-                  },
-                  selected: tempSelected == (genreChips[index]),
-                  selectedColor: Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.85),
-                  showCheckmark: false,
+          content: SizedBox(
+            width: 250,
+            child: Wrap(
+                spacing: 8.0,
+                children: 
+                  List.generate(
+                    genreChips.length, 
+                    (index) => FilterChip(
+                    backgroundColor: Theme.of(context).colorScheme.secondary,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(30), side: BorderSide(color: Theme.of(context).colorScheme.primaryContainer)),
+                    label: Text(
+                      genreChips[index],
+                      style: Theme.of(context).textTheme.labelMedium?.copyWith(color: tempSelected == (genreChips[index]) ? Colors.white60 : Colors.black54),
+                    ), 
+                    avatar: Image.asset(genreAvatar[index],
+                    errorBuilder: (BuildContext context, Object error, StackTrace? stackTrace){
+                      return Text('Oops');
+                    },),
+                    onSelected: (bool value){
+                        setDialogueState(() {
+                          if(value){
+                            tempSelected = genreChips[index];
+                          }
+                          else{
+                            tempSelected = "";
+                          }
+                        });
+                    },
+                    selected: tempSelected == (genreChips[index]),
+                    selectedColor: Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.85),
+                    showCheckmark: false,
+                    )
                   )
-                )
-            ),
+              ),
+          ),
           actions: [
             Row(
               children: [
@@ -242,7 +248,7 @@ class _SearchPageState extends State<SearchPage> {
                 style: TextButton.styleFrom(
                   backgroundColor: Theme.of(context).colorScheme.primaryContainer,
                   side: BorderSide(color: Theme.of(context).colorScheme.secondaryContainer),
-                  fixedSize: Size(double.maxFinite, double.infinity),
+                  
                   shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(14))
                 ),
                 child: Text("Reset", style: Theme.of(context).textTheme.labelMedium?.copyWith(color: Color(0xFFD3D0E5)),)
@@ -260,7 +266,7 @@ class _SearchPageState extends State<SearchPage> {
                 }, 
                 style: TextButton.styleFrom(
                   backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-                  fixedSize: Size(double.maxFinite, double.infinity),
+                  
                   shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(14))
                 ),
                 child: Text("Apply", style: Theme.of(context).textTheme.labelMedium?.copyWith(color: Color(0xFFD3D0E5)),)
@@ -307,7 +313,7 @@ class _SearchPageState extends State<SearchPage> {
               ),
               child: IconButton(
                onPressed: (){
-                Navigator.push(context, MaterialPageRoute(builder: (context) => PagesOverlay())); //change to pop later
+                Navigator.pop(context); //change to pop later
                },
                icon: Icon(
                 Icons.arrow_back_rounded,
@@ -380,6 +386,7 @@ class _SearchPageState extends State<SearchPage> {
                 final book = _searchResults[index];
                 return GestureDetector(
                   onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => BookDetailPage(book: book,))),
+
                   child: SearchresultTile(
                     bookName: _searchResults[index].name, 
                     authorName: _searchResults[index].author, 

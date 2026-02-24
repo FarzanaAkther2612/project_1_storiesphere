@@ -23,7 +23,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               IconButton(onPressed: () => Navigator.pop(context),
               icon: Icon(Icons.arrow_back,
               color: Color(0xB32E2521),
-              size: 30,),),
+              size: 35,),),
               Text("Edit Profile", style: GoogleFonts.nunitoSans(
                     fontSize: 34,
                     fontWeight: FontWeight.bold,
@@ -55,7 +55,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   Text("Change Photo", style: GoogleFonts.nunitoSans(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFFBB96C1)
+                      color: Color(0xB32E2521)
                     )),
                     SizedBox(height: 16),
                     Column(
@@ -66,7 +66,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                           child: Text("Display Name", style: GoogleFonts.hind(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFFBB96C1)
+                            color: Color(0xB32E2521)
                            )),
                         ),
                          
@@ -101,7 +101,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                          child: Text("Username", style: GoogleFonts.hind(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFFBB96C1)
+                          color: Color(0xB32E2521)
                      )),
                        ),
                        Padding(
@@ -134,12 +134,15 @@ class _EditProfilePageState extends State<EditProfilePage> {
                          child: Text("Bio", style: GoogleFonts.hind(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFFBB96C1)
+                          color: Color(0xB32E2521)
                      )),
                        ),
                        Padding(
                           padding: const EdgeInsets.all(14.0),
                           child: TextField(
+                            maxLines: null,
+                            minLines: 2,
+                            maxLength: 120,
                             decoration: InputDecoration(border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(40)
                             ),
@@ -154,6 +157,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             filled: true,
                             fillColor: Color(0xFFDAD6EB)
                             ),
+                            onChanged: (_) => setState(() {}),
                           
                           ),
                         ),

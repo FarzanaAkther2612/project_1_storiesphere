@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:storiesphere/pages/homepage.dart';
+import 'package:storiesphere/pages/registrationpage.dart';
+import 'package:storiesphere/services/auth_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class Loginpage extends StatefulWidget {
@@ -10,6 +13,7 @@ class Loginpage extends StatefulWidget {
 }
 
 class _LoginpageState extends State<Loginpage> {
+  final AuthService _authService = AuthService();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
@@ -47,7 +51,10 @@ class _LoginpageState extends State<Loginpage> {
       await supabase.auth.signInWithPassword(email: email, password: password);
 
       if (mounted) {
-        Navigator.pushReplacementNamed(context, '/home');
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => Homepage()),
+        );
       }
     } catch (e) {
       ScaffoldMessenger.of(
@@ -60,6 +67,7 @@ class _LoginpageState extends State<Loginpage> {
     }
   }
 
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
@@ -313,7 +321,14 @@ class _LoginpageState extends State<Loginpage> {
                           ),
                           const SizedBox(width: 4),
                           GestureDetector(
-                            onTap: () {},
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => Registrationpage(),
+                                ),
+                              );
+                            },
                             child: Text(
                               "Register now",
                               style: GoogleFonts.albertSans(

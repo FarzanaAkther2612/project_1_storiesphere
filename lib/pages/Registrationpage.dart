@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:storiesphere/pages/homepage.dart';
+import 'package:storiesphere/pages/loginpage.dart';
+import 'package:storiesphere/services/auth_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class Registrationpage extends StatefulWidget {
@@ -10,13 +13,21 @@ class Registrationpage extends StatefulWidget {
 }
 
 class _RegistrationpageState extends State<Registrationpage> {
+  final AuthService _authService = AuthService();
+  final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
   final supabase = Supabase.instance.client;
   bool _isloading = false;
-
   @override
+  void dispose() {
+    // ← Add this to clean up controllers
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
   Future<void> _register() async {
     final email = _emailController.text.trim();
     final password = _passwordController.text.trim();
@@ -45,7 +56,10 @@ class _RegistrationpageState extends State<Registrationpage> {
           const SnackBar(content: Text("Registration successful!")),
         );
 
-        Navigator.pushReplacementNamed(context, '/home');
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => Homepage()),
+        );
       }
     } catch (e) {
       ScaffoldMessenger.of(
@@ -58,6 +72,7 @@ class _RegistrationpageState extends State<Registrationpage> {
     }
   }
 
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
@@ -133,6 +148,25 @@ class _RegistrationpageState extends State<Registrationpage> {
                       ),
                       const SizedBox(height: 20),
                       TextField(
+                        controller: _nameController,
+                        decoration: InputDecoration(
+                          prefixIcon: const Icon(
+                            Icons.person,
+                            color: Colors.black54,
+                          ),
+                          hintText: "Full Name",
+                          hintStyle: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(color: Colors.black54),
+                          filled: true,
+                          fillColor: Theme.of(context).colorScheme.surface,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide.none,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      TextField(
                         controller: _emailController,
                         decoration: InputDecoration(
                           prefixIcon: const Icon(
@@ -177,7 +211,7 @@ class _RegistrationpageState extends State<Registrationpage> {
                           width: 350,
                           height: 52,
                           child: ElevatedButton(
-                            onPressed: () {},
+                            onPressed: _isloading ? null : _register,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Theme.of(
                                 context,
@@ -191,14 +225,18 @@ class _RegistrationpageState extends State<Registrationpage> {
                                 ),
                               ),
                             ),
-                            child: Text(
-                              "Sign up",
-                              style: GoogleFonts.albertSans(
-                                fontSize: 24,
-                                fontWeight: FontWeight.w500,
-                                color: Colors.white,
-                              ),
-                            ),
+                            child: _isloading
+                                ? const CircularProgressIndicator(
+                                    color: Colors.white,
+                                  )
+                                : Text(
+                                    "Sign up",
+                                    style: GoogleFonts.albertSans(
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.white,
+                                    ),
+                                  ),
                           ),
                         ),
                       ),
@@ -303,7 +341,14 @@ class _RegistrationpageState extends State<Registrationpage> {
                           ),
                           const SizedBox(width: 4),
                           GestureDetector(
-                            onTap: () {},
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => Loginpage(),
+                                ),
+                              );
+                            },
                             child: Text(
                               "Log in here",
                               style: GoogleFonts.albertSans(

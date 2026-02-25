@@ -313,7 +313,7 @@ class _SearchPageState extends State<SearchPage> {
               ),
               child: IconButton(
                onPressed: (){
-                Navigator.pop(context); //change to pop later
+                Navigator.pop(context); 
                },
                icon: Icon(
                 Icons.arrow_back_rounded,

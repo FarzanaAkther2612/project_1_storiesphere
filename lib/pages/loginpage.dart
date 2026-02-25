@@ -22,6 +22,8 @@ class _LoginpageState extends State<Loginpage> {
 
   bool _isLoading = false;
   bool _obscurePassword = true;
+  bool _rememberMe = true;
+
   @override
   void initState() {
     super.initState();
@@ -149,41 +151,69 @@ class _LoginpageState extends State<Loginpage> {
                         ),
                       ),
                       const SizedBox(height: 20),
-                      TextField(
-                        controller: _emailController,
-                        decoration: InputDecoration(
-                          prefixIcon: const Icon(
-                            Icons.email,
-                            color: Colors.black54,
-                          ),
-                          hintText: "Email",
-                          hintStyle: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(color: Colors.black54),
-                          filled: true,
-                          fillColor: Theme.of(context).colorScheme.surface,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide.none,
+                      Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12),
+                          boxShadow: [
+                            BoxShadow(
+                              color: const Color(0xFFEDDEE5),
+                              offset: const Offset(0, 2),
+                              blurRadius: 15,
+                              spreadRadius: 0,
+                            ),
+                          ],
+                        ),
+                        child: TextField(
+                          controller: _emailController,
+                          decoration: InputDecoration(
+                            prefixIcon: const Icon(
+                              Icons.email,
+                              color: Colors.black54,
+                            ),
+                            hintText: "Email",
+                            hintStyle: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(color: Colors.black54),
+                            filled: true,
+                            fillColor: Theme.of(context).colorScheme.surface,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide.none,
+                            ),
                           ),
                         ),
                       ),
                       const SizedBox(height: 14),
-                      TextField(
-                        controller: _passwordController,
-                        obscureText: true,
-                        decoration: InputDecoration(
-                          prefixIcon: const Icon(
-                            Icons.lock,
-                            color: Colors.black54,
-                          ),
-                          hintText: "Password",
-                          hintStyle: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(color: Colors.black54),
-                          filled: true,
-                          fillColor: Theme.of(context).colorScheme.surface,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide.none,
+                      Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12),
+                          boxShadow: [
+                            BoxShadow(
+                              color: const Color(0xFFEDDEE5),
+                              offset: const Offset(0, 2),
+                              blurRadius: 15,
+                              spreadRadius: 0,
+                            ),
+                          ],
+                        ),
+                        child: TextField(
+                          controller: _passwordController,
+                          obscureText: true,
+                          decoration: InputDecoration(
+                            prefixIcon: const Icon(
+                              Icons.lock,
+                              color: Colors.black54,
+                            ),
+                            hintText: "Password",
+                            hintStyle: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(color: Colors.black54),
+                            filled: true,
+                            fillColor: Theme.of(context).colorScheme.surface,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide.none,
+                            ),
                           ),
                         ),
                       ),
@@ -193,7 +223,16 @@ class _LoginpageState extends State<Loginpage> {
                         children: [
                           Row(
                             children: [
-                              Checkbox(value: false, onChanged: null),
+                              Checkbox(
+                                value: _rememberMe,
+                                onChanged: (value) {
+                                  setState(() => _rememberMe = value ?? false);
+                                },
+                                side: const BorderSide(
+                                  color: Color(0xFFEDDEE5),
+                                  width: 1.5,
+                                ),
+                              ),
 
                               Text(
                                 "Stay logged in",
@@ -223,16 +262,10 @@ class _LoginpageState extends State<Loginpage> {
                           child: ElevatedButton(
                             onPressed: _isLoading ? null : _login,
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Theme.of(
-                                context,
-                              ).colorScheme.primary,
+                              backgroundColor: Color(0xFF6C5F8D),
 
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                side: BorderSide(
-                                  color: Theme.of(context).colorScheme.surface,
-                                  width: 1.5,
-                                ),
                               ),
                             ),
                             child: _isLoading
@@ -250,68 +283,9 @@ class _LoginpageState extends State<Loginpage> {
                           ),
                         ),
                       ),
+
                       const SizedBox(height: 12),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Divider(
-                              color: Colors.white.withOpacity(0.6),
-                              thickness: 1,
-                            ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 8),
-                            child: Text(
-                              "or",
-                              style: TextStyle(color: Colors.white),
-                            ),
-                          ),
-                          Expanded(
-                            child: Divider(
-                              color: Colors.white.withOpacity(0.6),
-                              thickness: 1,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      Center(
-                        child: SizedBox(
-                          width: 350,
-                          height: 46,
-                          child: ElevatedButton(
-                            onPressed: () {},
 
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Color(0xff6C5F8D),
-
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-
-                              children: [
-                                Image.asset(
-                                  "assets/images/Google.png",
-                                  height: 30,
-                                ),
-                                SizedBox(width: 4),
-                                Text(
-                                  "sign in with google",
-                                  style: GoogleFonts.albertSans(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w400,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [

@@ -4,7 +4,12 @@ import 'package:storiesphere/pages/BookDetailScreen.dart';
 import 'package:storiesphere/pages/reading_timer_screen.dart';
 import '../cards/add_book_card.dart';
 
-class HorizontalBookList extends StatelessWidget {
+class HorizontalBookList extends StatefulWidget {
+  @override
+  State<HorizontalBookList> createState() => _HorizontalBookListState();
+}
+
+class _HorizontalBookListState extends State<HorizontalBookList> {
   final List<Map<String, dynamic>> books = [
     {
       'title': 'Add a book',
@@ -18,8 +23,8 @@ class HorizontalBookList extends StatelessWidget {
       'description':
           'In a house full of sadness and secrets, can young, orphaned Mary find happiness?Mary Lennox, a spoiled, ill-tempered, and unhealthy child, comes to live with her reclusive uncle in Misselthwaite Manor on England’s Yorkshire moors after the death of her parents. There she meets a hearty housekeeper and her spirited brother, a dour gardener, a cheerful robin, and her wilful, hysterical, and sickly cousin, Master Colin, whose wails she hears echoing through the house at night.With the help of the robin, Mary finds the door to a secret garden, neglected and hidden for years. When she decides to restore the garden in secret, the story becomes a charming journey into the places of the heart, where faith restores health, flowers refresh the spirit, and the magic of the garden, coming to life anew, brings health to Colin and happiness to Mary.',
       'day': 'Day 12',
-      'pages': 'p. 143',
-      'totalPages': '/260',
+      'currentPage': 143,
+      'totalPages': 260,
       'date': '03/09/25',
       'status': 'First reading',
       'coverImage': 'assets/images/secret_garden.png',
@@ -32,8 +37,8 @@ class HorizontalBookList extends StatelessWidget {
       'author': 'J.K. Rowling',
       'genre': 'Fantasy Fiction',
       'day': 'Day 15',
-      'pages': 'p. 230',
-      'totalPages': '/287',
+      'currentPage': 230,
+      'totalPages': 287,
       'date': '20/05/25',
       'status': 'First reading',
       'coverImage': 'assets/images/harry_potter.png',
@@ -42,8 +47,8 @@ class HorizontalBookList extends StatelessWidget {
     {
       'title': 'The Kite Runner',
       'day': 'Day 8',
-      'pages': 'p. 101',
-      'totalPages': '/275',
+      'currentPage': 101,
+      'totalPages': 275,
       'date': '14/10/23',
       'status': 'First reading',
       'coverImage': 'assets/images/kite_runner.png',
@@ -52,8 +57,8 @@ class HorizontalBookList extends StatelessWidget {
     {
       'title': 'Dracula',
       'day': 'Day 23',
-      'pages': 'p. 295',
-      'totalPages': '/310',
+      'currentPage': 295,
+      'totalPages': 310,
       'date': '08/06/23',
       'status': 'First reading',
       'coverImage': 'assets/images/dracula.png',
@@ -74,18 +79,170 @@ class HorizontalBookList extends StatelessWidget {
           if (book['isAddCard'] == true) {
             return AddBookCard();
           } else {
-            return BookCard(book: book);
+            return BookCard(
+              book: book,
+              onEdit: () => _showEditBottomSheet(index),
+            );
           }
         },
       ),
+    );
+  }
+
+  void _showEditBottomSheet(int index) {
+    final book = books[index];
+
+    final pageController = TextEditingController(
+      text: book['currentPage'].toString(),
+    );
+
+    String selectedStatus = book['status'];
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+            left: 20,
+            right: 20,
+            top: 20,
+          ),
+          child: StatefulBuilder(
+            builder: (context, setModalState) {
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text(
+                    "Update Reading Progress",
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 20),
+
+                  /// Page Input
+                  TextField(
+                    controller: pageController,
+
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(
+                      labelText: "Current Page",
+                      labelStyle: TextStyle(
+                        color: Colors.white.withOpacity(0.7),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Color(0xFF9C8CB9),
+                          width: 1.0,
+                        ),
+                      ),
+
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+
+                  DropdownButtonFormField<String>(
+                    value: selectedStatus,
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.white,
+                      fontWeight: FontWeight.normal,
+                    ),
+                    items:
+                        ["First reading", "Re-reading", "Completed", "On Hold"]
+                            .map(
+                              (status) => DropdownMenuItem(
+                                value: status,
+                                child: Text(status),
+                              ),
+                            )
+                            .toList(),
+                    onChanged: (value) {
+                      setModalState(() {
+                        selectedStatus = value!;
+                      });
+                    },
+                    decoration: InputDecoration(
+                      labelText: "Reading Status",
+                      labelStyle: TextStyle(
+                        color: Colors.white.withOpacity(0.7),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Color(0xFF9C8CB9),
+                          width: 1.0,
+                        ),
+                      ),
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  ElevatedButton(
+                    onPressed: () async {
+                      int newPage = int.tryParse(pageController.text) ?? 0;
+
+                      if (newPage > book['totalPages']) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              "Page cannot exceed ${book['totalPages']}",
+                            ),
+                          ),
+                        );
+                        return;
+                      }
+
+                      setState(() {
+                        book['currentPage'] = newPage;
+                        book['status'] = selectedStatus;
+                      });
+
+                      // TODO: Update in Supabase here
+                      // await Supabase.instance.client
+                      //     .from('books')
+                      //     .update({
+                      //       'current_page': newPage,
+                      //       'status': selectedStatus,
+                      //     })
+                      //     .eq('id', book['id']);
+
+                      Navigator.pop(context);
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Color(0xFF6C5F8D),
+
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: const Text(
+                      "Save Changes",
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+                ],
+              );
+            },
+          ),
+        );
+      },
     );
   }
 }
 
 class BookCard extends StatelessWidget {
   final Map<String, dynamic> book;
+  final VoidCallback onEdit;
 
-  const BookCard({required this.book});
+  const BookCard({super.key, required this.book, required this.onEdit});
 
   @override
   Widget build(BuildContext context) {
@@ -113,12 +270,12 @@ class BookCard extends StatelessWidget {
                     color: Color(0xFFEDDEE5),
                   ),
                 ),
-                // Page info with edit icon
+
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      book['pages'],
+                      "p. ${book['currentPage']}",
                       style: GoogleFonts.inter(
                         fontSize: 20,
                         fontWeight: FontWeight.w500,
@@ -126,7 +283,7 @@ class BookCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      book['totalPages'],
+                      "/${book['totalPages']}",
                       style: TextStyle(
                         fontSize: 12,
                         color: Color(0xFFEDDEE5),
@@ -134,7 +291,6 @@ class BookCard extends StatelessWidget {
                       ),
                     ),
                     SizedBox(width: 4),
-                    Icon(Icons.edit, size: 16, color: Color(0xFFEDDEE5)),
                   ],
                 ),
               ],
@@ -317,7 +473,7 @@ class BookCard extends StatelessWidget {
                         SizedBox(width: 8),
 
                         IconButton(
-                          onPressed: () {},
+                          onPressed: onEdit,
                           icon: Icon(Icons.edit),
                           color: Colors.grey[400],
                           iconSize: 40,

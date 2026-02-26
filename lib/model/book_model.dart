@@ -45,8 +45,8 @@ class Book {
       pages: info['pageCount'] ?? 0, 
       isFiction: checkFiction, 
       genre: categories.isEmpty ? ['General'] : categories
-        .expand((c) => c.split(' / ')) // This breaks "Fiction / Mystery" into ["Fiction", "Mystery"]
-        .map((e) => e.trim())          // Removes accidental whitespac                  // (Optional) avoids "Fiction", "Fiction"
+        .expand((c) => c.split(' / ')) 
+        .map((e) => e.trim())        
         .toList(),
       );
   }

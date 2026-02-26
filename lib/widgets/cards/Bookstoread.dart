@@ -41,8 +41,8 @@ class Bookstoread extends StatelessWidget {
             children: List.generate(
               4,
               (index) => Container(
-                height: 80,
-                width: 80,
+                height: 65,
+                width: 65,
                 decoration: BoxDecoration(
                   color: Colors.white,
                   shape: BoxShape.circle,

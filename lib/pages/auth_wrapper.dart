@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:storiesphere/pages/loginpage.dart';
 import 'package:storiesphere/pages/overlay.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'homepage.dart';
 
 class AuthWrapper extends StatelessWidget {
   @override

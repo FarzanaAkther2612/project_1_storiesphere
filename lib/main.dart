@@ -13,7 +13,6 @@ import 'package:storiesphere/config/supabase_config.dart';
 import 'package:storiesphere/pages/auth_wrapper.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-
 import 'package:storiesphere/theme/darkmode.dart';
 import 'package:storiesphere/theme/lightmode.dart';
 
@@ -37,7 +36,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: lightMode,
       darkTheme: darkMode,
-      home: PagesOverlay(),
+      home: AuthWrapper(),
     );
   }
 }

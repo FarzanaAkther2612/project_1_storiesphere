@@ -130,17 +130,17 @@ class _HorizontalBookListState extends State<HorizontalBookList> {
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
                       labelText: "Current Page",
-                      labelStyle: TextStyle(
-                        color: Colors.white.withOpacity(0.7),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderSide: BorderSide(
-                          color: Color(0xFF9C8CB9),
-                          width: 1.0,
-                        ),
-                      ),
+                      labelStyle: TextStyle(color: Colors.black),
 
-                      border: OutlineInputBorder(),
+                      hintStyle: Theme.of(
+                        context,
+                      ).textTheme.titleMedium?.copyWith(color: Colors.black54),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -149,7 +149,7 @@ class _HorizontalBookListState extends State<HorizontalBookList> {
                     value: selectedStatus,
                     style: TextStyle(
                       fontSize: 16,
-                      color: Colors.white,
+                      color: Colors.black,
                       fontWeight: FontWeight.normal,
                     ),
                     items:
@@ -168,16 +168,17 @@ class _HorizontalBookListState extends State<HorizontalBookList> {
                     },
                     decoration: InputDecoration(
                       labelText: "Reading Status",
-                      labelStyle: TextStyle(
-                        color: Colors.white.withOpacity(0.7),
+                      labelStyle: TextStyle(color: Colors.black),
+
+                      hintStyle: Theme.of(
+                        context,
+                      ).textTheme.titleMedium?.copyWith(color: Colors.black54),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
                       ),
-                      enabledBorder: OutlineInputBorder(
-                        borderSide: BorderSide(
-                          color: Color(0xFF9C8CB9),
-                          width: 1.0,
-                        ),
-                      ),
-                      border: OutlineInputBorder(),
                     ),
                   ),
 

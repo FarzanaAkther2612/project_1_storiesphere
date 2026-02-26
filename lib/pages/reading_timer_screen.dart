@@ -15,6 +15,8 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
   int _seconds = 0;
   int _minutes = 0;
   bool _isPlaying = false;
+  String _note = '';
+  final TextEditingController _noteController = TextEditingController();
 
   void _startTimer() {
     _timer = Timer.periodic(Duration(seconds: 1), (timer) {
@@ -43,9 +45,77 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
     }
   }
 
+  void _showNoteBottomSheet() {
+    _noteController.text = _note;
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+            left: 20,
+            right: 20,
+            top: 20,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                "Write Note",
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 15),
+              TextField(
+                controller: _noteController,
+                maxLines: 5,
+                decoration: InputDecoration(
+                  hintText: "Enter your note here...",
+
+                  hintStyle: Theme.of(
+                    context,
+                  ).textTheme.titleMedium?.copyWith(color: Colors.black54),
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+              ),
+              SizedBox(height: 15),
+              ElevatedButton(
+                onPressed: () {
+                  setState(() {
+                    _note = _noteController.text.trim();
+                  });
+                  Navigator.pop(context);
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Color(0xFF6C5F8D),
+
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                child: Text("Save", style: TextStyle(color: Colors.white)),
+              ),
+              SizedBox(height: 20),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   @override
   void dispose() {
     _timer?.cancel();
+    _noteController.dispose();
     super.dispose();
   }
 
@@ -246,12 +316,18 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           //crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            Text(
-                              'Notes',
-                              style: TextStyle(
-                                fontSize: 16,
-                                color: Colors.black,
-                                decoration: TextDecoration.underline,
+                            Expanded(
+                              child: Text(
+                                _note.isEmpty ? 'Notes' : _note,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.black,
+                                  decoration: _note.isEmpty
+                                      ? TextDecoration.underline
+                                      : TextDecoration.none,
+                                ),
                               ),
                             ),
                             Container(
@@ -260,10 +336,13 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
                                 color: Color(0xFF9992BF),
                                 shape: BoxShape.circle,
                               ),
-                              child: Icon(
-                                Icons.note_add,
-                                color: Colors.grey[700],
-                                size: 30,
+                              child: GestureDetector(
+                                onTap: _showNoteBottomSheet,
+                                child: Icon(
+                                  Icons.note_add,
+                                  color: Colors.grey[700],
+                                  size: 30,
+                                ),
                               ),
                             ),
                           ],

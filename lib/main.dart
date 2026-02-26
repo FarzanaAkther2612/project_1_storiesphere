@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:storiesphere/pages/overlay.dart';
 import 'package:storiesphere/config/supabase_config.dart';
 import 'package:storiesphere/pages/auth_wrapper.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -26,7 +25,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: lightMode,
       darkTheme: darkMode,
-      home: PagesOverlay(),
+      home: AuthWrapper(),
     );
   }
 }

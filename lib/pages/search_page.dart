@@ -6,6 +6,7 @@ import 'package:storiesphere/model/book_model.dart';
 import 'package:storiesphere/pages/bookdetail.dart';
 import 'package:storiesphere/pages/overlay.dart';
 import 'package:storiesphere/services/book_service.dart';
+import 'package:storiesphere/model/book_model.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
@@ -15,7 +16,7 @@ class SearchPage extends StatefulWidget {
 }
 
 class _SearchPageState extends State<SearchPage> {
-
+  List <Book> _bookshelf = [];
   final BookService _bookService = BookService();
   final TextEditingController _searchController = TextEditingController();
 

@@ -41,13 +41,20 @@ class _ProfilePageState extends State<ProfilePage> {
             child: Row(
               children: [
                 IconButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
+                  onPressed: () async {
+                   final updatedData = await Navigator.push(context,
                       MaterialPageRoute(
                         builder: (context) => EditProfilePage(),
                       ),
                     );
+                    if(updatedData != null){
+                      setState(() {
+                      userData ??= {};
+                      userData!['displayName'] = updatedData['displayName'];
+                      userData!['username'] = updatedData['username'];
+                      userData!['bio'] = updatedData['bio'];
+                    });
+                    }
                   },
                   icon: Icon(Icons.edit, color: Color(0xB32E2521), size: 26),
                 ),
@@ -92,8 +99,7 @@ class _ProfilePageState extends State<ProfilePage> {
               child: SingleChildScrollView(
                 child: Column(
                   children: [
-                    Text(
-                      "Storiesphere",
+                    Text(userData?['displayName'] ?? 'Storiesphere',
                       style: GoogleFonts.nunitoSans(
                         fontSize: 34,
                         fontWeight: FontWeight.bold,
@@ -102,14 +108,18 @@ class _ProfilePageState extends State<ProfilePage> {
                     ),
                     SizedBox(height: 6),
                     Text(
-                      "email",
+                      userData?['username']??'username',
                       style: GoogleFonts.hind(
                         fontSize: 20,
                         color: Color(0xB32E2521),
                       ),
                     ),
                     SizedBox(height: 6),
-                    Text("bio"),
+                    Text(userData?['bio'] ?? 'your bio appears here',
+                    style: GoogleFonts.hind(
+                      fontSize: 18,
+                      color: Color(0xFF2E2521).withOpacity(0.6)
+                    ),),
                     SizedBox(height: 8),
                     Container(
                       margin: EdgeInsets.all(20),
@@ -240,17 +250,14 @@ class _ProfilePageState extends State<ProfilePage> {
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Flexible(
-                                  child: ListView(
-                                    padding: EdgeInsets.zero,
+                              Column(
                                     children: [
                                       SizedBox(height: 12),
                                       _menuItem(Icons.star, "Reviews"),
                                       _menuItem(Icons.history, "History"),
                                       _menuItem(Icons.bar_chart, "Statistics"),
                                     ],
-                                  ),
-                                ),
+                              ),
                                 Container(
                                   margin: EdgeInsets.fromLTRB(16, 8, 16, 16),
                                   height: 50,

@@ -32,7 +32,7 @@ class PagesOverlayState extends State<PagesOverlay> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Storiesphere'), centerTitle: true,),
+     
 
       body: _pages[_selectedIndex],
 

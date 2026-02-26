@@ -9,6 +9,7 @@ class Book {
   int pages;
   bool isFiction;
   List<String> genre;
+  double progress;
 
   Book (
     {
@@ -22,6 +23,8 @@ class Book {
     required this.pages,
     required this.isFiction,
     required this.genre,
+    this.progress = 0.0,
+   
   }
   );
 
@@ -42,8 +45,8 @@ class Book {
       pages: info['pageCount'] ?? 0, 
       isFiction: checkFiction, 
       genre: categories.isEmpty ? ['General'] : categories
-        .expand((c) => c.split(' / ')) // This breaks "Fiction / Mystery" into ["Fiction", "Mystery"]
-        .map((e) => e.trim())          // Removes accidental whitespac                  // (Optional) avoids "Fiction", "Fiction"
+        .expand((c) => c.split(' / ')) 
+        .map((e) => e.trim())        
         .toList(),
       );
   }

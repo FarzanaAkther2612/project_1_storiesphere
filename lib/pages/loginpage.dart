@@ -1,8 +1,75 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:storiesphere/pages/homepage.dart';
+import 'package:storiesphere/pages/overlay.dart';
+import 'package:storiesphere/pages/registrationpage.dart';
+import 'package:storiesphere/services/auth_service.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-class Loginpage extends StatelessWidget {
+class Loginpage extends StatefulWidget {
   const Loginpage({super.key});
+
+  @override
+  State<Loginpage> createState() => _LoginpageState();
+}
+
+class _LoginpageState extends State<Loginpage> {
+  final AuthService _authService = AuthService();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+
+  final supabase = Supabase.instance.client;
+
+  bool _isLoading = false;
+  bool _obscurePassword = true;
+  @override
+  void initState() {
+    super.initState();
+
+    final session = supabase.auth.currentSession;
+
+    if (session != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => PagesOverlay()),
+        );
+      });
+    }
+  }
+
+  Future<void> _login() async {
+    final email = _emailController.text.trim();
+    final password = _passwordController.text.trim();
+
+    if (email.isEmpty || password.isEmpty) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text("Please fill all fields")));
+      return;
+    }
+
+    try {
+      setState(() => _isLoading = true);
+
+      await supabase.auth.signInWithPassword(email: email, password: password);
+
+      if (mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => PagesOverlay()),
+        );
+      }
+    } catch (e) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(e.toString())));
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -83,6 +150,7 @@ class Loginpage extends StatelessWidget {
                       ),
                       const SizedBox(height: 20),
                       TextField(
+                        controller: _emailController,
                         decoration: InputDecoration(
                           prefixIcon: const Icon(
                             Icons.email,
@@ -101,6 +169,8 @@ class Loginpage extends StatelessWidget {
                       ),
                       const SizedBox(height: 14),
                       TextField(
+                        controller: _passwordController,
+                        obscureText: true,
                         decoration: InputDecoration(
                           prefixIcon: const Icon(
                             Icons.lock,
@@ -151,7 +221,7 @@ class Loginpage extends StatelessWidget {
                           width: 350,
                           height: 52,
                           child: ElevatedButton(
-                            onPressed: () {},
+                            onPressed: _isLoading ? null : _login,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Theme.of(
                                 context,
@@ -165,14 +235,18 @@ class Loginpage extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            child: Text(
-                              "Login",
-                              style: GoogleFonts.albertSans(
-                                fontSize: 24,
-                                fontWeight: FontWeight.w500,
-                                color: Colors.white,
-                              ),
-                            ),
+                            child: _isLoading
+                                ? const CircularProgressIndicator(
+                                    color: Colors.white,
+                                  )
+                                : Text(
+                                    "Login",
+                                    style: GoogleFonts.albertSans(
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.white,
+                                    ),
+                                  ),
                           ),
                         ),
                       ),
@@ -251,7 +325,14 @@ class Loginpage extends StatelessWidget {
                           ),
                           const SizedBox(width: 4),
                           GestureDetector(
-                            onTap: () {},
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => Registrationpage(),
+                                ),
+                              );
+                            },
                             child: Text(
                               "Register now",
                               style: GoogleFonts.albertSans(

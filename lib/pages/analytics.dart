@@ -30,6 +30,18 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
     "December",
   ];
 
+  List<String> genres = [
+    "Horror",
+    "Young Adult",
+    "Crime",
+    "Classics",
+    "Romance",
+    "Fantasy",
+    "Short Story",
+    "Literary",
+    "Thriller"
+    ];
+
   List<PieChartSectionData> pageSecitons(){
     List<Color> sectionColors = [
       Color(0xFF715F93),
@@ -82,6 +94,34 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
         );
     }
     );
+  }
+
+  List<BarChartGroupData> genreSections(){
+    List<Color> genreColors = [
+      Color(0xFF654537),
+      Color(0xFFE8A246),
+      Color(0xFF940B20),
+      Color(0xFFDB828F),
+      Color(0xFF728C65),
+      Color(0xFFDB828F),
+      Color(0xFFDAC946),
+      Color(0xFF3A739E),
+      Color(0xFF6C5F8D),
+    ];
+    return List.generate(
+      genreColors.length, (index){
+        return BarChartGroupData(
+          x: index,
+          barsSpace: 6,
+          barRods: [
+            BarChartRodData(
+              toY: 8,
+              color: genreColors[index],
+            )
+          ]
+        );
+      }
+      );
   }
 
   @override
@@ -168,6 +208,9 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                           textStyle: Theme.of(context).textTheme.labelSmall,
                           enableSearch: false,
                           hintText: "Read Books",
+                          menuStyle: MenuStyle(
+                            shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.vertical(bottom: Radius.circular(15))))
+                          ),
                           inputDecorationTheme: InputDecorationTheme(
                             contentPadding: EdgeInsets.only(left: 16),
                             isCollapsed: true,
@@ -181,7 +224,7 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                                 )),
                           ),
                           dropdownMenuEntries: <DropdownMenuEntry<String>>[
-                            DropdownMenuEntry(value: "Read", style: ButtonStyle(textStyle: WidgetStatePropertyAll(Theme.of(context).textTheme.labelSmall)), label: "Read Books",),
+                            DropdownMenuEntry(value: "Read", label: "Read Books",),
                             DropdownMenuEntry(value: "To Read", label: "To-Read Pile"),
                             DropdownMenuEntry(value: "Gave up", label: "DNF"),
                           ]
@@ -202,6 +245,9 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                                       textStyle: Theme.of(context).textTheme.labelSmall,
                                       enableSearch: false,
                                       hintText: "2026",
+                                      menuStyle: MenuStyle(
+                                        shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.vertical(bottom: Radius.circular(15))))
+                                      ),
                                       inputDecorationTheme: InputDecorationTheme(
                                         contentPadding: EdgeInsets.only(left: 16),
                                         isCollapsed: true,
@@ -239,6 +285,9 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                                       textStyle: Theme.of(context).textTheme.labelSmall,
                                       enableSearch: false,
                                       hintText: "Month",
+                                      menuStyle: MenuStyle(
+                                        shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.vertical(bottom: Radius.circular(15))))
+                                      ),
                                       inputDecorationTheme: InputDecorationTheme(
                                         contentPadding: EdgeInsets.only(left: 16),
                                         isCollapsed: true,
@@ -308,7 +357,8 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                           "Page Number",
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
-              
+                        
+                        //page number pie
                         SizedBox(
                           height: 260,
                           child: PieChart(PieChartData(
@@ -318,7 +368,7 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                           )),
                         ),
 
-                        //legends
+                        //page number legends
                         Wrap(
                           children: [
                             Chip(
@@ -361,6 +411,7 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
 
+                        //fnf pie chart
                         SizedBox(
                           height: 260,
                           child: PieChart(PieChartData(
@@ -369,6 +420,8 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                             sections: fnfSections(),
                           )),
                         ),
+
+                        SizedBox(height: 10,),
 
                         Divider(
                           indent: 10.0,
@@ -383,7 +436,81 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
 
-                        
+                        SizedBox(height: 10.0,),
+
+                        //barChart
+                        Padding(
+                          padding: EdgeInsets.fromLTRB(0.0, 10.0, 25.0, 10.0),
+                          child: SizedBox(
+                            height: 260,
+                            child: BarChart(BarChartData(
+                              alignment: BarChartAlignment.start,
+                              rotationQuarterTurns: 1,
+                              borderData: FlBorderData(
+                                show: true,
+                                border: Border.symmetric(
+                                  horizontal: BorderSide(
+                                    color: Colors.black54,
+                                    width: 1.0,
+                                    style: BorderStyle.solid
+                                  ),
+                                  ),
+                                ),
+                              gridData: FlGridData(
+                                show: true,
+                                drawVerticalLine: false,
+                                horizontalInterval: 2,
+                                getDrawingHorizontalLine: (value){
+                                  return FlLine(
+                                    color: Colors.black54,
+                                    strokeWidth: 1.0,
+                                  );
+                                },
+                                ),
+                              titlesData: FlTitlesData(
+                                leftTitles: AxisTitles(
+                                  
+                                ),
+                                bottomTitles: AxisTitles(
+                                  sideTitles: SideTitles(
+                                    showTitles: true,
+                                    reservedSize: 85,
+                                    getTitlesWidget: (value, meta){
+                                      final index = value.toInt();
+                          
+                                      return SideTitleWidget(
+                                        meta: meta,
+                                        child: Text(genres[index], style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.normal),), 
+                                        );
+                                    }
+                                  ),
+                                ),
+                                rightTitles: AxisTitles(
+                                  sideTitles: SideTitles(
+                                    showTitles: true,
+                                    reservedSize: 30,
+                                    interval: 2,
+                                    getTitlesWidget: (value, meta)=> SideTitleWidget(
+                                      meta: meta,
+                                      child: Text(
+                                        value.toInt().toString(),
+                                        style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.normal),
+                                      ), 
+                                      
+                                      )
+                                    
+                                  )
+                                ),
+                                topTitles: AxisTitles(),
+                              ),
+                              barGroups: genreSections(),
+                          
+                            )),
+                          ),
+                        ),
+
+                        SizedBox(height: 8,),
+
                       ],
                     ),
                   ),

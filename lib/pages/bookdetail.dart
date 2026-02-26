@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:storiesphere/model/book_model.dart';
 import 'package:storiesphere/pages/bookshelf.dart';
+import 'package:storiesphere/model/book_model.dart';
+import 'package:storiesphere/pages/bookshelf_data.dart';
 
 class BookDetailPage extends StatefulWidget {
   final Book book;
@@ -312,9 +314,11 @@ class BookDetailPageState extends State<BookDetailPage> {
             actions: [
               TextButton(
               onPressed: (){
-                Navigator.pop(context);
+                if(!BookshelfData().books.contains(widget.book)){
+                BookshelfData().books.add(widget.book);
                 Navigator.pushReplacement(context, 
-                MaterialPageRoute(builder: (context) => BookshelfPage(selectedBook: widget.book)));
+                MaterialPageRoute(builder: (context) => BookshelfPage()));
+                }
               },
               style: TextButton.styleFrom(
                   backgroundColor: Theme.of(context).colorScheme.primaryContainer,

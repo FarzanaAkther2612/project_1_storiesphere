@@ -9,6 +9,7 @@ class Book {
   int pages;
   bool isFiction;
   List<String> genre;
+  double progress;
 
   Book (
     {
@@ -22,6 +23,8 @@ class Book {
     required this.pages,
     required this.isFiction,
     required this.genre,
+    this.progress = 0.0,
+   
   }
   );
 

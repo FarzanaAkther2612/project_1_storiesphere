@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:storiesphere/model/book_model.dart';
 import 'package:storiesphere/pages/bookshelf.dart';
-import 'package:storiesphere/model/book_model.dart';
 import 'package:storiesphere/pages/bookshelf_data.dart';
 
 class BookDetailPage extends StatefulWidget {

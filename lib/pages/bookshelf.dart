@@ -3,7 +3,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:storiesphere/model/book_model.dart';
 import 'package:storiesphere/pages/book_progress_page.dart';
 import 'package:storiesphere/pages/bookshelf_data.dart';
-import 'package:storiesphere/pages/search_page.dart';
 import 'package:flutter_inner_shadow/flutter_inner_shadow.dart';
 
 

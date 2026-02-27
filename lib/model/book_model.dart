@@ -10,6 +10,12 @@ class Book {
   bool isFiction;
   List<String> genre;
   double progress;
+  int pagesRead;
+  bool wishlisted;
+  double userRating;
+  String readingStatus;
+  String? startDate; 
+  String? endDate;
 
   Book (
     {
@@ -24,6 +30,12 @@ class Book {
     required this.isFiction,
     required this.genre,
     this.progress = 0.0,
+    this.pagesRead = 0,
+    this.wishlisted = false,
+    this.userRating = 0.0,
+    this.readingStatus = "To Read",
+    this.startDate,
+    this.endDate,
    
   }
   );
@@ -50,6 +62,51 @@ class Book {
         .toList(),
       );
   }
+
+  factory Book.fromMap(Map<String, dynamic> map){
+    return Book(
+      id: map['book_id'] ?? '', 
+      name: map['book_name'] ?? '', 
+      author: map['author'] ?? '', 
+      description: map['description'] ?? '', 
+      publishedDate: map['published_date'] ?? '', 
+      imageURL: map['book_cover'] ?? '', 
+      rating: (map['rating'] ?? 0.0).toDouble(), 
+      pages: map['total_pages'] ?? 0, 
+      isFiction: map['is_fiction'] ?? false, 
+      genre: List<String>.from(map['genre'] ?? []),
+      progress: (map['progress'] ?? 0.0).toDouble(),
+      pagesRead: map['pages_read'] ?? 0,
+      wishlisted: map['wishlisted'] ?? false,
+      userRating: (map['user_rating'] ?? 0.0).toDouble(),
+      readingStatus: map['reading_status'] ?? 'To Read',
+      startDate: map['start_date'],
+      endDate: map['end_date'],
+
+      );
+  }
+
+  Map<String, dynamic> toMap() {
+  return {
+    'book_id': id,
+    'book_name': name,
+    'author': author,
+    'description': description,
+    'published_date': publishedDate,
+    'book_cover': imageURL,
+    'rating': rating,
+    'total_pages': pages,
+    'is_fiction': isFiction,
+    'genre': genre, 
+    'progress': progress, 
+    'pages_read': pagesRead,
+    'wishlisted': wishlisted,
+    'user_rating': userRating,
+    'reading_status': readingStatus,
+    'start_date': startDate,
+    'end_date': endDate,
+  };
+}
 
   
 

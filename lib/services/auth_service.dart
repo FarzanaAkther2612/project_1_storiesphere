@@ -22,8 +22,7 @@ class AuthService {
       );
 
       if (response.user != null) {
-        await _createUserProfile(response.user!.id, name, email);
-
+        // Trigger on Supabase handles inserting into public.users automatically
         return {'success': true, 'message': 'Account created successfully!'};
       } else {
         return {'success': false, 'message': 'Failed to create account'};
@@ -55,19 +54,6 @@ class AuthService {
 
   Future<void> signOut() async {
     await _supabase.auth.signOut();
-  }
-
-  Future<void> _createUserProfile(
-    String userId,
-    String name,
-    String email,
-  ) async {
-    await _supabase.from('users').insert({
-      'id': userId,
-      'name': name,
-      'email': email,
-      'created_at': DateTime.now().toIso8601String(),
-    });
   }
 
   Future<Map<String, dynamic>?> getUserProfile() async {

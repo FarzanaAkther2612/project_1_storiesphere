@@ -29,15 +29,23 @@ class _LoginpageState extends State<Loginpage> {
     super.initState();
 
     final session = supabase.auth.currentSession;
-
     if (session != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => PagesOverlay()),
-        );
+        if (mounted) {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => PagesOverlay()),
+          );
+        }
       });
     }
+  }
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
   }
 
   Future<void> _login() async {
@@ -45,22 +53,33 @@ class _LoginpageState extends State<Loginpage> {
     final password = _passwordController.text.trim();
 
     if (email.isEmpty || password.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text("Please fill all fields")));
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text("Please fill all fields")));
+      }
       return;
     }
 
     try {
       setState(() => _isLoading = true);
 
-      await supabase.auth.signInWithPassword(email: email, password: password);
+      final result = await _authService.signIn(
+        email: email,
+        password: password,
+      );
 
       if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => PagesOverlay()),
-        );
+        if (result['success'] == true) {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => PagesOverlay()),
+          );
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(result['message'] ?? 'Login failed')),
+          );
+        }
       }
     } catch (e) {
       if (mounted) {
@@ -209,11 +228,24 @@ class _LoginpageState extends State<Loginpage> {
                             ),
                             child: TextField(
                               controller: _passwordController,
-                              obscureText: true,
+                              obscureText: _obscurePassword,
                               decoration: InputDecoration(
                                 prefixIcon: const Icon(
                                   Icons.lock,
                                   color: Colors.black54,
+                                ),
+                                suffixIcon: IconButton(
+                                  icon: Icon(
+                                    _obscurePassword
+                                        ? Icons.visibility_off
+                                        : Icons.visibility,
+                                    color: Colors.black54,
+                                  ),
+                                  onPressed: () {
+                                    setState(() {
+                                      _obscurePassword = !_obscurePassword;
+                                    });
+                                  },
                                 ),
                                 hintText: "Password",
                                 hintStyle: Theme.of(context)
@@ -260,12 +292,14 @@ class _LoginpageState extends State<Loginpage> {
                                   ),
                                 ],
                               ),
-                              Text(
-                                "Forgot Password?",
-                                style: GoogleFonts.albertSans(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.white.withOpacity(0.7),
+                              GestureDetector(
+                                child: Text(
+                                  "Forgot Password?",
+                                  style: GoogleFonts.albertSans(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.white.withOpacity(0.7),
+                                  ),
                                 ),
                               ),
                             ],

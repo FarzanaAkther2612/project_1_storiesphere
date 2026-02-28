@@ -18,6 +18,7 @@ class Book {
   String? startDate;
   String? endDate;
   String? bookType;
+  List<String> reviews;
 
   Book({
     required this.id,

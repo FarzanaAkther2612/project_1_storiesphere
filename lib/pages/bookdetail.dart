@@ -21,7 +21,7 @@ class BookDetailPageState extends State<BookDetailPage> {
   final TextEditingController _reviewController = TextEditingController();
 
   double userRating = 0.0;
-  String statusSelected = "";
+  String statusSelected = "To Read";
   String typeSelected = "";
   String wishlistSelected = "";
   int pagesRead = 0;
@@ -53,7 +53,7 @@ class BookDetailPageState extends State<BookDetailPage> {
   _startDateController.text = widget.book.startDate ?? "";
   _endDateController.text = widget.book.endDate ?? "";
   userRating = widget.book.userRating;
-  statusSelected = widget.book.readingStatus ?? "";
+  statusSelected = widget.book.readingStatus ?? "To Read";
   typeSelected = widget.book.bookType ?? "";
   wishlistSelected = widget.book.wishlisted ? "Yes" : "No";
   pagesRead = widget.book.pagesRead;
@@ -373,13 +373,13 @@ class BookDetailPageState extends State<BookDetailPage> {
                 widget.book.bookType = typeSelected;
                 widget.book.wishlisted = (wishlistSelected == "Yes");
                 widget.book.userRating = userRating;
-                widget.book.startDate = _startDateController.text;
-                widget.book.endDate = _endDateController.text;
+                widget.book.startDate = _startDateController.text.isEmpty ? null : _startDateController.text;
+                widget.book.endDate = _endDateController.text.isEmpty ? null : _endDateController.text;
                 widget.book.pagesRead = pagesRead;
 
                 if(statusSelected == "Read"){
                   widget.book.pagesRead = widget.book.pages;
-                  widget.book.progress = 1.0; //ask nasa about the progress calculation
+                  widget.book.progress = 1.0; 
                 }
 
                 await BookDatabase().addBook(widget.book);
@@ -402,6 +402,17 @@ class BookDetailPageState extends State<BookDetailPage> {
         );
   }
 
+  void _postReview() async{
+    if(_reviewController.text.trim().isNotEmpty){
+      setState(() {
+        widget.book.reviews.add(_reviewController.text.trim());
+      });
+
+      _reviewController.clear();
+
+      await BookDatabase().updateBookFields(widget.book.id, {'reviews': widget.book.reviews});
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -632,7 +643,6 @@ class BookDetailPageState extends State<BookDetailPage> {
                     ),
                   ),
 
-                  //post button[does not work yet]
                   Padding(
                     padding: const EdgeInsets.only(right: 20),
                     child: Align(
@@ -641,7 +651,7 @@ class BookDetailPageState extends State<BookDetailPage> {
                         style: TextButton.styleFrom(
                           backgroundColor: Theme.of(context).colorScheme.primaryContainer,
                         ),
-                        onPressed: (){}, 
+                        onPressed: _postReview, 
                         child: Text("Post", style: TextStyle(color: Theme.of(context).colorScheme.inversePrimary),),
                         ),
                     ),
@@ -651,7 +661,64 @@ class BookDetailPageState extends State<BookDetailPage> {
                     color: Colors.black26,
                   ),
         
-                  SizedBox(height: 100,)
+                  ListView.builder(
+                    padding: EdgeInsets.all(0),
+                    shrinkWrap: true,
+                    itemCount: widget.book.reviews.length,
+                    itemBuilder: (context, index){
+                      final review = widget.book.reviews.reversed.toList()[index];
+
+                      return Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Container(
+                          padding: EdgeInsets.all(16.0),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.9),
+                            border: BoxBorder.all(
+                              width: 1.5,
+                              color: Colors.black45,
+                              style: BorderStyle.solid
+                            ),
+                            borderRadius: BorderRadius.circular(25)
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  CircleAvatar(
+                                    radius: 12,
+                                    child: Icon(Icons.person),
+                                  ),
+                                  SizedBox(width: 10,),
+                                  Text("username here", style: Theme.of(context).textTheme.labelSmall,),
+
+                                  SizedBox(width: 100,),
+
+                                  Text(
+                                        "${book.userRating}",
+                                        style: Theme.of(context).textTheme.labelSmall,
+                                      ),
+                                      SizedBox(width: 4.0,),
+                                      Icon(Icons.star, color: const Color.fromARGB(162, 255, 193, 7), size: 18,)
+                                  
+                                ],
+                              ),
+                        
+                              SizedBox(height: 20,),
+                        
+                              Text(
+                                review,
+                                style: Theme.of(context).textTheme.labelMedium,
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    }
+                    ),
+
+                    SizedBox(height: 50,)
                 ],
               ),
             )

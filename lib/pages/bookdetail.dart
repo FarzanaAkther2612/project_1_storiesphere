@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
+import 'package:numberpicker/numberpicker.dart';
 import 'package:storiesphere/model/book_model.dart';
-import 'package:storiesphere/pages/bookshelf.dart';
 import 'package:storiesphere/pages/bookshelf_data.dart';
 import 'package:storiesphere/services/book_db.dart';
 
@@ -18,11 +18,13 @@ class BookDetailPageState extends State<BookDetailPage> {
 
   final TextEditingController _startDateController = TextEditingController();
   final TextEditingController _endDateController = TextEditingController();
+  final TextEditingController _reviewController = TextEditingController();
 
   double userRating = 0.0;
   String statusSelected = "";
   String typeSelected = "";
   String wishlistSelected = "";
+  int pagesRead = 0;
   
   List<String> status = [
     "To Read",
@@ -41,6 +43,7 @@ class BookDetailPageState extends State<BookDetailPage> {
   void dispose() {
     _startDateController.dispose(); 
     _endDateController.dispose();
+    _reviewController.dispose();
     super.dispose();
   }
 
@@ -53,6 +56,7 @@ class BookDetailPageState extends State<BookDetailPage> {
   statusSelected = widget.book.readingStatus ?? "";
   typeSelected = widget.book.bookType ?? "";
   wishlistSelected = widget.book.wishlisted ? "Yes" : "No";
+  pagesRead = widget.book.pagesRead;
 }
 
   Future<void> _selectDate(BuildContext context, TextEditingController controller) async{
@@ -103,7 +107,7 @@ class BookDetailPageState extends State<BookDetailPage> {
                     //book name
                     Expanded(
                       child: Padding(
-                        padding: const EdgeInsets.only(right: 8.0),
+                        padding: const EdgeInsets.fromLTRB(0.0, 10.0, 8.0,0.0),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -136,7 +140,17 @@ class BookDetailPageState extends State<BookDetailPage> {
                   IconButton(
                     padding: EdgeInsets.zero,
                     onPressed: (){
+                      setState((){
+                        _startDateController.text = widget.book.startDate ?? "";
+                        _endDateController.text = widget.book.endDate ?? "";
+                        userRating = widget.book.userRating;
+                        statusSelected = widget.book.readingStatus ?? "";
+                        typeSelected = widget.book.bookType ?? "";
+                        wishlistSelected = widget.book.wishlisted ? "Yes" : "No";
+                        pagesRead = widget.book.pagesRead;
+                      });
                       Navigator.pop(context);
+
                     }, 
                     icon: Icon(Icons.close, size: 20.0,)
                     ),
@@ -169,6 +183,8 @@ class BookDetailPageState extends State<BookDetailPage> {
                         onSelected: (bool value) => setState((){
                           if(value){
                             statusSelected = status[index];
+                            if(statusSelected == "Read"){pagesRead = widget.book.pages;}
+                            if(statusSelected != "Read"){pagesRead = 0;}
                           }
                           else{
                             statusSelected = "";
@@ -300,6 +316,29 @@ class BookDetailPageState extends State<BookDetailPage> {
                   SizedBox(height: 16.0,),
 
                   Text(
+                    "Pages read",
+                    style: Theme.of(context).textTheme.labelMedium,
+                  ),
+
+                  SizedBox(height: 16.0,),
+
+                  //rate
+                  NumberPicker(
+                    axis: Axis.horizontal,
+                    minValue: 0, 
+                    maxValue: widget.book.pages, 
+                    value: pagesRead, 
+                    onChanged: (value){
+                      setState((){
+                        pagesRead = value;
+                        if(pagesRead == widget.book.pages){statusSelected = "Read";}
+                      });
+                    }
+                    ),
+
+                  SizedBox(height: 16.0,),
+
+                  Text(
                     "Rate the book",
                     style: Theme.of(context).textTheme.labelMedium,
                   ),
@@ -336,6 +375,7 @@ class BookDetailPageState extends State<BookDetailPage> {
                 widget.book.userRating = userRating;
                 widget.book.startDate = _startDateController.text;
                 widget.book.endDate = _endDateController.text;
+                widget.book.pagesRead = pagesRead;
 
                 if(statusSelected == "Read"){
                   widget.book.pagesRead = widget.book.pages;
@@ -569,6 +609,7 @@ class BookDetailPageState extends State<BookDetailPage> {
                   Padding(
                     padding: const EdgeInsets.all(14.0),
                     child: TextField(
+                      controller: _reviewController,
                       decoration: InputDecoration(
                         hint: Text("Leave a review...", style: Theme.of(context).textTheme.labelSmall,),
                         filled: true,

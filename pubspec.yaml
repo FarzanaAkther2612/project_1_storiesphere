@@ -41,6 +41,7 @@ dependencies:
   flutter_inner_shadow: ^0.0.1
   supabase_flutter: ^2.12.0
   fl_chart: ^1.1.1
+  numberpicker: ^2.1.2
 
 
 dev_dependencies:

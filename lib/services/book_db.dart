@@ -44,4 +44,13 @@ class BookDatabase {
   }
 
   //update
+  Future<void> updateBookFields(String bookId, Map<String, dynamic> changes) async {
+  if (userId == null) return;
+
+  await _supabase
+      .from('books')
+      .update(changes) 
+      .eq('book_id', bookId)
+      .eq('user_id', userId!);
+}
 }

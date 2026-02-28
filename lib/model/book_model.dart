@@ -13,7 +13,7 @@ class Book {
   int pagesRead;
   bool wishlisted;
   double userRating;
-  String readingStatus;
+  String? readingStatus;
   String? startDate; 
   String? endDate;
   String? bookType;
@@ -34,7 +34,7 @@ class Book {
     this.pagesRead = 0,
     this.wishlisted = false,
     this.userRating = 0.0,
-    this.readingStatus = "To Read",
+    this.readingStatus,
     this.startDate,
     this.endDate,
     this.bookType,

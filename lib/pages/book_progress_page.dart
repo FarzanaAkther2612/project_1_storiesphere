@@ -61,6 +61,7 @@ class _BookProgressPageState extends State<BookProgressPage> {
               itemCount: widget.books.length,
               itemBuilder: (context, index){
               final book = widget.books[index];
+              double progress = book.pages == 0 ? 0.0 : book.pagesRead/ book.pages;
 
                 return Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -143,7 +144,7 @@ class _BookProgressPageState extends State<BookProgressPage> {
                   ),
                   SizedBox(height: 45),
                   Text(
-                    "${(book.progress * 100).toInt()}%",
+                    "${(progress * 100).toInt()}%",
                     style: GoogleFonts.hind(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
@@ -160,10 +161,10 @@ class _BookProgressPageState extends State<BookProgressPage> {
                         animationDuration: 1000,
                         width: 300,
                         lineHeight: 10,
-                        linearStrokeCap: LinearStrokeCap.round,
-                        percent: book.progress,
-                        progressColor: Color(0xFF4C406E).withOpacity(0.20),
-                        backgroundColor: Color(0xFF6C5F8D).withOpacity(0.60),
+                        barRadius: Radius.circular(7),
+                        percent: progress,
+                        progressColor: Color(0xFF4C406E).withOpacity(0.60),
+                        backgroundColor: Color(0xFF6C5F8D).withOpacity(0.20),
                       ),
                     ],
                   ),

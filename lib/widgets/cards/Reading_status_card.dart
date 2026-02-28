@@ -62,7 +62,7 @@ class StackedBookCoversSimple extends StatelessWidget {
                   backgroundImage: AssetImage(bookCovers[i]),
                   onBackgroundImageError: (_, __) {},
                   backgroundColor: Colors.grey[300],
-                  child: Icon(Icons.book, size: 18, color: Colors.grey),
+                  //child: Icon(Icons.book, size: 18, color: Colors.grey),
                 ),
               ),
             ),

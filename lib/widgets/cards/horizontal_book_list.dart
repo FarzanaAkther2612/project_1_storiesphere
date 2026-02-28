@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:storiesphere/model/book_model.dart';
+import 'package:storiesphere/services/book_db.dart';
 import 'package:storiesphere/pages/BookDetailScreen.dart';
 import 'package:storiesphere/pages/reading_timer_screen.dart';
 import '../cards/add_book_card.dart';
@@ -10,93 +12,63 @@ class HorizontalBookList extends StatefulWidget {
 }
 
 class _HorizontalBookListState extends State<HorizontalBookList> {
-  final List<Map<String, dynamic>> books = [
-    {
-      'title': 'Add a book',
-      'subtitle': 'Is there a book you are reading?',
-      'isAddCard': true,
-    },
-    {
-      'title': 'The Secret Garden',
-      'author': 'Frances Hodgson Burnett',
-      'genre': 'Children\'s Classics',
-      'description':
-          'In a house full of sadness and secrets, can young, orphaned Mary find happiness?Mary Lennox, a spoiled, ill-tempered, and unhealthy child, comes to live with her reclusive uncle in Misselthwaite Manor on England’s Yorkshire moors after the death of her parents. There she meets a hearty housekeeper and her spirited brother, a dour gardener, a cheerful robin, and her wilful, hysterical, and sickly cousin, Master Colin, whose wails she hears echoing through the house at night.With the help of the robin, Mary finds the door to a secret garden, neglected and hidden for years. When she decides to restore the garden in secret, the story becomes a charming journey into the places of the heart, where faith restores health, flowers refresh the spirit, and the magic of the garden, coming to life anew, brings health to Colin and happiness to Mary.',
-      'day': 'Day 12',
-      'currentPage': 143,
-      'totalPages': 260,
-      'date': '03/09/25',
-      'status': 'First reading',
-      'coverImage': 'assets/images/secret_garden.png',
-      'isAddCard': false,
-    },
-    {
-      'title': 'Harry Potter and\nthe Goblet of Fire',
-      'description':
-          'Harry Potter and the Goblet of Fire is the fourth novel in the Harry Potter series. The story follows Harry in his fourth year at Hogwarts as he is mysteriously entered into the dangerous Triwizard Tournament, even though he is underage.',
-      'author': 'J.K. Rowling',
-      'genre': 'Fantasy Fiction',
-      'day': 'Day 15',
-      'currentPage': 230,
-      'totalPages': 287,
-      'date': '20/05/25',
-      'status': 'First reading',
-      'coverImage': 'assets/images/harry_potter.png',
-      'isAddCard': false,
-    },
-    {
-      'title': 'The Kite Runner',
-      'day': 'Day 8',
-      'currentPage': 101,
-      'totalPages': 275,
-      'date': '14/10/23',
-      'status': 'First reading',
-      'coverImage': 'assets/images/kite_runner.png',
-      'isAddCard': false,
-    },
-    {
-      'title': 'Dracula',
-      'day': 'Day 23',
-      'currentPage': 295,
-      'totalPages': 310,
-      'date': '08/06/23',
-      'status': 'First reading',
-      'coverImage': 'assets/images/dracula.png',
-      'isAddCard': false,
-    },
-  ];
+  final BookDatabase _bookDb = BookDatabase();
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: 254,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        itemCount: books.length,
-        itemBuilder: (context, index) {
-          final Map<String, dynamic> book = books[index];
-
-          if (book['isAddCard'] == true) {
-            return AddBookCard();
-          } else {
-            return BookCard(
-              book: book,
-              onEdit: () => _showEditBottomSheet(index),
+      child: StreamBuilder<List<Book>>(
+        stream: _bookDb.getCurrentlyReading(),
+        builder: (context, snapshot) {
+          // Loading state
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Center(
+              child: CircularProgressIndicator(color: Color(0xFF9A8FB9)),
             );
           }
+
+          // Error state
+          if (snapshot.hasError) {
+            return Center(
+              child: Text(
+                'Error loading books',
+                style: TextStyle(color: Colors.white),
+              ),
+            );
+          }
+
+          // Get books
+          final books = snapshot.data ?? [];
+
+          return ListView.builder(
+            scrollDirection: Axis.horizontal,
+            itemCount: books.length + 1, // +1 for Add Card
+            itemBuilder: (context, index) {
+              // First item is always Add Card
+              if (index == 0) {
+                return AddBookCard();
+              }
+
+              // Books start from index 1
+              final book = books[index - 1];
+              return BookCard(
+                book: book,
+                onEdit: () => _showEditBottomSheet(book),
+              );
+            },
+          );
         },
       ),
     );
   }
 
-  void _showEditBottomSheet(int index) {
-    final book = books[index];
-
+  void _showEditBottomSheet(Book book) {
     final pageController = TextEditingController(
-      text: book['currentPage'].toString(),
+      text: book.pagesRead.toString(),
     );
 
-    String selectedStatus = book['status'];
+    String selectedStatus = book.readingStatus ?? 'Reading';
 
     showModalBottomSheet(
       context: context,
@@ -123,18 +95,13 @@ class _HorizontalBookListState extends State<HorizontalBookList> {
                   ),
                   const SizedBox(height: 20),
 
-                  /// Page Input
+                  // Page Input
                   TextField(
                     controller: pageController,
-
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
                       labelText: "Current Page",
                       labelStyle: TextStyle(color: Colors.black),
-
-                      hintStyle: Theme.of(
-                        context,
-                      ).textTheme.titleMedium?.copyWith(color: Colors.black54),
                       filled: true,
                       fillColor: Colors.white,
                       border: OutlineInputBorder(
@@ -145,79 +112,50 @@ class _HorizontalBookListState extends State<HorizontalBookList> {
                   ),
                   const SizedBox(height: 16),
 
-                  DropdownButtonFormField<String>(
-                    value: selectedStatus,
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.black,
-                      fontWeight: FontWeight.normal,
-                    ),
-                    items:
-                        ["First reading", "Re-reading", "Completed", "On Hold"]
-                            .map(
-                              (status) => DropdownMenuItem(
-                                value: status,
-                                child: Text(status),
-                              ),
-                            )
-                            .toList(),
-                    onChanged: (value) {
-                      setModalState(() {
-                        selectedStatus = value!;
-                      });
-                    },
-                    decoration: InputDecoration(
-                      labelText: "Reading Status",
-                      labelStyle: TextStyle(color: Colors.black),
-
-                      hintStyle: Theme.of(
-                        context,
-                      ).textTheme.titleMedium?.copyWith(color: Colors.black54),
-                      filled: true,
-                      fillColor: Colors.white,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide.none,
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 20),
-
+                  // Save Button
                   ElevatedButton(
                     onPressed: () async {
                       int newPage = int.tryParse(pageController.text) ?? 0;
 
-                      if (newPage > book['totalPages']) {
+                      if (newPage > book.pages) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text(
-                              "Page cannot exceed ${book['totalPages']}",
-                            ),
+                            content: Text("Page cannot exceed ${book.pages}"),
                           ),
                         );
                         return;
                       }
 
-                      setState(() {
-                        book['currentPage'] = newPage;
-                        book['status'] = selectedStatus;
-                      });
+                      try {
+                        // Update in Supabase
+                        await _bookDb.updateBookProgress(book.id, newPage);
 
-                      // TODO: Update in Supabase here
-                      // await Supabase.instance.client
-                      //     .from('books')
-                      //     .update({
-                      //       'current_page': newPage,
-                      //       'status': selectedStatus,
-                      //     })
-                      //     .eq('id', book['id']);
+                        // Update status if changed
+                        if (selectedStatus != book.readingStatus) {
+                          await _bookDb.updateBookFields(book.id, {
+                            'reading_status': selectedStatus,
+                          });
+                        }
 
-                      Navigator.pop(context);
+                        Navigator.pop(context);
+
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('✅ Progress updated!'),
+                            backgroundColor: Colors.green,
+                          ),
+                        );
+                      } catch (e) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('❌ Error updating progress'),
+                            backgroundColor: Colors.red,
+                          ),
+                        );
+                      }
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Color(0xFF6C5F8D),
-
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -240,18 +178,47 @@ class _HorizontalBookListState extends State<HorizontalBookList> {
 }
 
 class BookCard extends StatelessWidget {
-  final Map<String, dynamic> book;
+  final Book book;
   final VoidCallback onEdit;
 
   const BookCard({super.key, required this.book, required this.onEdit});
 
+  // Calculate days since started
+  int _calculateDays() {
+    if (book.startDate == null) return 0;
+    try {
+      final startDate = DateTime.parse(book.startDate!);
+      final now = DateTime.now();
+      return now.difference(startDate).inDays;
+    } catch (e) {
+      return 0;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    // Convert Book to Map for compatibility with detail screen
+    final bookMap = {
+      'title': book.name,
+      'author': book.author,
+      'genre': book.genre.isNotEmpty ? book.genre.first : 'Unknown',
+      'description': book.description,
+      'day': 'Day ${_calculateDays()}',
+      'currentPage': book.pagesRead,
+      'totalPages': book.pages,
+      'date': book.startDate ?? 'Not set',
+      'status': book.readingStatus ?? 'Reading',
+      'coverImage': book.imageURL,
+      'isAddCard': false,
+    };
+
     return GestureDetector(
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => BookDetailScreen(book: book)),
+          MaterialPageRoute(
+            builder: (context) => BookDetailScreen(book: bookMap),
+          ),
         );
       },
       child: Container(
@@ -264,19 +231,18 @@ class BookCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  book['day'],
+                  'Day ${_calculateDays()}',
                   style: GoogleFonts.inter(
                     fontSize: 20,
                     fontWeight: FontWeight.w500,
                     color: Color(0xFFEDDEE5),
                   ),
                 ),
-
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      "p. ${book['currentPage']}",
+                      "p. ${book.pagesRead}",
                       style: GoogleFonts.inter(
                         fontSize: 20,
                         fontWeight: FontWeight.w500,
@@ -284,7 +250,7 @@ class BookCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      "/${book['totalPages']}",
+                      "/${book.pages}",
                       style: TextStyle(
                         fontSize: 12,
                         color: Color(0xFFEDDEE5),
@@ -296,7 +262,6 @@ class BookCard extends StatelessWidget {
                 ),
               ],
             ),
-
             Stack(
               clipBehavior: Clip.none,
               children: [
@@ -325,12 +290,14 @@ class BookCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        book['title'],
+                        book.name,
                         style: GoogleFonts.nunitoSans(
                           fontSize: 20,
                           fontWeight: FontWeight.w500,
                           color: Colors.black,
                         ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 24),
                       Row(
@@ -341,7 +308,7 @@ class BookCard extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                book['date'],
+                                book.startDate ?? 'Not set',
                                 style: GoogleFonts.hind(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w400,
@@ -350,7 +317,7 @@ class BookCard extends StatelessWidget {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                book['status'],
+                                book.readingStatus ?? 'Reading',
                                 style: GoogleFonts.hind(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w400,
@@ -391,10 +358,6 @@ class BookCard extends StatelessWidget {
                     height: 140,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(8),
-                      image: DecorationImage(
-                        image: AssetImage(book['coverImage']),
-                        fit: BoxFit.cover,
-                      ),
                       boxShadow: const [
                         BoxShadow(
                           color: Colors.black26,
@@ -402,6 +365,33 @@ class BookCard extends StatelessWidget {
                           offset: Offset(0, 4),
                         ),
                       ],
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: book.imageURL.isNotEmpty
+                          ? Image.network(
+                              book.imageURL,
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) {
+                                //print("Image error: $error");
+                                return Container(
+                                  color: Colors.grey[300],
+                                  child: Icon(
+                                    Icons.book,
+                                    size: 40,
+                                    color: Colors.grey,
+                                  ),
+                                );
+                              },
+                            )
+                          : Container(
+                              color: Colors.grey[300],
+                              child: Icon(
+                                Icons.book,
+                                size: 40,
+                                color: Colors.grey,
+                              ),
+                            ),
                     ),
                   ),
                 ),
@@ -412,7 +402,6 @@ class BookCard extends StatelessWidget {
                   child: Container(
                     height: 15,
                     width: 320,
-
                     decoration: BoxDecoration(
                       color: const Color(0xFFBB96C1),
                       borderRadius: BorderRadius.only(
@@ -422,12 +411,10 @@ class BookCard extends StatelessWidget {
                     ),
                   ),
                 ),
-
                 const Positioned(
                   top: -6,
                   right: 0,
                   left: 0,
-
                   child: Center(
                     child: Icon(
                       Icons.bookmark,
@@ -451,7 +438,6 @@ class BookCard extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
-
                       children: [
                         IconButton(
                           onPressed: () {
@@ -459,7 +445,7 @@ class BookCard extends StatelessWidget {
                               context,
                               MaterialPageRoute(
                                 builder: (context) =>
-                                    ReadingTimerScreen(book: book),
+                                    ReadingTimerScreen(book: bookMap),
                               ),
                             );
                           },
@@ -472,7 +458,6 @@ class BookCard extends StatelessWidget {
                         SizedBox(width: 8),
                         Container(height: 24, width: 2, color: Colors.grey),
                         SizedBox(width: 8),
-
                         IconButton(
                           onPressed: onEdit,
                           icon: Icon(Icons.edit),

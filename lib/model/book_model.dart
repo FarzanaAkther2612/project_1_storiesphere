@@ -40,6 +40,7 @@ class Book {
     this.startDate,
     this.endDate,
     this.bookType,
+    this.reviews = const [],
   });
 
   factory Book.fromJson(Map<String, dynamic> json) {

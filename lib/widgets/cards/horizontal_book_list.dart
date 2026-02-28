@@ -373,7 +373,6 @@ class BookCard extends StatelessWidget {
                               book.imageURL,
                               fit: BoxFit.cover,
                               errorBuilder: (context, error, stackTrace) {
-                                print("Image error: $error");
                                 return Container(
                                   color: Colors.grey[300],
                                   child: Icon(

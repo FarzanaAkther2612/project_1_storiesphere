@@ -16,6 +16,7 @@ class Book {
   String readingStatus;
   String? startDate; 
   String? endDate;
+  String? bookType;
 
   Book (
     {
@@ -36,6 +37,7 @@ class Book {
     this.readingStatus = "To Read",
     this.startDate,
     this.endDate,
+    this.bookType,
    
   }
   );
@@ -82,6 +84,7 @@ class Book {
       readingStatus: map['reading_status'] ?? 'To Read',
       startDate: map['start_date'],
       endDate: map['end_date'],
+      bookType: map['book_type'],
 
       );
   }
@@ -97,14 +100,15 @@ class Book {
     'rating': rating,
     'total_pages': pages,
     'is_fiction': isFiction,
-    'genre': genre, 
-    'progress': progress, 
+    'genre': genre,   //this much we get from book model
+    'progress': progress, //from here is data taht is input by user
     'pages_read': pagesRead,
     'wishlisted': wishlisted,
     'user_rating': userRating,
     'reading_status': readingStatus,
     'start_date': startDate,
     'end_date': endDate,
+    'book_type': bookType,
   };
 }
 

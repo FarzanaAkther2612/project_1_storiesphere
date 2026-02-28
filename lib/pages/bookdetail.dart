@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:storiesphere/model/book_model.dart';
 import 'package:storiesphere/pages/bookshelf.dart';
 import 'package:storiesphere/pages/bookshelf_data.dart';
+import 'package:storiesphere/services/book_db.dart';
 
 class BookDetailPage extends StatefulWidget {
   final Book book;
@@ -19,6 +20,9 @@ class BookDetailPageState extends State<BookDetailPage> {
   final TextEditingController _endDateController = TextEditingController();
 
   double userRating = 0.0;
+  String statusSelected = "";
+  String typeSelected = "";
+  String wishlistSelected = "";
   
   List<String> status = [
     "To Read",
@@ -27,7 +31,7 @@ class BookDetailPageState extends State<BookDetailPage> {
     "Gave up"
   ];
 
-  List<String> bookType = [
+  List<String> types = [
     "Paperbook",
     "Ebook",
     "Audiobook",
@@ -39,6 +43,17 @@ class BookDetailPageState extends State<BookDetailPage> {
     _endDateController.dispose();
     super.dispose();
   }
+
+  @override
+  void initState() {
+  super.initState();
+  _startDateController.text = widget.book.startDate ?? "";
+  _endDateController.text = widget.book.endDate ?? "";
+  userRating = widget.book.userRating;
+  statusSelected = widget.book.readingStatus ?? "";
+  typeSelected = widget.book.bookType ?? "";
+  wishlistSelected = widget.book.wishlisted ? "Yes" : "No";
+}
 
   Future<void> _selectDate(BuildContext context, TextEditingController controller) async{
     final DateTime? picked = await showDatePicker( 
@@ -55,9 +70,6 @@ class BookDetailPageState extends State<BookDetailPage> {
   }
   
   void _addBook(){
-    String statusSelected = "";
-    String typeSelected = "";
-    String wishlistSelected = "";
 
       showDialog(
         context: context, 
@@ -116,6 +128,7 @@ class BookDetailPageState extends State<BookDetailPage> {
                                 ),
                 ),
 
+              //close popup icon
               Positioned(
                 top: 8.0,
                 right: 8.0,
@@ -261,23 +274,23 @@ class BookDetailPageState extends State<BookDetailPage> {
                   Wrap(
                     spacing: 6.0,
                     children: List.generate(
-                      bookType.length, 
+                      types.length, 
                       (index) => FilterChip(
                         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(30.0), side: BorderSide(width: 0)),
                         label: Text(
-                          bookType[index],
+                          types[index],
                           style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.black),
                           ),
                         onSelected: (bool value) => setState((){
                           if(value){
-                            typeSelected = bookType[index];
+                            typeSelected = types[index];
                           }
                           else{
                             typeSelected = "";
                           }
                         }),
-                        selected: typeSelected == bookType[index],
+                        selected: typeSelected == types[index],
                         selectedColor: Theme.of(context).colorScheme.primary.withValues(alpha: 0.85),
                         showCheckmark: false,
                          )
@@ -312,11 +325,27 @@ class BookDetailPageState extends State<BookDetailPage> {
             ),
             actions: [
               TextButton(
-              onPressed: (){
+              onPressed: () async{
                 if(!BookshelfData().books.contains(widget.book)){
                 BookshelfData().books.add(widget.book);
-                Navigator.pushReplacement(context, 
-                MaterialPageRoute(builder: (context) => BookshelfPage()));
+                }
+
+                widget.book.readingStatus = statusSelected;
+                widget.book.bookType = typeSelected;
+                widget.book.wishlisted = (wishlistSelected == "Yes");
+                widget.book.userRating = userRating;
+                widget.book.startDate = _startDateController.text;
+                widget.book.endDate = _endDateController.text;
+
+                if(statusSelected == "Read"){
+                  widget.book.pagesRead = widget.book.pages;
+                  widget.book.progress = 1.0; //ask nasa about the progress calculation
+                }
+
+                await BookDatabase().addBook(widget.book);
+
+                if(mounted){
+                  Navigator.pop(context);
                 }
               },
               style: TextButton.styleFrom(

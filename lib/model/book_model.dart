@@ -40,14 +40,8 @@ class Book {
     this.startDate,
     this.endDate,
     this.bookType,
-<<<<<<< HEAD
     this.reviews = const [],
-   
-  }
-  );
-=======
   });
->>>>>>> ac015e2 (helo)
 
   factory Book.fromJson(Map<String, dynamic> json) {
     final info = json['volumeInfo'];
@@ -67,15 +61,6 @@ class Book {
       imageURL:
           info['imageLinks']?['thumbnail']?.replaceFirst('http', 'https') ?? '',
       rating: (info['averageRating'] ?? 0.0).toDouble(),
-<<<<<<< HEAD
-      pages: info['pageCount'] ?? 0, 
-      isFiction: checkFiction, 
-      genre: categories.isEmpty ? ['General'] : categories
-        .expand((c) => c.split(' / ')) 
-        .toList(),
-      reviews: [],
-      );
-=======
       pages: info['pageCount'] ?? 0,
       isFiction: checkFiction,
       genre: categories.isEmpty
@@ -85,7 +70,6 @@ class Book {
                 .map((e) => e.trim())
                 .toList(),
     );
->>>>>>> ac015e2 (helo)
   }
 
   factory Book.fromMap(Map<String, dynamic> map) {
@@ -109,34 +93,6 @@ class Book {
       startDate: map['start_date'],
       endDate: map['end_date'],
       bookType: map['book_type'],
-<<<<<<< HEAD
-      reviews: List<String>.from(map['reviews'] ?? []),
-      );
-  }
-
-  Map<String, dynamic> toMap() {
-  return {
-    'book_id': id,
-    'book_name': name,
-    'author': author,
-    'description': description,
-    'published_date': publishedDate,
-    'book_cover': imageURL,
-    'rating': rating,
-    'total_pages': pages,
-    'is_fiction': isFiction,
-    'genre': genre,   //this much we get from book model
-    'progress': progress, //from here is data taht is input by user
-    'pages_read': pagesRead,
-    'wishlisted': wishlisted,
-    'user_rating': userRating,
-    'reading_status': readingStatus,
-    'start_date': startDate,
-    'end_date': endDate,
-    'book_type': bookType,
-    'reviews': reviews,
-  };
-=======
     );
   }
 
@@ -163,5 +119,4 @@ class Book {
       'book_type': bookType,
     };
   }
->>>>>>> ac015e2 (helo)
 }

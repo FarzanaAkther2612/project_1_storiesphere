@@ -17,6 +17,7 @@ class Book {
   String? startDate; 
   String? endDate;
   String? bookType;
+  List<String> reviews;
 
   Book (
     {
@@ -38,6 +39,7 @@ class Book {
     this.startDate,
     this.endDate,
     this.bookType,
+    this.reviews = const [],
    
   }
   );
@@ -60,8 +62,8 @@ class Book {
       isFiction: checkFiction, 
       genre: categories.isEmpty ? ['General'] : categories
         .expand((c) => c.split(' / ')) 
-        .map((e) => e.trim())        
         .toList(),
+      reviews: [],
       );
   }
 
@@ -85,7 +87,7 @@ class Book {
       startDate: map['start_date'],
       endDate: map['end_date'],
       bookType: map['book_type'],
-
+      reviews: List<String>.from(map['reviews'] ?? []),
       );
   }
 
@@ -109,6 +111,7 @@ class Book {
     'start_date': startDate,
     'end_date': endDate,
     'book_type': bookType,
+    'reviews': reviews,
   };
 }
 

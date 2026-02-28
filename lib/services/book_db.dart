@@ -13,6 +13,7 @@ class BookDatabase {
 
     final data = book.toMap();
     data['user_id'] = userId;
+    
 
     await _supabase.from('books').upsert(data);
   }

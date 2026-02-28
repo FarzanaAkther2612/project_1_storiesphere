@@ -3,6 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:storiesphere/model/book_model.dart';
 import 'package:storiesphere/pages/book_progress_page.dart';
 import 'package:flutter_inner_shadow/flutter_inner_shadow.dart';
+import 'package:storiesphere/pages/homepage.dart';
+import 'package:storiesphere/pages/overlay.dart';
 import 'package:storiesphere/services/book_db.dart';
 
 
@@ -60,7 +62,8 @@ class _BookshelfPageState extends State<BookshelfPage> {
              ),]
             ),
             child: IconButton(onPressed: (){
-              Navigator.pop(context);
+              Navigator.pushReplacement(context, 
+              MaterialPageRoute(builder: (_) => PagesOverlay()));
             },
              icon: Icon(Icons.arrow_back_rounded,
              color: Colors.white60,
@@ -140,6 +143,41 @@ class _BookshelfPageState extends State<BookshelfPage> {
                                       MaterialPageRoute(
                                         builder: (context) => BookProgressPage(books: books, 
                                         initialIndex: books.indexOf(book))));
+                                    },
+
+                                    //delete option
+
+                                    onLongPress: (){
+                                      showDialog(context: context, 
+                                      builder: (context) => AlertDialog(
+                                        title: Text("Delete '${book.name}?",
+                                        style: GoogleFonts.hind(
+                                          color: Color(0xFF2E2521).withOpacity(0.8),
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold,
+                                        )),
+                                        content: Text("Are you sure you want to remove this book?",
+                                        style: GoogleFonts.hind(
+                                          color: Color(0xFF2E2521).withOpacity(0.6),
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.w400,
+                                        )),
+                                        actions: [TextButton(
+                                         onPressed: () => Navigator.pop(context),
+                                         child: Text("Cancel")),
+                                        TextButton(onPressed: () async {
+                                          Navigator.pop(context);
+                                          setState(() {
+                                            books.remove(book); //removed from local list
+                                          });
+                                          await _bookDatabase.deleteBook(book.id); //removed from database
+                                        }, 
+                                        child: Text("Delete", 
+                                        style: TextStyle(
+                                          color: Colors.red,
+                                        ),))
+                                        ],
+                                      ));
                                     },
                                     child: SizedBox(
                                       width: 93.67 + 7.12,

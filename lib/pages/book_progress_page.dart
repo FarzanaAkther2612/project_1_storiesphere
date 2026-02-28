@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:storiesphere/model/book_model.dart';
+import 'package:storiesphere/pages/bookdetail.dart';
 
 
 class BookProgressPage extends StatefulWidget {
@@ -72,21 +73,27 @@ class _BookProgressPageState extends State<BookProgressPage> {
                   child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Container(
-                        height: 309.98,
-                        width: 194.67,
-                        decoration: BoxDecoration(
-                        image: DecorationImage(
-                        image: NetworkImage(book.imageURL),
-                        fit: BoxFit.cover),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black26,
-                            offset: Offset(4, 4),
-                            blurRadius: 10,
-                          )
-                        ]
-                        ),
+                    GestureDetector(
+                      onLongPress: (){
+                        Navigator.push(context, 
+                        MaterialPageRoute(builder: (context) => BookDetailPage(book: book)));
+                      },
+                      child: Container(
+                          height: 309.98,
+                          width: 194.67,
+                          decoration: BoxDecoration(
+                          image: DecorationImage(
+                          image: NetworkImage(book.imageURL),
+                          fit: BoxFit.cover),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black26,
+                              offset: Offset(4, 4),
+                              blurRadius: 10,
+                            )
+                          ]
+                          ),
+                      ),
                     ),
                       //books border
                     Container(

@@ -4,6 +4,7 @@ import 'package:storiesphere/pages/edit_profile.dart';
 import 'package:storiesphere/pages/loginpage.dart';
 import 'package:storiesphere/services/auth_service.dart';
 import 'package:storiesphere/theme/text_theme.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -23,9 +24,20 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   Future<void> _loadUser() async {
-    final data = await _authService.getUserProfile();
+    final currentUser = Supabase.instance.client.auth.currentUser;
+    if(currentUser == null) return;
+    
+    final fullName = currentUser.userMetadata?['name'] ?? '';
+
+    final profileData = await _authService.getUserProfile();
+    final bio = profileData?['bio'] ?? '';
+
     setState(() {
-      userData = data;
+      userData = {
+        'username': fullName,
+        'email' : currentUser?.email ?? '',
+        'bio' : bio,
+      };
     });
   }
 
@@ -44,13 +56,14 @@ class _ProfilePageState extends State<ProfilePage> {
                   onPressed: () async {
                    final updatedData = await Navigator.push(context,
                       MaterialPageRoute(
-                        builder: (context) => EditProfilePage(),
+                        builder: (context) => EditProfilePage(
+                          
+                        ),
                       ),
                     );
                     if(updatedData != null){
                       setState(() {
                       userData ??= {};
-                      userData!['displayName'] = updatedData['displayName'];
                       userData!['username'] = updatedData['username'];
                       userData!['bio'] = updatedData['bio'];
                     });
@@ -99,16 +112,16 @@ class _ProfilePageState extends State<ProfilePage> {
               child: SingleChildScrollView(
                 child: Column(
                   children: [
-                    Text(userData?['displayName'] ?? 'Storiesphere',
+                    Text(userData?['username'] ?? 'username',
                       style: GoogleFonts.nunitoSans(
                         fontSize: 34,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF2E2521),
+                        color: Color(0xFF2E2521).withOpacity(0.9),
                       ),
                     ),
                     SizedBox(height: 6),
                     Text(
-                      userData?['username']??'username',
+                      userData?['email']??'email@example.com',
                       style: GoogleFonts.hind(
                         fontSize: 20,
                         color: Color(0xB32E2521),
@@ -120,73 +133,92 @@ class _ProfilePageState extends State<ProfilePage> {
                       fontSize: 18,
                       color: Color(0xFF2E2521).withOpacity(0.6)
                     ),),
+
                     SizedBox(height: 8),
-                    Container(
-                      margin: EdgeInsets.all(20),
-                      width: 340,
-                      height: 80,
-                      decoration: BoxDecoration(
-                        color: Color(0x809992BF),
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Text(
-                                  "32",
-                                  style: GoogleFonts.hind(
-                                    fontSize: 30,
-                                    fontWeight: FontWeight.bold,
-                                    color: Color(0xFF2E2521),
-                                  ),
-                                ),
-                                Text(
-                                  "BOOKS",
-                                  style: GoogleFonts.hind(
-                                    fontSize: 20,
-                                    color: Color(0xFF2E2521),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
 
-                          //vertical divider//
-                          Container(
-                            height: 60,
-                            width: 1,
-                            color: Colors.grey[700],
-                          ),
+                    StreamBuilder(
+                      stream: Supabase.instance.client
+                             .from('books')
+                             .stream(primaryKey: ['id'])
+                             .eq('user_id', Supabase.instance.client.auth.currentUser!.id),
+                      builder: (context, snapshot) {
+                        
+                        if(!snapshot.hasData){
+                          return CircularProgressIndicator();
+                        }
 
-                          Expanded(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Text(
-                                  "2",
-                                  style: GoogleFonts.hind(
-                                    fontSize: 30,
-                                    fontWeight: FontWeight.bold,
-                                    color: Color(0xFF2E2521),
-                                  ),
-                                ),
-                                Text(
-                                  "THIS YEAR",
-                                  style: GoogleFonts.hind(
-                                    fontSize: 20,
-                                    color: Color(0xFF2E2521),
-                                  ),
-                                ),
-                              ],
-                            ),
+                        final books = snapshot.data!;
+                        final totalBooks = books.length;
+                        final readingBooks = books.where((book) => book['reading_status'] == 'Reading').length;
+
+                        return Container(
+                          margin: EdgeInsets.all(20),
+                          width: 340,
+                          height: 80,
+                          decoration: BoxDecoration(
+                            color: Color(0x809992BF),
+                            borderRadius: BorderRadius.circular(30),
                           ),
-                        ],
-                      ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      totalBooks.toString(),
+                                      style: GoogleFonts.hind(
+                                        fontSize: 30,
+                                        fontWeight: FontWeight.bold,
+                                        color: Color(0xFF2E2521),
+                                      ),
+                                    ),
+                                    Text(
+                                      "BOOKS",
+                                      style: GoogleFonts.hind(
+                                        fontSize: 20,
+                                        color: Color(0xFF2E2521),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                        
+                              //vertical divider//
+                              Container(
+                                height: 60,
+                                width: 1,
+                                color: Colors.grey[700],
+                              ),
+                        
+                              Expanded(
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      readingBooks.toString(),
+                                      style: GoogleFonts.hind(
+                                        fontSize: 30,
+                                        fontWeight: FontWeight.bold,
+                                        color: Color(0xFF2E2521),
+                                      ),
+                                    ),
+                                    Text(
+                                      "READING",
+                                      style: GoogleFonts.hind(
+                                        fontSize: 20,
+                                        color: Color(0xFF2E2521),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
                     ),
 
                     Container(
@@ -253,9 +285,9 @@ class _ProfilePageState extends State<ProfilePage> {
                               Column(
                                     children: [
                                       SizedBox(height: 12),
-                                      _menuItem(Icons.star, "Reviews"),
-                                      _menuItem(Icons.history, "History"),
-                                      _menuItem(Icons.bar_chart, "Statistics"),
+                                      _menuItem(Icons.privacy_tip, "Privacy Policy"),
+                                      _menuItem(Icons.description, "Terms & Conditions"),
+                                      _menuItem(Icons.help_outlined, "How to Use"),
                                     ],
                               ),
                                 Container(

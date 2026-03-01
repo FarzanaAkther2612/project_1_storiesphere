@@ -8,7 +8,6 @@ class EditProfilePage extends StatefulWidget {
 }
 
 class _EditProfilePageState extends State<EditProfilePage> {
-  final _displayNameController = TextEditingController();
   final _usernameController = TextEditingController();
   final _bioController = TextEditingController();
 
@@ -16,7 +15,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
    @override
    void dispose(){
-    _displayNameController.dispose();
     _usernameController.dispose();
     _bioController.dispose();
     super.dispose();
@@ -73,51 +71,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         color: Color(0xB32E2521)
                       )),
                       SizedBox(height: 16),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(top: 14, left: 14),
-                            child: Text("Display Name", style: GoogleFonts.hind(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xB32E2521)
-                             )),
-                          ),
-                           
-                           Padding(
-                             padding: const EdgeInsets.all(14.0),
-                             child: TextField(
-                              controller: _displayNameController,
-                                decoration: InputDecoration(
-                                  contentPadding: EdgeInsets.symmetric(
-                                    horizontal: 20,
-                                    vertical: 8,
-                                  ),
-                                  border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(40),
-                                  borderSide: BorderSide.none
-                                ),
-                                enabledBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(color: Colors.grey),
-                                  borderRadius: BorderRadius.circular(40),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(color: Color(0xFF9992BF)),
-                                  borderRadius: BorderRadius.circular(40),
-                                ),
-                                suffix: IconButton(onPressed: (){
-                                  _displayNameController.clear();
-                                }, icon: Icon(Icons.clear)),
-                                filled: true,
-                                fillColor: Color(0xFFDAD6EB)
-                                ),
-                                
-                              
-                              ),
-                           ),
-                        ],
-                      ),
+                     
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -232,7 +186,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                 borderRadius: BorderRadius.circular(20),
                                 onTap: (){
                                   Navigator.pop(context, {
-                                    'displayName': _displayNameController.text,
                                     'username': _usernameController.text,
                                     'bio': _bioController.text,
                                   });

@@ -142,14 +142,14 @@ class _HorizontalBookListState extends State<HorizontalBookList> {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text('✅ Progress updated!'),
-                            backgroundColor: Colors.green,
+                            backgroundColor: Colors.purple[200],
                           ),
                         );
                       } catch (e) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text('❌ Error updating progress'),
-                            backgroundColor: Colors.red,
+                            backgroundColor: Colors.purple[200],
                           ),
                         );
                       }
@@ -216,9 +216,7 @@ class BookCard extends StatelessWidget {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(
-            builder: (context) => BookDetailScreen(book: bookMap),
-          ),
+          MaterialPageRoute(builder: (context) => BookDetailScreen(book: book)),
         );
       },
       child: Container(

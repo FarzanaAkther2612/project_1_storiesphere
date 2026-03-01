@@ -401,7 +401,6 @@ class BookDetailPageState extends State<BookDetailPage> {
   void _postReview() async{
     if(_reviewController.text.trim().isNotEmpty){
       setState(() {
-        widget.book.reviews = List<String>.from(widget.book.reviews);
         widget.book.reviews.add(_reviewController.text.trim());
       });
 
@@ -613,7 +612,6 @@ class BookDetailPageState extends State<BookDetailPage> {
                   ),
                   
 
-                  //review text field[needs fxings]
                   Padding(
                     padding: const EdgeInsets.all(14.0),
                     child: TextField(

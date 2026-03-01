@@ -3,7 +3,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:storiesphere/pages/edit_profile.dart';
 import 'package:storiesphere/pages/loginpage.dart';
 import 'package:storiesphere/services/auth_service.dart';
-import 'package:storiesphere/theme/text_theme.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -83,18 +82,6 @@ class _ProfilePageState extends State<ProfilePage> {
                     ),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.only(right: 16),
-                  child: CircleAvatar(
-                    radius: 26,
-                    backgroundColor: Colors.white,
-                    child: Icon(
-                      Icons.person,
-                      color: Color(0xB32E2521),
-                      size: 26,
-                    ),
-                  ),
-                ),
               ],
             ),
           ),
@@ -112,6 +99,17 @@ class _ProfilePageState extends State<ProfilePage> {
               child: SingleChildScrollView(
                 child: Column(
                   children: [
+                    SizedBox(height: 6),
+                    CircleAvatar(
+                    radius: 26,
+                    backgroundColor: Colors.white,
+                    child: Icon(
+                      Icons.person,
+                      color: Color(0xB32E2521),
+                      size: 26,
+                    ),
+                  ),
+                  SizedBox(height: 6),
                     Text(userData?['username'] ?? 'username',
                       style: GoogleFonts.nunitoSans(
                         fontSize: 34,
@@ -221,49 +219,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       }
                     ),
 
-                    Container(
-                      margin: EdgeInsets.symmetric(horizontal: 20),
-                      padding: EdgeInsets.all(16),
-                      width: 360,
-                      height: 120,
-                      decoration: BoxDecoration(
-                        color: Color(0x809992BF),
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                      child: Row(
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Text(
-                                "LAST WEEK",
-                                style: GoogleFonts.hind(
-                                  fontSize: 20,
-                                  color: Color(0xFF2E2521),
-                                ),
-                              ),
-                              Text(
-                                "5 hours",
-                                style: GoogleFonts.hind(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                  color: Color(0xFF2E2521),
-                                ),
-                              ),
-                            ],
-                          ),
-                          Spacer(),
-                          Icon(
-                            Icons.bar_chart,
-                            size: 100,
-                            color: Color(0xB32E2521),
-                          ),
-                        ],
-                      ),
-                    ),
                     SizedBox(height: 8),
-
                     Column(
                       children: [
                         Container(

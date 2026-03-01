@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 class EditProfilePage extends StatefulWidget {
   const EditProfilePage({super.key});
 
@@ -10,6 +11,24 @@ class EditProfilePage extends StatefulWidget {
 class _EditProfilePageState extends State<EditProfilePage> {
   final _usernameController = TextEditingController();
   final _bioController = TextEditingController();
+
+  Future<void> _saveProfile() async {
+    final user = Supabase.instance.client.auth.currentUser;
+    if(user == null) return;
+
+    await Supabase.instance.client.auth.updateUser(
+      UserAttributes(
+        data: {
+          'name': _usernameController.text.trim(),
+        }
+      )
+    );
+
+    Navigator.pop(context, {
+      'username': _usernameController.text,
+      'bio': _bioController.text,
+    });
+  }
 
   int _bioLength = 0;
 
@@ -184,12 +203,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                               ),
                               child: InkWell(
                                 borderRadius: BorderRadius.circular(20),
-                                onTap: (){
-                                  Navigator.pop(context, {
-                                    'username': _usernameController.text,
-                                    'bio': _bioController.text,
-                                  });
-                                },
+                                onTap: _saveProfile,
                                child: Center(child: Text("Save", style: GoogleFonts.hind(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w500,

@@ -23,6 +23,7 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   Future<void> _loadUser() async {
+    final response = await Supabase.instance.client.auth.refreshSession();
     final currentUser = Supabase.instance.client.auth.currentUser;
     if(currentUser == null) return;
     

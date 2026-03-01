@@ -160,6 +160,7 @@ class _BookDetailScreenState extends State<BookDetailScreen> {
               child: IconButton(
                 onPressed: () {
                   final bookMap = {
+                    'bookId': widget.book.id,
                     'title': widget.book.name,
                     'author': widget.book.author,
                     'coverImage': widget.book.imageURL,

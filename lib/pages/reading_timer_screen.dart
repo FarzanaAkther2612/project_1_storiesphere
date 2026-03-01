@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ReadingTimerScreen extends StatefulWidget {
   final Map<String, dynamic> book;
@@ -11,17 +12,21 @@ class ReadingTimerScreen extends StatefulWidget {
 }
 
 class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
+  final _supabase = Supabase.instance.client;
+
   Timer? _timer;
   int _seconds = 0;
   int _minutes = 0;
   bool _isPlaying = false;
   String _note = '';
+  int _sessionSeconds = 0;
   final TextEditingController _noteController = TextEditingController();
 
   void _startTimer() {
     _timer = Timer.periodic(Duration(seconds: 1), (timer) {
       setState(() {
         _seconds++;
+        _sessionSeconds++;
         if (_seconds == 60) {
           _seconds = 0;
           _minutes++;
@@ -43,6 +48,57 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
     } else {
       _pauseTimer();
     }
+  }
+
+  Future<void> _saveAndExit() async {
+    _pauseTimer();
+
+    if (_sessionSeconds > 0) {
+      try {
+        final userId = _supabase.auth.currentUser?.id;
+        final today = DateTime.now().toIso8601String().split('T')[0];
+
+        final response = await _supabase
+            .from('books')
+            .select('today_reading_time, last_read_date')
+            .eq('book_id', widget.book['bookId'] ?? widget.book['title'])
+            .eq('user_id', userId!)
+            .single();
+
+        int currentTime = response['today_reading_time'] ?? 0;
+        String? lastDate = response['last_read_date'];
+
+        if (lastDate != today) {
+          currentTime = 0;
+        }
+
+        int newTotal = currentTime + _sessionSeconds;
+        await _supabase
+            .from('books')
+            .update({'today_reading_time': newTotal, 'last_read_date': today})
+            .eq('book_id', widget.book['bookId'] ?? widget.book['title'])
+            .eq('user_id', userId);
+
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('${_formatTime(_sessionSeconds)} saved!')),
+          );
+        }
+      } catch (e) {
+        print('Error: $e');
+      }
+    }
+
+    Navigator.pop(context);
+  }
+
+  String _formatTime(int totalSeconds) {
+    int mins = totalSeconds ~/ 60;
+    int secs = totalSeconds % 60;
+    if (mins > 0) {
+      return '${mins}m ${secs}s';
+    }
+    return '${secs}s';
   }
 
   void _showNoteBottomSheet() {
@@ -75,10 +131,7 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
                 maxLines: 5,
                 decoration: InputDecoration(
                   hintText: "Enter your note here...",
-
-                  hintStyle: Theme.of(
-                    context,
-                  ).textTheme.titleMedium?.copyWith(color: Colors.black54),
+                  hintStyle: TextStyle(color: Colors.black54),
                   filled: true,
                   fillColor: Colors.white,
                   border: OutlineInputBorder(
@@ -97,7 +150,6 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Color(0xFF6C5F8D),
-
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -119,23 +171,21 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
     super.dispose();
   }
 
-  String _formatTime(int value) {
+  String _formatTimeDisplay(int value) {
     return value.toString().padLeft(2, '0');
   }
 
   @override
   Widget build(BuildContext context) {
     Color backgroundColor = _isPlaying ? Color(0xFFD3D0E5) : Color(0xFFEDDEE5);
-
     Color cardColor = _isPlaying ? Color(0xFFD3D0E5) : Color(0xFFEDDEE5);
 
     return Scaffold(
       backgroundColor: backgroundColor,
-
       body: SafeArea(
         child: Column(
           children: [
-            Padding(padding: EdgeInsetsGeometry.symmetric(vertical: 20)),
+            Padding(padding: EdgeInsets.symmetric(vertical: 20)),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -144,10 +194,8 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
                   height: 70,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(0),
                       topRight: Radius.circular(40),
                       bottomRight: Radius.circular(40),
-                      bottomLeft: Radius.circular(0),
                     ),
                     color: Color(0xFF9992BF),
                   ),
@@ -161,7 +209,7 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
                   ),
                 ),
                 ElevatedButton.icon(
-                  onPressed: () => Navigator.pop(context),
+                  onPressed: _saveAndExit,
                   label: Text('Done', style: TextStyle(fontSize: 24)),
                   icon: Icon(Icons.check_circle, size: 40),
                   style: ElevatedButton.styleFrom(
@@ -169,7 +217,7 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
                     backgroundColor: Color(0xFF9992BF),
                     foregroundColor: Color(0xFFD3D0E5),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadiusGeometry.only(
+                      borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(40),
                         bottomLeft: Radius.circular(40),
                       ),
@@ -183,13 +231,12 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-
                   children: [
-                    _TimeDigit(_formatTime(_minutes)[0]),
-                    _TimeDigit(_formatTime(_minutes)[1]),
+                    _TimeDigit(_formatTimeDisplay(_minutes)[0]),
+                    _TimeDigit(_formatTimeDisplay(_minutes)[1]),
                     _TimeSeparator(),
-                    _TimeDigit(_formatTime(_seconds)[0]),
-                    _TimeDigit(_formatTime(_seconds)[1]),
+                    _TimeDigit(_formatTimeDisplay(_seconds)[0]),
+                    _TimeDigit(_formatTimeDisplay(_seconds)[1]),
                   ],
                 ),
                 SizedBox(height: 8),
@@ -212,7 +259,7 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: Color(0xFFD9D9D9),
-                  border: BoxBorder.all(color: Color(0xFF9C8DB9), width: 4),
+                  border: Border.all(color: Color(0xFF9C8DB9), width: 4),
                   boxShadow: [
                     BoxShadow(
                       color: Color(0xFF9A8FB9).withOpacity(0.5),
@@ -230,9 +277,7 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
             ),
             SizedBox(height: 24),
             TextButton.icon(
-              onPressed: () {
-                print('countdown clicked');
-              },
+              onPressed: () {},
               label: Text(
                 'Set countdown',
                 style: TextStyle(fontSize: 20, color: Colors.black),
@@ -242,7 +287,7 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
                 backgroundColor: Color(0xFFC3A8CC),
                 padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadiusGeometry.circular(80),
+                  borderRadius: BorderRadius.circular(80),
                 ),
               ),
             ),
@@ -253,7 +298,7 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
               decoration: BoxDecoration(
                 color: cardColor,
                 borderRadius: BorderRadius.circular(20),
-                border: BoxBorder.all(color: Colors.black),
+                border: Border.all(color: Colors.black),
               ),
               child: Row(
                 children: [
@@ -271,11 +316,35 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
                       ],
                     ),
                     child: ClipRRect(
-                      borderRadius: BorderRadiusGeometry.circular(8),
-                      child: Image.asset(
-                        widget.book['coverImage'] ?? '',
-                        fit: BoxFit.cover,
-                      ),
+                      borderRadius: BorderRadius.circular(8),
+                      child: widget.book['coverImage'] != null
+                          ? (widget.book['coverImage'].toString().startsWith(
+                                  'http',
+                                )
+                                ? Image.network(
+                                    widget.book['coverImage'],
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return Container(
+                                        color: Colors.grey[300],
+                                        child: Icon(Icons.book, size: 40),
+                                      );
+                                    },
+                                  )
+                                : Image.asset(
+                                    widget.book['coverImage'],
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return Container(
+                                        color: Colors.grey[300],
+                                        child: Icon(Icons.book, size: 40),
+                                      );
+                                    },
+                                  ))
+                          : Container(
+                              color: Colors.grey[300],
+                              child: Icon(Icons.book, size: 40),
+                            ),
                     ),
                   ),
                   SizedBox(width: 16),
@@ -295,7 +364,7 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
                         ),
                         SizedBox(height: 4),
                         Text(
-                          widget.book['auther'] ?? 'Unknown auther',
+                          widget.book['author'] ?? 'Unknown Author',
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.black,
@@ -304,17 +373,15 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
                         ),
                         SizedBox(height: 4),
                         Text(
-                          widget.book['pages'] ?? 'p.0',
+                          'p.${widget.book['currentPage'] ?? 0}',
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.black,
                             fontWeight: FontWeight.w300,
                           ),
                         ),
-
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          //crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Expanded(
                               child: Text(
@@ -362,14 +429,13 @@ class _ReadingTimerScreenState extends State<ReadingTimerScreen> {
 
 class _TimeDigit extends StatelessWidget {
   final String digit;
-
   const _TimeDigit(this.digit);
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Stack(
-        alignment: AlignmentGeometry.center,
+        alignment: Alignment.center,
         children: [
           Text(
             digit,
@@ -379,7 +445,6 @@ class _TimeDigit extends StatelessWidget {
             digit,
             style: TextStyle(
               fontSize: 100,
-
               foreground: Paint()
                 ..style = PaintingStyle.stroke
                 ..strokeWidth = 1
@@ -396,7 +461,7 @@ class _TimeSeparator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsetsGeometry.symmetric(horizontal: 8),
+      padding: EdgeInsets.symmetric(horizontal: 8),
       child: Stack(
         children: [
           Text(":", style: TextStyle(fontSize: 100, color: Color(0xFFC3A8CC))),
@@ -404,7 +469,6 @@ class _TimeSeparator extends StatelessWidget {
             ":",
             style: TextStyle(
               fontSize: 100,
-
               foreground: Paint()
                 ..style = PaintingStyle.stroke
                 ..strokeWidth = 1

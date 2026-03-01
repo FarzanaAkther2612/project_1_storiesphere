@@ -140,17 +140,11 @@ class _HorizontalBookListState extends State<HorizontalBookList> {
                         Navigator.pop(context);
 
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text('✅ Progress updated!'),
-                            backgroundColor: Colors.purple[200],
-                          ),
+                          SnackBar(content: Text(' Progress updated!')),
                         );
                       } catch (e) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text('❌ Error updating progress'),
-                            backgroundColor: Colors.purple[200],
-                          ),
+                          SnackBar(content: Text('Error updating progress')),
                         );
                       }
                     },
@@ -199,6 +193,7 @@ class BookCard extends StatelessWidget {
   Widget build(BuildContext context) {
     // Convert Book to Map for compatibility with detail screen
     final bookMap = {
+      'bookId': book.id,
       'title': book.name,
       'author': book.author,
       'genre': book.genre.isNotEmpty ? book.genre.first : 'Unknown',
@@ -323,24 +318,6 @@ class BookCard extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(height: 8),
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.chat,
-                                    size: 20,
-                                    color: Colors.grey[700],
-                                  ),
-                                  SizedBox(width: 8),
-                                  Text(
-                                    "No notes",
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: Colors.black,
-                                    ),
-                                  ),
-                                ],
-                              ),
                             ],
                           ),
                         ],

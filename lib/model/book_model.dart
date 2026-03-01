@@ -18,6 +18,8 @@ class Book {
   String? startDate;
   String? endDate;
   String? bookType;
+  String? lastReadDate;
+  int todayReadingTime;
   List<String> reviews;
 
   Book({
@@ -40,6 +42,8 @@ class Book {
     this.startDate,
     this.endDate,
     this.bookType,
+    this.lastReadDate,
+    this.todayReadingTime = 0,
     this.reviews = const [],
   });
 
@@ -94,6 +98,8 @@ class Book {
       startDate: map['start_date'],
       endDate: map['end_date'],
       bookType: map['book_type'],
+      lastReadDate: map['last_read_date'],
+      todayReadingTime: map['today_reading_time'] ?? 0,
       reviews: List<String>.from(map['reviews'] ?? []),
     );
   }
@@ -119,6 +125,8 @@ class Book {
       'start_date': startDate,
       'end_date': endDate,
       'book_type': bookType,
+      'last_read_date': lastReadDate,
+      'today_reading_time': todayReadingTime,
       'reviews': reviews,
     };
   }

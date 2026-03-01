@@ -1,8 +1,72 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-class DailyStatisticsCard extends StatelessWidget {
+class DailyStatisticsCard extends StatefulWidget {
   const DailyStatisticsCard({super.key});
+
+  @override
+  State<DailyStatisticsCard> createState() => _DailyStatisticsCardState();
+}
+
+class _DailyStatisticsCardState extends State<DailyStatisticsCard> {
+  final _supabase = Supabase.instance.client;
+  int _todaySeconds = 0;
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadTodayTotal();
+  }
+
+  Future<void> _loadTodayTotal() async {
+    try {
+      final userId = _supabase.auth.currentUser?.id;
+      final today = DateTime.now().toIso8601String().split('T')[0];
+
+      final response = await _supabase
+          .from('books')
+          .select('today_reading_time, last_read_date')
+          .eq('user_id', userId!);
+
+      int total = 0;
+      for (var book in response) {
+        if (book['last_read_date'] == today) {
+          total += (book['today_reading_time'] ?? 0) as int;
+        }
+      }
+
+      setState(() {
+        _todaySeconds = total;
+        _isLoading = false;
+      });
+    } catch (e) {
+      setState(() {
+        _isLoading = false;
+      });
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _loadTodayTotal();
+  }
+
+  String _formatDuration(int seconds) {
+    int hours = seconds ~/ 3600;
+    int minutes = (seconds % 3600) ~/ 60;
+    int secs = seconds % 60;
+
+    if (hours > 0) {
+      return '${hours}h ${minutes}m';
+    } else if (minutes > 0) {
+      return '${minutes}m ${secs}s';
+    } else {
+      return '${secs}s';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,24 +92,49 @@ class DailyStatisticsCard extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 4),
-              Row(
-                children: [
-                  Icon(
-                    Icons.file_copy_outlined,
-                    size: 20,
-                    color: Color(0xFFD3D0E5),
+              if (_isLoading)
+                SizedBox(
+                  height: 20,
+                  width: 20,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: Color(0xFFBB96C1),
                   ),
-                  SizedBox(width: 4),
-                  Text(
-                    'There are no read records',
-                    style: GoogleFonts.nunitoSans(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
+                )
+              else if (_todaySeconds == 0)
+                Row(
+                  children: [
+                    Icon(
+                      Icons.file_copy_outlined,
+                      size: 20,
                       color: Color(0xFFD3D0E5),
                     ),
-                  ),
-                ],
-              ),
+                    SizedBox(width: 4),
+                    Text(
+                      'No reading today',
+                      style: GoogleFonts.nunitoSans(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFFD3D0E5),
+                      ),
+                    ),
+                  ],
+                )
+              else
+                Row(
+                  children: [
+                    Icon(Icons.access_time, size: 20, color: Color(0xFF9A8FB9)),
+                    SizedBox(width: 4),
+                    Text(
+                      '${_formatDuration(_todaySeconds)} today',
+                      style: GoogleFonts.nunitoSans(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF6C5F8D),
+                      ),
+                    ),
+                  ],
+                ),
             ],
           ),
           Positioned(
@@ -60,10 +149,7 @@ class DailyStatisticsCard extends StatelessWidget {
                   border: Border.all(color: Color(0xFFB9A6D3), width: 2),
                 ),
                 child: Center(
-                  child: Text(
-                    '0%',
-                    style: TextStyle(fontSize: 12, color: Color(0xFFB9A6D3)),
-                  ),
+                  child: Text('📖', style: TextStyle(fontSize: 16)),
                 ),
               ),
             ),

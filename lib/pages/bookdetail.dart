@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:numberpicker/numberpicker.dart';
 import 'package:storiesphere/model/book_model.dart';
-import 'package:storiesphere/pages/bookshelf_data.dart';
 import 'package:storiesphere/services/book_db.dart';
 
 class BookDetailPage extends StatefulWidget {
@@ -365,9 +364,6 @@ class BookDetailPageState extends State<BookDetailPage> {
             actions: [
               TextButton(
               onPressed: () async{
-                if(!BookshelfData().books.contains(widget.book)){
-                BookshelfData().books.add(widget.book);
-                }
 
                 widget.book.readingStatus = statusSelected;
                 widget.book.bookType = typeSelected;
@@ -405,6 +401,7 @@ class BookDetailPageState extends State<BookDetailPage> {
   void _postReview() async{
     if(_reviewController.text.trim().isNotEmpty){
       setState(() {
+        widget.book.reviews = List<String>.from(widget.book.reviews);
         widget.book.reviews.add(_reviewController.text.trim());
       });
 

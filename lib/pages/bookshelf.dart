@@ -2,27 +2,37 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:storiesphere/model/book_model.dart';
 import 'package:storiesphere/pages/book_progress_page.dart';
-import 'package:storiesphere/pages/bookshelf_data.dart';
 import 'package:flutter_inner_shadow/flutter_inner_shadow.dart';
+import 'package:storiesphere/pages/homepage.dart';
+import 'package:storiesphere/pages/overlay.dart';
+import 'package:storiesphere/services/book_db.dart';
 
 
 
 class BookshelfPage extends StatefulWidget {
-  final Book? selectedBook;
-  const BookshelfPage({super.key, this.selectedBook});
+  const BookshelfPage({super.key});
 
   @override
   State<BookshelfPage> createState() => _BookshelfPageState();
 }
 
 class _BookshelfPageState extends State<BookshelfPage> {
- final shelf = BookshelfData();
+ final BookDatabase _bookDatabase = BookDatabase();
+ List<Book> books = [];
+ bool isLoading = true;
+
   @override
   void initState(){
     super.initState();
-    if(widget.selectedBook != null){
-      shelf.books.add(widget.selectedBook!);
-    }
+    loadBooks();
+  }
+
+  Future<void> loadBooks() async{
+    final fetchedBooks = await _bookDatabase.getAllBooks();
+    setState(() {
+      books = fetchedBooks;
+      isLoading = false;
+    });
   }
   
   
@@ -52,7 +62,8 @@ class _BookshelfPageState extends State<BookshelfPage> {
              ),]
             ),
             child: IconButton(onPressed: (){
-              Navigator.pop(context);
+              Navigator.pushReplacement(context, 
+              MaterialPageRoute(builder: (_) => PagesOverlay()));
             },
              icon: Icon(Icons.arrow_back_rounded,
              color: Colors.white60,
@@ -63,7 +74,9 @@ class _BookshelfPageState extends State<BookshelfPage> {
           SizedBox(height: 40),
 
           Expanded(
-            child: shelf.books.isEmpty
+            child: isLoading
+            ? Center(child: CircularProgressIndicator(),)
+            : books.isEmpty
             ? Center(
               child: Text("No books added yet!",
               style: GoogleFonts.hind(
@@ -74,13 +87,13 @@ class _BookshelfPageState extends State<BookshelfPage> {
             : SingleChildScrollView(
               child: Column(
                 children: List.generate(
-                  (shelf.books.length/3).ceil(), 
+                  (books.length/3).ceil(), 
                    (rowIndex){
                     final int startIndex = rowIndex * 3;
-                    final int endIndex = (startIndex + 3 > shelf.books.length)
-                    ? shelf.books.length
+                    final int endIndex = (startIndex + 3 > books.length)
+                    ? books.length
                     : startIndex + 3;
-                    final rowBooks = shelf.books.sublist(startIndex, endIndex);
+                    final rowBooks = books.sublist(startIndex, endIndex);
                     return Padding(
                       padding: const EdgeInsets.symmetric(vertical: 28),
                       child: Column(
@@ -128,8 +141,43 @@ class _BookshelfPageState extends State<BookshelfPage> {
                                     onTap: (){
                                       Navigator.push(context,
                                       MaterialPageRoute(
-                                        builder: (context) => BookProgressPage(books: shelf.books, 
-                                        initialIndex: shelf.books.indexOf(book))));
+                                        builder: (context) => BookProgressPage(books: books, 
+                                        initialIndex: books.indexOf(book))));
+                                    },
+
+                                    //delete option
+
+                                    onLongPress: (){
+                                      showDialog(context: context, 
+                                      builder: (context) => AlertDialog(
+                                        title: Text("Delete '${book.name}?",
+                                        style: GoogleFonts.hind(
+                                          color: Color(0xFF2E2521).withOpacity(0.8),
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold,
+                                        )),
+                                        content: Text("Are you sure you want to remove this book?",
+                                        style: GoogleFonts.hind(
+                                          color: Color(0xFF2E2521).withOpacity(0.6),
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.w400,
+                                        )),
+                                        actions: [TextButton(
+                                         onPressed: () => Navigator.pop(context),
+                                         child: Text("Cancel")),
+                                        TextButton(onPressed: () async {
+                                          Navigator.pop(context);
+                                          setState(() {
+                                            books.remove(book); //removed from local list
+                                          });
+                                          await _bookDatabase.deleteBook(book.id); //removed from database
+                                        }, 
+                                        child: Text("Delete", 
+                                        style: TextStyle(
+                                          color: Colors.red,
+                                        ),))
+                                        ],
+                                      ));
                                     },
                                     child: SizedBox(
                                       width: 93.67 + 7.12,

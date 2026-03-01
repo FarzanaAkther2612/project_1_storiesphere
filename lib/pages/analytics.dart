@@ -254,9 +254,7 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                 ]
               ),
               child: IconButton(
-               onPressed: (){
-                Navigator.pop(context); 
-               },
+               onPressed: (){},
                icon: Icon(
                 Icons.arrow_back_rounded,
                 color: Colors.white60,

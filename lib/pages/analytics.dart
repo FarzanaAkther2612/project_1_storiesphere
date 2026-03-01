@@ -1,6 +1,8 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:storiesphere/model/book_model.dart';
+import 'package:storiesphere/services/book_db.dart';
 
 class AnalyticsPage extends StatefulWidget {
   const AnalyticsPage({super.key});
@@ -11,9 +13,51 @@ class AnalyticsPage extends StatefulWidget {
 
 class _AnalyticsPageState extends State<AnalyticsPage> {
 
+  final BookDatabase _bookDatabase = BookDatabase();
+
   String? selectedBookStat = "Read";
   String? selectedYear = "2026";
   String? selectedMonth = "Month";
+  int totalBooks = 0;
+  int totalPages = 0;
+
+  List<Book> readBooks = [];
+  List<MapEntry<String, int>> readGenres= [];
+
+  @override
+  void initState(){
+    super.initState();
+    loadReadBooks();
+  }
+
+  Future<void> loadReadBooks() async{
+    final allBooks = await _bookDatabase.getAllBooks();
+    
+    setState(() {
+      readBooks = allBooks.where((book) => book.readingStatus == "Read").toList();
+      totalBooks = readBooks.length;
+      readGenres = _genreCounter(readBooks);
+
+      int tempPages = 0;
+      for(var book in readBooks){
+        tempPages += book.pages;
+      }
+
+      totalPages = tempPages;
+    });
+  }
+
+  List<MapEntry<String, int>> _genreCounter(List<Book> book){
+    final genreCounts = <String, int>{};
+
+    for(Book book in readBooks){
+            String primaryGenre = (book.genre.first).split(' ').first;
+
+            genreCounts[primaryGenre] = (genreCounts[primaryGenre] ?? 0) + 1;
+        }
+    return genreCounts.entries.toList();
+
+  }
 
   List<String> months = [
     "January",
@@ -30,93 +74,149 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
     "December",
   ];
 
-  List<String> genres = [
-    "Horror",
-    "Young Adult",
-    "Crime",
-    "Classics",
-    "Romance",
-    "Fantasy",
-    "Short Story",
-    "Literary",
-    "Thriller"
-    ];
+  Color _getGenreColor(String genre){
+    switch(genre.toLowerCase()){
+      case "juvenile":
+        return Color(0xFF654537);
+      case "adventure":
+        return Color(0xFFE8A246);
+      case "drama":
+        return Color(0xFF940B20);
+      case "literary":
+        return Color(0xFF6C5F8D);
+      case "language":
+        return Color(0xFF44B29B);
+      case "biography":
+        return Color(0xFF728C65);
+      case "action":
+        return Color(0xFFFEE214);
+      case "allusions":
+        return Color(0xFFDB828F);
+      case "fiction":
+        return Color(0xFF3A739E);
+      default: 
+        return Colors.grey;
+    }
+  }
 
-  List<PieChartSectionData> pageSecitons(){
-    List<Color> sectionColors = [
-      Color(0xFF715F93),
-      Color(0xFF5A93BE),
-      Color(0xFFC6CC88),
-    ];
-    return List.generate(3, (index){
-      double value = (index + 3)*10;
 
-      return PieChartSectionData(
+  PieChartSectionData _pageSection(int value, Color color){
+    double percentage = totalBooks>0 ? (value/totalBooks)*100 : 0;
+
+    return PieChartSectionData(
         titlePositionPercentageOffset: 0.98,
         titleStyle: GoogleFonts.hind(
           fontSize: 18.0,
           fontWeight: FontWeight.w600,
           color: Colors.black,
         ),
-        title: '${value.toInt()}%',
-        value: value,
-        color: sectionColors[index],
+        title: '${percentage.toInt()}%',
+        value: percentage,
+        color: color,
         radius: 100
         );
-    }
-    );
+  }
+
+  PieChartSectionData _typeSection(int value, Color color){
+    double percentage = totalBooks>0 ? (value/totalBooks)*100 : 0;
+
+    return PieChartSectionData(
+        titlePositionPercentageOffset: 0.98,
+        titleStyle: GoogleFonts.hind(
+          fontSize: 18.0,
+          fontWeight: FontWeight.w600,
+          color: Colors.black,
+        ),
+        title: '${percentage.toInt()}%',
+        value: percentage,
+        color: color,
+        radius: 100
+        );
+  }
+  
+  List<PieChartSectionData> pageSecitons(){
+
+    if(readBooks.isEmpty) return [];
+
+    int smallBooks = readBooks.where((book) => book.pages < 300).length;
+    int mediumBooks = readBooks.where((book) => book.pages >= 300 && book.pages <= 500).length;
+    int largeBooks = readBooks.where((book) => book.pages > 500).length;
+
+    return [
+      _pageSection(smallBooks, Color(0xFF715F93)),
+      _pageSection(mediumBooks, Color(0xFF5A93BE)),
+      _pageSection(largeBooks, Color(0xFFC6CC88)),
+    ];
+      
   }
 
   List<PieChartSectionData> fnfSections(){
-    List<Color> sectionColors = [
-      Color(0xFFDB828F),
-      Color(0xFF9C8CB9),
-    ];
 
-    List<String> fnf = [
-      "non-fiction",
-      "fiction",
-    ];
-    return List.generate(2, (index){
-      double value = (index + 2)*10;
+    if(readBooks.isEmpty) return [];
 
-      return PieChartSectionData(
+    int fictionBooks = readBooks.where((book) => book.isFiction).length;
+    int nfBooks = readBooks.where((book) => !book.isFiction).length;
+
+    double nfpercent = totalBooks>0 ? (nfBooks/totalBooks)*100 : 0;
+    double fpercent = totalBooks>0 ? (fictionBooks/totalBooks)*100 : 0;
+    
+      return [
+        PieChartSectionData(
         titlePositionPercentageOffset: 0.98,
         titleStyle: GoogleFonts.hind(
           fontSize: 16.0,
           fontWeight: FontWeight.w600,
           color: Colors.black,
         ),
-        title: '${value.toInt()}%\n(${fnf[index]})',
-        value: value,
-        color: sectionColors[index],
+        title: '${nfpercent.toInt()}%\n(non-fiction)',
+        value: nfpercent,
+        color: Color(0xFFDB828F),
         radius: 100
-        );
-    }
-    );
+        ),
+
+        PieChartSectionData(
+        titlePositionPercentageOffset: 0.98,
+        titleStyle: GoogleFonts.hind(
+          fontSize: 16.0,
+          fontWeight: FontWeight.w600,
+          color: Colors.black,
+        ),
+        title: '${fpercent.toInt()}%\n(fiction)',
+        value: fpercent,
+        color: Color(0xFF9C8CB9),
+        radius: 100
+        )
+      ];
+  
+  }
+
+  List<PieChartSectionData> typeSections(){
+
+    if(readBooks.isEmpty) return [];
+
+    int paperBooks = readBooks.where((book) => book.bookType == "Paperbook").length;
+    int audioBooks = readBooks.where((book) => book.bookType == "Audiobook").length;
+    int eBooks = readBooks.where((book) => book.bookType == "Ebook").length;
+
+    return [
+      _typeSection(paperBooks, Color(0xFFBAB86B)),
+      _typeSection(audioBooks, Color(0xFF3A739E)),
+      _typeSection(eBooks, Color(0xFF9885A6)),
+    ];
+      
   }
 
   List<BarChartGroupData> genreSections(){
-    List<Color> genreColors = [
-      Color(0xFF654537),
-      Color(0xFFE8A246),
-      Color(0xFF940B20),
-      Color(0xFFDB828F),
-      Color(0xFF728C65),
-      Color(0xFFDB828F),
-      Color(0xFFDAC946),
-      Color(0xFF3A739E),
-      Color(0xFF6C5F8D),
-    ];
+    
     return List.generate(
-      genreColors.length, (index){
+      readGenres.length, (index){
         return BarChartGroupData(
           x: index,
           barsSpace: 6,
           barRods: [
             BarChartRodData(
-              toY: 8,
-              color: genreColors[index],
+              toY: readGenres[index].value.toDouble(),
+              color: _getGenreColor(readGenres[index].key),
             )
           ]
         );
@@ -341,7 +441,7 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                         ),
                         
                         Text(
-                          "total books, total pages",
+                          "$totalBooks books, $totalPages pages",
                           style: Theme.of(context).textTheme.labelSmall,
                         ),
               
@@ -403,6 +503,59 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                           endIndent: 10.0,
                           color: Colors.black26,
                         ),
+
+                        SizedBox(height: 10,),
+
+                        Text(
+                          "Book Types",
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        
+                        //book type pie
+                        SizedBox(
+                          height: 260,
+                          child: PieChart(PieChartData(
+                            sectionsSpace: 0,
+                            centerSpaceRadius: 0,
+                            sections: typeSections()
+                          )),
+                        ),
+
+                        //book types legends
+                        Wrap(
+                          children: [
+                            Chip(
+                              side: BorderSide.none,
+                              avatar: Icon(Icons.circle, color: Color(0xFFBAB86B),),
+                              label: Text(
+                                "Paperbooks",
+                                style: Theme.of(context).textTheme.labelLarge,
+                              )
+                              ),
+                            Chip(
+                              side: BorderSide.none,
+                              avatar: Icon(Icons.circle, color: Color(0xFF3A739E),),
+                              label: Text(
+                                "Audiobooks",
+                                style: Theme.of(context).textTheme.labelLarge,
+                              )
+                              ),
+                            Chip(
+                              side: BorderSide.none,
+                              avatar: Icon(Icons.circle, color: Color(0xFF9885A6),),
+                              label: Text(
+                                "Ebooks",
+                                style: Theme.of(context).textTheme.labelLarge,
+                              )
+                              ),
+                          ],
+                        ),
+
+                        Divider(
+                          indent: 10.0,
+                          endIndent: 10.0,
+                          color: Colors.black26,
+                        ),
                         
                         SizedBox(height: 10,),
 
@@ -444,7 +597,7 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                           child: SizedBox(
                             height: 260,
                             child: BarChart(BarChartData(
-                              alignment: BarChartAlignment.start,
+                              alignment: BarChartAlignment.spaceAround,
                               rotationQuarterTurns: 1,
                               borderData: FlBorderData(
                                 show: true,
@@ -478,10 +631,14 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
                                     getTitlesWidget: (value, meta){
                                       final index = value.toInt();
                           
-                                      return SideTitleWidget(
+                                      if(index>=0 && index<readGenres.length){
+                                        return SideTitleWidget(
+                                        space: 10,
                                         meta: meta,
-                                        child: Text(genres[index], style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.normal),), 
+                                        child: Text(readGenres[index].key, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.normal),), 
                                         );
+                                      }
+                                      return SizedBox.shrink();
                                     }
                                   ),
                                 ),

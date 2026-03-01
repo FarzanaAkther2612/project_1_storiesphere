@@ -115,30 +115,37 @@ class _BookProgressPageState extends State<BookProgressPage> {
                     ),
                   
                   SizedBox(height: 20),
-                  Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Text(
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width - 40,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Text(
+                          book.name, style: GoogleFonts.hind(
+                            fontSize: 32,
+                            fontWeight: FontWeight.w600,
+                            foreground: Paint()
+                            ..style = PaintingStyle.stroke
+                            ..strokeWidth = 1
+                            ..color = Colors.black,
+                          ),
+                          textAlign: TextAlign.center,
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 3,
+                        ),
+                      
+                    Text(
                         book.name, style: GoogleFonts.hind(
                           fontSize: 32,
                           fontWeight: FontWeight.w600,
-                          foreground: Paint()
-                          ..style = PaintingStyle.stroke
-                          ..strokeWidth = 1
-                          ..color = Colors.black,
+                          color: Color(0xB3797371),
                         ),
                         textAlign: TextAlign.center,
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 3,
                       ),
-                    
-                  Text(
-                      book.name, style: GoogleFonts.hind(
-                        fontSize: 32,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xB3797371),
-                      ),
-                      textAlign: TextAlign.center,
+                    ],
                     ),
-                  ],
                   ),
                   SizedBox(height: 4),
                   Text(

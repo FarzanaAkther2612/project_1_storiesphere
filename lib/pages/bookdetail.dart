@@ -733,7 +733,7 @@ class BookDetailPageState extends State<BookDetailPage> {
                 )
               ),
               child: book.imageURL.isNotEmpty ? Image.network(book.imageURL, width: 120.0, height: 180.0, fit: BoxFit.cover,)
-              : Container(width: 70.0, height: 100.0, color: Colors.white70, child: Icon(Icons.book, color: Colors.black54),),
+              : Container(width: 120.0, height: 180.0, color: Colors.white70, child: Icon(Icons.book, color: Colors.black54),),
             )
               )
           ],

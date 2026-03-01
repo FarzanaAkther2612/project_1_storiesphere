@@ -24,6 +24,7 @@ class BookDetailPageState extends State<BookDetailPage> {
   String typeSelected = "";
   String wishlistSelected = "";
   int pagesRead = 0;
+  bool bookExists = false;
   
   List<String> status = [
     "To Read",
@@ -56,7 +57,20 @@ class BookDetailPageState extends State<BookDetailPage> {
   typeSelected = widget.book.bookType ?? "";
   wishlistSelected = widget.book.wishlisted ? "Yes" : "No";
   pagesRead = widget.book.pagesRead;
+
+  _checkBook();
 }
+
+  Future<void> _checkBook() async{
+    final allBooks = await BookDatabase().getAllBooks();
+    final exists = allBooks.any((g) => g.id == widget.book.id);
+
+    if(mounted){
+      setState(() {
+        bookExists = exists;
+      });
+    }
+  }
 
   Future<void> _selectDate(BuildContext context, TextEditingController controller) async{
     final DateTime? picked = await showDatePicker( 
@@ -390,7 +404,9 @@ class BookDetailPageState extends State<BookDetailPage> {
                   fixedSize: Size(double.maxFinite, double.infinity),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(14)),
               ),
-              child: Text("Add to shelf", style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Color(0xFFD3D0E5)),)
+              child: Text(
+                bookExists ? "Update shelf" : "Add to shelf",
+                 style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Color(0xFFD3D0E5)),)
               )
             ],
           )
@@ -422,7 +438,7 @@ class BookDetailPageState extends State<BookDetailPage> {
         shape: CircleBorder(),
         backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
         onPressed: _addBook,
-        child: Icon(Icons.add, color: Theme.of(context).colorScheme.inversePrimary,), //add icon if book not in library, else edit icon
+        child: Icon(bookExists ? Icons.edit : Icons.add, color: Theme.of(context).colorScheme.inversePrimary,), //add icon if book not in library, else edit icon
         ),
 
       body: SingleChildScrollView(

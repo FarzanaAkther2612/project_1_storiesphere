@@ -42,9 +42,11 @@ class _DailyStatisticsCardState extends State<DailyStatisticsCard> {
         _isLoading = false;
       });
     } catch (e) {
+      if (mounted) {
       setState(() {
         _isLoading = false;
       });
+}
     }
   }
 

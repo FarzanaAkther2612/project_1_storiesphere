@@ -143,9 +143,11 @@ class _HorizontalBookListState extends State<HorizontalBookList> {
                           SnackBar(content: Text(' Progress updated!')),
                         );
                       } catch (e) {
+                        if (mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: Text('Error updating progress')),
                         );
+}
                       }
                     },
                     style: ElevatedButton.styleFrom(

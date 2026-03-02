@@ -31,9 +31,11 @@ class _WishlistcardState extends State<Wishlistcard> {
         _isLoading = false;
       });
     } catch (e) {
+      if (mounted) {
       setState(() {
         _isLoading = false;
       });
+}
     }
   }
 

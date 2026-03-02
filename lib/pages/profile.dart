@@ -259,12 +259,14 @@ class _ProfilePageState extends State<ProfilePage> {
                                     borderRadius: BorderRadius.circular(20),
                                     onTap: () async {
                                       await _authService.signOut();
-                                      Navigator.pushReplacement(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) => Loginpage(),
-                                        ),
-                                      );
+                                      if (mounted) {
+                                        Navigator.pushReplacement(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) => Loginpage(),
+                                          ),
+                                        );
+                                      }
                                     },
                                     child: Row(
                                       mainAxisAlignment:

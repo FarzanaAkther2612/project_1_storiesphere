@@ -20,7 +20,6 @@ class _ReadingStatusCardState extends State<ReadingStatusCard> {
   }
 
   Future<void> _loadReadingBooks() async {
-    // Get currently reading books from stream
     _bookDb.getCurrentlyReading().listen((books) {
       if (mounted) {
         setState(() {

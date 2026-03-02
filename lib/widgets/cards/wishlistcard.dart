@@ -119,7 +119,6 @@ class _WishlistcardState extends State<Wishlistcard> {
                         builder: (context) => BookDetailPage(book: book),
                       ),
                     ).then((_) {
-                      // Refresh after returning from detail page
                       _loadWishlistBooks();
                     });
                   },

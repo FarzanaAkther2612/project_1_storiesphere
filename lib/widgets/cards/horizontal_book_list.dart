@@ -21,14 +21,11 @@ class _HorizontalBookListState extends State<HorizontalBookList> {
       child: StreamBuilder<List<Book>>(
         stream: _bookDb.getCurrentlyReading(),
         builder: (context, snapshot) {
-          // Loading state
           if (snapshot.connectionState == ConnectionState.waiting) {
             return Center(
               child: CircularProgressIndicator(color: Color(0xFF9A8FB9)),
             );
           }
-
-          // Error state
           if (snapshot.hasError) {
             return Center(
               child: Text(
@@ -38,19 +35,15 @@ class _HorizontalBookListState extends State<HorizontalBookList> {
             );
           }
 
-          // Get books
           final books = snapshot.data ?? [];
 
           return ListView.builder(
             scrollDirection: Axis.horizontal,
-            itemCount: books.length + 1, // +1 for Add Card
+            itemCount: books.length + 1,
             itemBuilder: (context, index) {
-              // First item is always Add Card
               if (index == 0) {
                 return AddBookCard();
               }
-
-              // Books start from index 1
               final book = books[index - 1];
               return BookCard(
                 book: book,
@@ -65,6 +58,7 @@ class _HorizontalBookListState extends State<HorizontalBookList> {
 
   void _showEditBottomSheet(Book book) {
     final pageController = TextEditingController(
+      //i am initializing the current pages read here
       text: book.pagesRead.toString(),
     );
 
@@ -95,7 +89,6 @@ class _HorizontalBookListState extends State<HorizontalBookList> {
                   ),
                   const SizedBox(height: 20),
 
-                  // Page Input
                   TextField(
                     controller: pageController,
                     keyboardType: TextInputType.number,
@@ -112,7 +105,6 @@ class _HorizontalBookListState extends State<HorizontalBookList> {
                   ),
                   const SizedBox(height: 16),
 
-                  // Save Button
                   ElevatedButton(
                     onPressed: () async {
                       int newPage = int.tryParse(pageController.text) ?? 0;
@@ -127,10 +119,8 @@ class _HorizontalBookListState extends State<HorizontalBookList> {
                       }
 
                       try {
-                        // Update in Supabase
                         await _bookDb.updateBookProgress(book.id, newPage);
 
-                        // Update status if changed
                         if (selectedStatus != book.readingStatus) {
                           await _bookDb.updateBookFields(book.id, {
                             'reading_status': selectedStatus,
@@ -177,7 +167,6 @@ class BookCard extends StatelessWidget {
 
   const BookCard({super.key, required this.book, required this.onEdit});
 
-  // Calculate days since started
   int _calculateDays() {
     if (book.startDate == null) return 0;
     try {
@@ -191,7 +180,6 @@ class BookCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Convert Book to Map for compatibility with detail screen
     final bookMap = {
       'bookId': book.id,
       'title': book.name,

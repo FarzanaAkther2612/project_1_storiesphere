@@ -23,12 +23,17 @@ class _DailyStatisticsCardState extends State<DailyStatisticsCard> {
   Future<void> _loadTodayTotal() async {
     try {
       final userId = _supabase.auth.currentUser?.id;
+      if (userId == null) {
+        if (!mounted) return;
+        setState(() => _isLoading = false);
+        return;
+      }
       final today = DateTime.now().toIso8601String().split('T')[0];
 
       final response = await _supabase
           .from('books')
           .select('today_reading_time, last_read_date')
-          .eq('user_id', userId!);
+          .eq('user_id', userId);
 
       int total = 0;
       for (var book in response) {
@@ -37,21 +42,18 @@ class _DailyStatisticsCardState extends State<DailyStatisticsCard> {
         }
       }
 
+      if (!mounted) return;
+
       setState(() {
         _todaySeconds = total;
         _isLoading = false;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _isLoading = false;
       });
     }
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _loadTodayTotal();
   }
 
   String _formatDuration(int seconds) {
